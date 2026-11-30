@@ -1,14 +1,23 @@
+import { useEffect, useId, useMemo, useState } from "react";
 import FadeIn from "@/components/animations/FadeIn";
 import { Button } from "@/components/ui/button";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
-  giftVoucherBuyHref,
-  giftVoucherOpensExternally,
-  GIFT_VOUCHERS,
-  type GiftVoucher,
+  CUSTOM_AMOUNT_MAX_GBP,
+  CUSTOM_AMOUNT_MIN_GBP,
+  DEFAULT_GIFT_AMOUNT_ID,
+  formatGbp,
+  getGiftAmountOption,
+  giftOptionSumUpHref,
+  giftOptionWhatsAppHref,
+  GIFT_AMOUNT_OPTIONS,
+  parseCustomAmountGbp,
+  type GiftAmountOptionId,
 } from "@/data/giftVouchers";
 import { useBreadcrumbSchema } from "@/hooks/useBreadcrumbSchema";
 import { useSEO } from "@/hooks/useSEO";
 import { whatsappHref } from "@/lib/whatsapp";
+import { cn } from "@/lib/utils";
 
 const CLINIC_EMAIL = "info@theoxfordwellnessdoctor.com";
 const QUESTIONS_WHATSAPP = whatsappHref(
@@ -18,7 +27,7 @@ const QUESTIONS_WHATSAPP = whatsappHref(
 const HOW_IT_WORKS = [
   {
     title: "Choose and pay",
-    body: "Select a voucher and pay securely with SumUp. While payment links are being set up, you can message us on WhatsApp instead.",
+    body: "Select an amount and pay securely with SumUp. While payment is being set up, you can message us on WhatsApp instead.",
   },
   {
     title: "Add a personal note",
@@ -34,58 +43,96 @@ const HOW_IT_WORKS = [
   },
 ];
 
-function VoucherCard({ voucher, index }: { voucher: GiftVoucher; index: number }) {
-  const href = giftVoucherBuyHref(voucher);
-  const external = giftVoucherOpensExternally(voucher);
-  const pricePending = voucher.amountGbp == null;
-
-  return (
-    <FadeIn delay={index * 0.06} className="h-full">
-      <article className="h-full flex flex-col rounded-3xl bg-muted/40 p-7 md:p-8">
-        <p className="text-[11px] font-medium tracking-normal text-muted-foreground mb-3">
-          Gift voucher
-        </p>
-        <h2 className="text-3xl md:text-4xl text-foreground tracking-tight mb-3">
-          {voucher.name}
-        </h2>
-        <p
-          className={`text-sm font-medium mb-4 min-h-[1.25rem] ${
-            pricePending ? "text-muted-foreground" : "text-transparent select-none"
-          }`}
-          aria-hidden={!pricePending}
-        >
-          {pricePending ? "Price to be confirmed" : "\u00a0"}
-        </p>
-        <p className="text-[15px] text-muted-foreground leading-relaxed mb-8 flex-1">
-          {voucher.description}
-        </p>
-        <a
-          href={href}
-          {...(external
-            ? { className: "block mt-auto" }
-            : {
-                target: "_blank",
-                rel: "noopener noreferrer",
-                className: "js-whatsapp-cta block mt-auto",
-              })}
-        >
-          <Button className="w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90 h-11 text-sm font-medium">
-            Buy
-          </Button>
-        </a>
-      </article>
-    </FadeIn>
-  );
+function paidFromSearch(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return new URLSearchParams(window.location.search).get("paid") === "1";
+  } catch {
+    return false;
+  }
 }
 
 export default function GiftVouchers() {
+  const groupId = useId();
+  const customInputId = useId();
+  const [selectedId, setSelectedId] = useState<GiftAmountOptionId>(DEFAULT_GIFT_AMOUNT_ID);
+  const [customRaw, setCustomRaw] = useState("");
+  const [customTouched, setCustomTouched] = useState(false);
+  const [buying, setBuying] = useState(false);
+  const [buyError, setBuyError] = useState<string | null>(null);
+  const [showPaidNote, setShowPaidNote] = useState(false);
+
   useBreadcrumbSchema([{ name: "Gift vouchers", path: "/gift-vouchers" }]);
   useSEO({
-    title: "Gift Vouchers | The Oxford Wellness Doctor",
+    title: "Gift vouchers | The Oxford Wellness Doctor",
     description:
       "Gift a consultation with Dr Inga Taganova, or credit towards consultations and treatments at The Oxford Wellness Doctor in Oxford.",
     canonical: "https://www.theoxfordwellnessdoctor.com/gift-vouchers",
   });
+
+  useEffect(() => {
+    setShowPaidNote(paidFromSearch());
+  }, []);
+
+  const option = useMemo(() => getGiftAmountOption(selectedId), [selectedId]);
+  const customAmount = parseCustomAmountGbp(customRaw);
+  const customInvalid =
+    option.kind === "custom" && customTouched && customAmount == null;
+  const consultationPending =
+    option.kind === "consultation" && option.amountGbp == null;
+
+  const description =
+    option.kind === "consultation"
+      ? "A private consultation with Dr Inga Taganova: time to be heard, and a plan that considers skin, intimate health and women’s health together."
+      : "Credit towards consultations and treatments at The Oxford Wellness Doctor.";
+
+  async function handleBuy() {
+    setBuyError(null);
+
+    if (option.kind === "custom") {
+      setCustomTouched(true);
+      if (customAmount == null) {
+        setBuyError(
+          `Enter a whole-pound amount between ${formatGbp(CUSTOM_AMOUNT_MIN_GBP)} and ${formatGbp(CUSTOM_AMOUNT_MAX_GBP)}.`,
+        );
+        return;
+      }
+
+      setBuying(true);
+      try {
+        const res = await fetch("/api/sumup-checkout", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ amount: customAmount }),
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { checkoutUrl?: string };
+          if (data.checkoutUrl) {
+            window.location.href = data.checkoutUrl;
+            return;
+          }
+        }
+      } catch {
+        // Fall through to WhatsApp.
+      } finally {
+        setBuying(false);
+      }
+
+      window.location.href = giftOptionWhatsAppHref(option, customAmount);
+      return;
+    }
+
+    const sumUp = giftOptionSumUpHref(option);
+    if (sumUp) {
+      window.location.href = sumUp;
+      return;
+    }
+
+    window.location.href = giftOptionWhatsAppHref(option);
+  }
 
   return (
     <div className="pt-28 min-h-screen bg-background">
@@ -108,11 +155,149 @@ export default function GiftVouchers() {
           </p>
         </FadeIn>
 
-        <div className="grid sm:grid-cols-2 gap-5 md:gap-6 mb-20 md:mb-24 items-stretch">
-          {GIFT_VOUCHERS.map((voucher, index) => (
-            <VoucherCard key={voucher.id} voucher={voucher} index={index} />
-          ))}
-        </div>
+        {showPaidNote ? (
+          <FadeIn className="max-w-xl mb-10">
+            <div
+              role="status"
+              className="rounded-3xl border border-border bg-muted/40 px-6 py-5 text-[15px] text-foreground leading-relaxed"
+            >
+              Thank you. Your payment was received. We will email the voucher from {CLINIC_EMAIL}{" "}
+              within one working day.
+            </div>
+          </FadeIn>
+        ) : null}
+
+        <FadeIn className="max-w-xl mb-20 md:mb-24">
+          <article className="rounded-3xl bg-muted/40 p-7 md:p-8">
+            <p className="text-[11px] font-medium tracking-normal text-muted-foreground mb-3">
+              Gift voucher
+            </p>
+            <h2 className="text-3xl md:text-4xl text-foreground tracking-tight mb-3">
+              The Oxford Wellness Doctor
+            </h2>
+            <p className="text-[15px] text-muted-foreground leading-relaxed mb-7">
+              {description}
+            </p>
+
+            <fieldset className="mb-2">
+              <legend className="text-sm font-medium text-foreground mb-3">
+                Choose an amount
+              </legend>
+              <RadioGroup
+                value={selectedId}
+                onValueChange={(value) => {
+                  setSelectedId(value as GiftAmountOptionId);
+                  setBuyError(null);
+                }}
+                className="flex flex-wrap gap-2"
+              >
+                {GIFT_AMOUNT_OPTIONS.map((opt) => {
+                  const itemId = `${groupId}-${opt.id}`;
+                  const selected = selectedId === opt.id;
+                  return (
+                    <div key={opt.id} className="relative">
+                      <RadioGroupItem
+                        value={opt.id}
+                        id={itemId}
+                        className="peer sr-only"
+                      />
+                      <label
+                        htmlFor={itemId}
+                        className={cn(
+                          "inline-flex items-center justify-center rounded-full border px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer",
+                          "min-h-10",
+                          "peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2",
+                          selected
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border bg-background text-foreground hover:border-primary/40",
+                        )}
+                      >
+                        {opt.label}
+                      </label>
+                    </div>
+                  );
+                })}
+              </RadioGroup>
+            </fieldset>
+
+            {/* Reserved slot so chip → custom/consultation does not shift the Buy button. */}
+            <div className="min-h-[5.25rem] mt-4 mb-6">
+              {option.kind === "custom" ? (
+                <div>
+                  <label
+                    htmlFor={customInputId}
+                    className="block text-sm font-medium text-foreground mb-2"
+                  >
+                    Amount in pounds
+                  </label>
+                  <div className="relative max-w-[12rem]">
+                    <span
+                      className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground"
+                      aria-hidden
+                    >
+                      £
+                    </span>
+                    <input
+                      id={customInputId}
+                      type="text"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      autoComplete="off"
+                      value={customRaw}
+                      onChange={(e) => {
+                        const next = e.target.value.replace(/[^\d]/g, "");
+                        setCustomRaw(next);
+                        setBuyError(null);
+                      }}
+                      onBlur={() => setCustomTouched(true)}
+                      aria-invalid={customInvalid}
+                      aria-describedby={`${customInputId}-hint`}
+                      className={cn(
+                        "w-full h-11 rounded-full border bg-background pl-7 pr-4 text-sm text-foreground",
+                        "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                        customInvalid ? "border-destructive" : "border-border",
+                      )}
+                      placeholder={`${CUSTOM_AMOUNT_MIN_GBP}`}
+                    />
+                  </div>
+                  <p
+                    id={`${customInputId}-hint`}
+                    className={cn(
+                      "mt-2 text-xs leading-relaxed",
+                      customInvalid ? "text-destructive" : "text-muted-foreground",
+                    )}
+                  >
+                    Whole pounds from {formatGbp(CUSTOM_AMOUNT_MIN_GBP)} to{" "}
+                    {formatGbp(CUSTOM_AMOUNT_MAX_GBP)}.
+                  </p>
+                </div>
+              ) : consultationPending ? (
+                <p className="text-sm font-medium text-muted-foreground pt-1">
+                  Price to be confirmed
+                </p>
+              ) : option.amountGbp != null ? (
+                <p className="text-sm text-muted-foreground pt-1">
+                  {formatGbp(option.amountGbp)}
+                </p>
+              ) : null}
+            </div>
+
+            {buyError ? (
+              <p className="text-sm text-destructive mb-4" role="alert">
+                {buyError}
+              </p>
+            ) : null}
+
+            <Button
+              type="button"
+              onClick={() => void handleBuy()}
+              disabled={buying}
+              className="w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90 h-11 text-sm font-medium"
+            >
+              {buying ? "Opening checkout…" : "Buy"}
+            </Button>
+          </article>
+        </FadeIn>
 
         <FadeIn className="max-w-2xl mb-16 md:mb-20">
           <p className="text-[11px] font-medium tracking-normal text-muted-foreground mb-4">

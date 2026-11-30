@@ -1,85 +1,131 @@
 import { whatsappHref } from "@/lib/whatsapp";
 
 /**
- * Gift voucher catalogue for /gift-vouchers.
+ * Gift voucher options for /gift-vouchers (one product, amount chosen on the page).
  *
  * TODO (Nicholas):
  * 1. Set CONSULTATION_VOUCHER_PRICE once the consultation voucher fee is confirmed.
- * 2. Paste each SumUp payment-link URL into sumUpPaymentLink below.
- *    Leave null until the real link exists; the Buy button falls back to WhatsApp.
+ * 2. Paste each SumUp payment-link URL into sumUpPaymentLink below for fixed amounts.
+ *    Leave null until the real link exists; Buy falls back to WhatsApp.
+ * 3. For Custom amount, set SUMUP_API_KEY and SUMUP_MERCHANT_CODE on Vercel
+ *    (serverless /api/sumup-checkout). If those are missing, Buy falls back to WhatsApp.
  * Do NOT invent SumUp URLs.
  */
 
-/** Consultation voucher fee in GBP. null = show “Price to be confirmed” on the card. */
+/** Consultation voucher fee in GBP. null = show “Price to be confirmed”. */
 export const CONSULTATION_VOUCHER_PRICE: number | null = null;
 
-export type GiftVoucherId = "consultation" | "gbp100" | "gbp250" | "gbp500";
+export const CUSTOM_AMOUNT_MIN_GBP = 50;
+export const CUSTOM_AMOUNT_MAX_GBP = 2000;
 
-export interface GiftVoucher {
-  id: GiftVoucherId;
-  /** Card heading (e.g. "£100" or "Consultation with Dr Inga"). */
-  name: string;
+export type GiftAmountOptionId =
+  | "gbp100"
+  | "gbp200"
+  | "gbp500"
+  | "custom"
+  | "consultation";
+
+export type GiftAmountKind = "fixed" | "custom" | "consultation";
+
+export interface GiftAmountOption {
+  id: GiftAmountOptionId;
+  /** Sentence-case chip / radio label. */
+  label: string;
   /** Phrase after “Hello, I'd like to buy …” in the WhatsApp prefill. */
   whatsappLabel: string;
-  description: string;
-  /** Fixed amount in GBP, or null when the price is still to be confirmed. */
+  kind: GiftAmountKind;
+  /** Fixed amount in GBP, or null for custom / unconfirmed consultation. */
   amountGbp: number | null;
   /**
-   * SumUp Online payment link for this voucher.
-   * null → Buy opens WhatsApp with a prefilled message instead.
+   * SumUp Online payment link for fixed / consultation options.
+   * null → Buy uses WhatsApp (or the SumUp checkout API for custom).
    */
   sumUpPaymentLink: string | null;
 }
 
-const CREDIT_DESCRIPTION =
-  "Credit towards consultations and treatments at The Oxford Wellness Doctor";
-
-export const GIFT_VOUCHERS: GiftVoucher[] = [
+export const GIFT_AMOUNT_OPTIONS: GiftAmountOption[] = [
   {
     id: "gbp100",
-    name: "£100",
+    label: "£100",
     whatsappLabel: "a £100 gift voucher",
-    description: CREDIT_DESCRIPTION,
+    kind: "fixed",
     amountGbp: 100,
     // TODO: paste SumUp payment link for the £100 voucher
     sumUpPaymentLink: null,
   },
   {
-    id: "gbp250",
-    name: "£250",
-    whatsappLabel: "a £250 gift voucher",
-    description: CREDIT_DESCRIPTION,
-    amountGbp: 250,
-    // TODO: paste SumUp payment link for the £250 voucher
+    id: "gbp200",
+    label: "£200",
+    whatsappLabel: "a £200 gift voucher",
+    kind: "fixed",
+    amountGbp: 200,
+    // TODO: paste SumUp payment link for the £200 voucher
     sumUpPaymentLink: null,
   },
   {
     id: "gbp500",
-    name: "£500",
+    label: "£500",
     whatsappLabel: "a £500 gift voucher",
-    description: CREDIT_DESCRIPTION,
+    kind: "fixed",
     amountGbp: 500,
     // TODO: paste SumUp payment link for the £500 voucher
     sumUpPaymentLink: null,
   },
   {
+    id: "custom",
+    label: "Custom amount",
+    whatsappLabel: "a custom amount gift voucher",
+    kind: "custom",
+    amountGbp: null,
+    sumUpPaymentLink: null,
+  },
+  {
     id: "consultation",
-    name: "Consultation with Dr Inga",
+    label: "Consultation with Dr Inga",
     whatsappLabel: "a consultation voucher with Dr Inga",
-    description:
-      "A private consultation with Dr Inga Taganova: time to be heard, and a plan that considers skin, intimate health and women’s health together.",
+    kind: "consultation",
     amountGbp: CONSULTATION_VOUCHER_PRICE,
     // TODO: paste SumUp payment link for the consultation voucher
     sumUpPaymentLink: null,
   },
 ];
 
-/** Buy destination: SumUp link when set, otherwise WhatsApp with a prefilled message. */
-export function giftVoucherBuyHref(voucher: GiftVoucher): string {
-  if (voucher.sumUpPaymentLink) return voucher.sumUpPaymentLink;
-  return whatsappHref(`Hello, I'd like to buy ${voucher.whatsappLabel}.`);
+export const DEFAULT_GIFT_AMOUNT_ID: GiftAmountOptionId = "gbp100";
+
+export function getGiftAmountOption(id: GiftAmountOptionId): GiftAmountOption {
+  const found = GIFT_AMOUNT_OPTIONS.find((o) => o.id === id);
+  if (!found) return GIFT_AMOUNT_OPTIONS[0];
+  return found;
 }
 
-export function giftVoucherOpensExternally(voucher: GiftVoucher): boolean {
-  return Boolean(voucher.sumUpPaymentLink);
+/** Whole pounds only, inclusive min/max. Returns null when invalid. */
+export function parseCustomAmountGbp(raw: string): number | null {
+  const trimmed = raw.trim();
+  if (!/^\d+$/.test(trimmed)) return null;
+  const n = Number(trimmed);
+  if (!Number.isInteger(n)) return null;
+  if (n < CUSTOM_AMOUNT_MIN_GBP || n > CUSTOM_AMOUNT_MAX_GBP) return null;
+  return n;
+}
+
+export function formatGbp(amount: number): string {
+  return `£${amount.toLocaleString("en-GB")}`;
+}
+
+/** WhatsApp prefill for the chosen option (and custom amount when applicable). */
+export function giftOptionWhatsAppHref(
+  option: GiftAmountOption,
+  customAmountGbp?: number | null,
+): string {
+  if (option.kind === "custom" && customAmountGbp != null) {
+    return whatsappHref(
+      `Hello, I'd like to buy a ${formatGbp(customAmountGbp)} gift voucher.`,
+    );
+  }
+  return whatsappHref(`Hello, I'd like to buy ${option.whatsappLabel}.`);
+}
+
+/** SumUp payment link when set; otherwise null (caller uses API or WhatsApp). */
+export function giftOptionSumUpHref(option: GiftAmountOption): string | null {
+  return option.sumUpPaymentLink;
 }

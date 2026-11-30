@@ -15,6 +15,8 @@ preview builds use **production** mode and load `client/.env.production`.
 |---|---|---|
 | `PORT` | No | Dev/server port (default 3000) |
 | `SENDGRID_API_KEY` | For contact form | SendGrid API key for `POST /api/contact` |
+| `SUMUP_API_KEY` | For custom gift vouchers | SumUp API key for `POST /api/sumup-checkout` (server only) |
+| `SUMUP_MERCHANT_CODE` | For custom gift vouchers | SumUp merchant code for Hosted Checkout |
 | `VITE_GOOGLE_ADS_ID` | No | Google Ads ID, e.g. `AW-XXXXXXX`. If unset, Ads tracking is off. |
 | `VITE_GADS_BOOK_LABEL` | No | Conversion label for Cliniko / booking clicks |
 | `VITE_GADS_WHATSAPP_LABEL` | No | Conversion label for WhatsApp clicks |
