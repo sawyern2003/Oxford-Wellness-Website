@@ -130,20 +130,21 @@ export default function Navbar() {
           : "bg-background/90 py-4",
       )}
     >
-      <div className="container-page grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-3">
+      <div className="container-page grid grid-cols-[1fr_auto] lg:grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
         <Link
           href={homeHref}
-          className="font-sans font-semibold text-[15px] md:text-base text-primary tracking-tight justify-self-start relative z-[60]"
+          className="relative z-[60] justify-self-start whitespace-nowrap font-sans text-[15px] font-semibold tracking-tight text-primary shrink-0"
         >
           {brand}
         </Link>
 
         {!pain ? (
-          <nav className="hidden lg:flex items-center justify-center gap-5 xl:gap-6">
+          <nav className="hidden min-w-0 lg:flex items-center justify-center gap-3 xl:gap-4 2xl:gap-5">
             {wellnessCentreLinks.map((link) =>
               "mega" in link && link.mega === "treatments" ? (
                 <div
                   key={link.href}
+                  className="shrink-0"
                   onMouseEnter={openHelp}
                   onMouseLeave={scheduleHelpClose}
                   onBlur={(event) => {
@@ -175,7 +176,9 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "text-sm whitespace-nowrap transition-colors",
+                    "text-sm whitespace-nowrap transition-colors shrink-0",
+                    // Journal stays in the footer below 1536px so the logo never wraps.
+                    link.href === "/blog" && "hidden 2xl:inline",
                     isActive(link.href)
                       ? "text-primary font-medium"
                       : "text-muted-foreground hover:text-primary",
@@ -187,13 +190,13 @@ export default function Navbar() {
             )}
           </nav>
         ) : (
-          <nav className="hidden lg:flex items-center justify-center gap-6">
+          <nav className="hidden min-w-0 lg:flex items-center justify-center gap-3 xl:gap-4 2xl:gap-5">
             {painNavLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "text-sm whitespace-nowrap transition-colors",
+                  "text-sm whitespace-nowrap transition-colors shrink-0",
                   isActive(link.href)
                     ? "text-primary font-medium"
                     : "text-muted-foreground hover:text-primary",
@@ -205,9 +208,9 @@ export default function Navbar() {
           </nav>
         )}
 
-        <div className="justify-self-end flex items-center gap-2 sm:gap-3 relative z-[60]">
+        <div className="relative z-[60] flex shrink-0 items-center justify-self-end gap-2 sm:gap-3">
           <Link href={pain ? PAIN_BOOK_HREF : "/book"} className="hidden lg:inline-flex">
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-5 h-9 text-sm font-medium">
+            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-4 xl:px-5 h-9 text-sm font-medium whitespace-nowrap">
               Book a consultation
             </Button>
           </Link>
