@@ -3,8 +3,23 @@ import typeAntiWrinkle from "@/assets/treatments/type-anti-wrinkle.jpg";
 import typeFillers from "@/assets/treatments/type-fillers.jpg";
 import typeRejuvenation from "@/assets/treatments/type-rejuvenation.jpg";
 import typeWeightBody from "@/assets/treatments/type-weight-body.jpg";
+import typeSkinBoosters from "@/assets/treatments/type-skin-boosters.jpg";
 import menuMorpheus8 from "@/assets/treatments/menu-morpheus8.jpg";
 import menuSkincarePortrait from "@/assets/treatments/menu-skincare-portrait.jpg";
+import menuSkinAesthetics from "@/assets/treatments/menu-skin-aesthetics.jpg";
+import menuWeightBody from "@/assets/treatments/menu-weight-body.jpg";
+import menuWeightScale from "@/assets/treatments/menu-weight-scale.jpg";
+import menuWomensFigure from "@/assets/treatments/menu-womens-health-figure.jpg";
+import menuWomensHealth from "@/assets/treatments/menu-womens-health.jpg";
+import skinMorpheus8 from "@/assets/treatments/skin-morpheus8.jpg";
+import journeyBotanical from "@/assets/journey-botanical.png";
+import journeyDoorway from "@/assets/journey-doorway.png";
+import journeyLine from "@/assets/journey-line.png";
+import journeyNotebook from "@/assets/journey-notebook.png";
+import journeyTeacups from "@/assets/journey-teacups.png";
+import womensWellness from "@/assets/womens-wellness.png";
+import medicalAesthetics from "@/assets/medical-aesthetics.png";
+import regenerativeMedicine from "@/assets/regenerative-medicine.png";
 import lifestyleCalmBlue from "@/assets/lifestyle-calm-blue.png";
 import lifestyleEasePortrait from "@/assets/lifestyle-ease-portrait.png";
 import lifestyleWindowChair from "@/assets/lifestyle-window-chair.jpg";
@@ -1108,17 +1123,123 @@ export const concernsMegaMenu: ConcernMegaGroup[] = [
 ];
 
 /**
- * Hub carousel cards. Tone cards (Cormorant initial) keep the concerns hub
- * visually consistent; mixed photo styles are avoided.
+ * Hub carousel watercolours. Matched by theme; unique within each mega-menu
+ * row (Midlife / Skin / Intimate / Body). Cross-row reuse only if needed.
+ */
+const CONCERN_HUB_ART: Record<string, { image: string; imageAlt: string }> = {
+  // Midlife
+  "hot-flushes-night-sweats": {
+    image: journeyTeacups,
+    imageAlt: "Watercolour of teacups on a quiet table",
+  },
+  sleep: {
+    image: journeyNotebook,
+    imageAlt: "Watercolour notebook study",
+  },
+  "brain-fog": {
+    image: journeyLine,
+    imageAlt: "Watercolour of a quiet path",
+  },
+  fatigue: {
+    image: typeWomensHealth,
+    imageAlt: "Watercolour of an olive branch and blossom",
+  },
+  "low-energy": {
+    image: journeyDoorway,
+    imageAlt: "Watercolour doorway study",
+  },
+  "weight-changes-midlife": {
+    image: menuWeightScale,
+    imageAlt: "Watercolour of a brass balance scale",
+  },
+  // Skin
+  "lines-and-wrinkles": {
+    image: typeAntiWrinkle,
+    imageAlt: "Watercolour of a blue flax flower and fern",
+  },
+  "volume-loss": {
+    image: typeFillers,
+    imageAlt: "Watercolour of a dusty-rose peony",
+  },
+  "pigmentation-and-sun-damage": {
+    image: typeSkinBoosters,
+    imageAlt: "Watercolour of a pale blue hydrangea",
+  },
+  "rosacea-and-redness": {
+    image: menuSkincarePortrait,
+    imageAlt: "Watercolour portrait with eyes closed",
+  },
+  "acne-scarring": {
+    image: menuSkinAesthetics,
+    imageAlt: "Watercolour skin aesthetics study",
+  },
+  "sagging-skin": {
+    image: menuMorpheus8,
+    imageAlt: "Watercolour Morpheus8 study",
+  },
+  "menopause-skin-changes": {
+    image: typeRejuvenation,
+    imageAlt: "Watercolour of olive leaves and a blush flower",
+  },
+  // Intimate
+  "low-libido": {
+    image: menuWomensFigure,
+    imageAlt: "Watercolour of a female figure with vine leaves",
+  },
+  "vaginal-dryness": {
+    image: menuWomensHealth,
+    imageAlt: "Watercolour study for women's health",
+  },
+  "bladder-leaks": {
+    image: journeyBotanical,
+    imageAlt: "Watercolour botanical study",
+  },
+  "vaginal-laxity": {
+    image: skinMorpheus8,
+    imageAlt: "Watercolour skin firmness study",
+  },
+  "painful-sex": {
+    image: womensWellness,
+    imageAlt: "Watercolour for women's wellness",
+  },
+  "postpartum-recovery": {
+    image: typeWeightBody,
+    imageAlt: "Watercolour of an olive branch",
+  },
+  // Body
+  cellulite: {
+    image: menuWeightBody,
+    imageAlt: "Watercolour body care study",
+  },
+  "loose-skin-body": {
+    image: medicalAesthetics,
+    imageAlt: "Watercolour medical aesthetics study",
+  },
+  "excessive-sweating": {
+    image: regenerativeMedicine,
+    imageAlt: "Watercolour regenerative care study",
+  },
+  // Cross-row reuse: typeAntiWrinkle already used in Skin
+  "teeth-grinding-jaw-tension": {
+    image: typeAntiWrinkle,
+    imageAlt: "Watercolour of a blue flax flower and fern",
+  },
+};
+
+/**
+ * Hub carousel cards with watercolour art for every concern.
  */
 export function concernCatalogCards() {
-  return concerns.map((c) => ({
-    name: c.name,
-    href: `/concerns/${c.slug}`,
-    description: c.intro.split(". ").slice(0, 1)[0] + ".",
-    image: null,
-    imageAlt: "",
-    imageWidth: CARD_W,
-    imageHeight: CARD_H,
-  }));
+  return concerns.map((c) => {
+    const art = CONCERN_HUB_ART[c.slug];
+    return {
+      name: c.name,
+      href: `/concerns/${c.slug}`,
+      description: c.intro.split(". ").slice(0, 1)[0] + ".",
+      image: art?.image ?? null,
+      imageAlt: art?.imageAlt ?? "",
+      imageWidth: CARD_W,
+      imageHeight: CARD_H,
+    };
+  });
 }

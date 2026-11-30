@@ -10,6 +10,11 @@ type PortraitCarouselProps = {
   className?: string;
 };
 
+function cardInitial(name: string): string {
+  const cleaned = name.replace(/^[^A-Za-z]+/, "");
+  return (cleaned.charAt(0) || name.charAt(0) || "·").toUpperCase();
+}
+
 export default function PortraitCarousel({ title, cards, className }: PortraitCarouselProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
 
@@ -75,7 +80,21 @@ export default function PortraitCarousel({ title, cards, className }: PortraitCa
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="h-full w-full bg-[#f0e6d6]" aria-hidden="true" />
+                  <div
+                    className="flex h-full w-full items-center justify-center bg-[#f0e6d6]"
+                    aria-hidden="true"
+                  >
+                    <span
+                      className="select-none text-6xl text-primary/35 md:text-7xl"
+                      style={{
+                        fontFamily:
+                          '"Cormorant Garamond", "Cormorant Garamond Fallback", Georgia, serif',
+                        fontWeight: 400,
+                      }}
+                    >
+                      {cardInitial(card.name)}
+                    </span>
+                  </div>
                 )}
               </div>
               <div className="mt-4 space-y-1.5">
