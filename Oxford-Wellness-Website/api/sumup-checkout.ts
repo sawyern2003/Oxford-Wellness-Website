@@ -4,6 +4,8 @@ import { randomUUID } from "node:crypto";
 const CUSTOM_AMOUNT_MIN_GBP = 50;
 const CUSTOM_AMOUNT_MAX_GBP = 2000;
 const SUMUP_CHECKOUTS_URL = "https://api.sumup.com/v0.1/checkouts";
+const PRODUCTION_REDIRECT =
+  "https://www.theoxfordwellnessdoctor.com/gift-vouchers?paid=1";
 
 function parseAmount(value: unknown): number | null {
   if (typeof value === "number" && Number.isInteger(value)) {
@@ -17,31 +19,6 @@ function parseAmount(value: unknown): number | null {
     return n;
   }
   return null;
-}
-
-function siteOrigin(req: VercelRequest): string {
-  const forwardedHost = req.headers["x-forwarded-host"];
-  const hostHeader = Array.isArray(forwardedHost)
-    ? forwardedHost[0]
-    : forwardedHost || req.headers.host;
-  const host = (hostHeader || "www.theoxfordwellnessdoctor.com").split(",")[0].trim();
-  const protoHeader = req.headers["x-forwarded-proto"];
-  const proto = (
-    Array.isArray(protoHeader) ? protoHeader[0] : protoHeader || "https"
-  )
-    .split(",")[0]
-    .trim();
-  return `${proto}://${host}`;
-}
-
-function wantsJson(req: VercelRequest): boolean {
-  const accept = String(req.headers.accept || "");
-  const contentType = String(req.headers["content-type"] || "");
-  return (
-    contentType.includes("application/json") ||
-    accept.includes("application/json") ||
-    req.method === "POST"
-  );
 }
 
 function readBodyAmount(req: VercelRequest): unknown {
@@ -59,25 +36,50 @@ function readBodyAmount(req: VercelRequest): unknown {
   return undefined;
 }
 
+/** Production site, or the current Vercel preview host from VERCEL_URL. Never trust x-forwarded-host. */
+function safeRedirectUrl(): string {
+  const vercelUrl = process.env.VERCEL_URL?.trim();
+  if (vercelUrl) {
+    const host = vercelUrl.replace(/^https?:\/\//i, "").split("/")[0].toLowerCase();
+    if (
+      host.endsWith(".vercel.app") ||
+      host === "www.theoxfordwellnessdoctor.com" ||
+      host === "theoxfordwellnessdoctor.com"
+    ) {
+      return `https://${host}/gift-vouchers?paid=1`;
+    }
+  }
+  return PRODUCTION_REDIRECT;
+}
+
+function isTrustedSumUpCheckoutUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:") return false;
+    const host = parsed.hostname.toLowerCase();
+    return host === "sumup.com" || host.endsWith(".sumup.com");
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Create a SumUp Hosted Checkout for a custom gift voucher amount (GBP).
- * POST JSON { amount } → { checkoutUrl } or error.
- * GET ?amount= → 302 redirect to hosted checkout, or JSON error when Accept prefers JSON.
+ * POST JSON { amount } → { checkoutUrl } or error. GET is rejected (405).
  */
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  if (req.method !== "GET" && req.method !== "POST") {
-    res.setHeader("Allow", "GET, POST");
-    res.status(405).json({ message: "Method not allowed" });
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST");
+    res.status(405).json({ message: "Method not allowed", fallback: "whatsapp" });
     return;
   }
 
-  const amountRaw =
-    req.method === "GET" ? req.query.amount : readBodyAmount(req);
-  const amount = parseAmount(amountRaw);
+  const amount = parseAmount(readBodyAmount(req));
 
   if (amount == null) {
     res.status(400).json({
       message: `Enter a whole-pound amount between £${CUSTOM_AMOUNT_MIN_GBP} and £${CUSTOM_AMOUNT_MAX_GBP.toLocaleString("en-GB")}.`,
+      fallback: "whatsapp",
     });
     return;
   }
@@ -93,8 +95,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return;
   }
 
-  const origin = siteOrigin(req);
-  const redirectUrl = `${origin}/gift-vouchers?paid=1`;
+  const redirectUrl = safeRedirectUrl();
   const checkoutReference = `gift-${amount}-${randomUUID()}`.slice(0, 64);
 
   let sumUpResponse: Response;
@@ -110,13 +111,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         amount,
         currency: "GBP",
         merchant_code: merchantCode,
-        description: `Gift voucher £${amount} — The Oxford Wellness Doctor`,
+        description: `Gift voucher £${amount}, The Oxford Wellness Doctor`,
         redirect_url: redirectUrl,
         hosted_checkout: { enabled: true },
       }),
     });
   } catch {
-    res.status(502).json({ message: "Could not reach SumUp." });
+    res.status(502).json({ message: "Could not reach SumUp.", fallback: "whatsapp" });
     return;
   }
 
@@ -136,17 +137,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       ? (payload as { hosted_checkout_url: string }).hosted_checkout_url
       : null;
 
-  if (!sumUpResponse.ok || !hostedUrl) {
+  if (!sumUpResponse.ok || !hostedUrl || !isTrustedSumUpCheckoutUrl(hostedUrl)) {
     res.status(502).json({
       message: "SumUp could not create a checkout.",
       fallback: "whatsapp",
     });
-    return;
-  }
-
-  if (req.method === "GET" && !wantsJson(req)) {
-    res.writeHead(302, { Location: hostedUrl });
-    res.end();
     return;
   }
 

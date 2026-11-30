@@ -1,7 +1,6 @@
 import { useEffect, useId, useMemo, useState } from "react";
 import FadeIn from "@/components/animations/FadeIn";
 import { Button } from "@/components/ui/button";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   CUSTOM_AMOUNT_MAX_GBP,
   CUSTOM_AMOUNT_MIN_GBP,
@@ -53,7 +52,7 @@ function paidFromSearch(): boolean {
 }
 
 export default function GiftVouchers() {
-  const groupId = useId();
+  const groupName = useId();
   const customInputId = useId();
   const [selectedId, setSelectedId] = useState<GiftAmountOptionId>(DEFAULT_GIFT_AMOUNT_ID);
   const [customRaw, setCustomRaw] = useState("");
@@ -183,41 +182,44 @@ export default function GiftVouchers() {
               <legend className="text-sm font-medium text-foreground mb-3">
                 Choose an amount
               </legend>
-              <RadioGroup
-                value={selectedId}
-                onValueChange={(value) => {
-                  setSelectedId(value as GiftAmountOptionId);
-                  setBuyError(null);
-                }}
+              <div
+                role="radiogroup"
+                aria-label="Gift voucher amount"
                 className="flex flex-wrap gap-2"
               >
                 {GIFT_AMOUNT_OPTIONS.map((opt) => {
-                  const itemId = `${groupId}-${opt.id}`;
+                  const itemId = `${groupName}-${opt.id}`;
                   const selected = selectedId === opt.id;
                   return (
-                    <div key={opt.id} className="relative">
-                      <RadioGroupItem
-                        value={opt.id}
+                    <label
+                      key={opt.id}
+                      htmlFor={itemId}
+                      className={cn(
+                        "inline-flex items-center justify-center rounded-full border px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer",
+                        "min-h-10",
+                        "has-[:focus-visible]:outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2",
+                        selected
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border bg-background text-foreground hover:border-primary/40",
+                      )}
+                    >
+                      <input
+                        type="radio"
                         id={itemId}
-                        className="peer sr-only"
+                        name={groupName}
+                        value={opt.id}
+                        checked={selected}
+                        onChange={() => {
+                          setSelectedId(opt.id);
+                          setBuyError(null);
+                        }}
+                        className="sr-only"
                       />
-                      <label
-                        htmlFor={itemId}
-                        className={cn(
-                          "inline-flex items-center justify-center rounded-full border px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer",
-                          "min-h-10",
-                          "peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-focus-visible:ring-offset-2",
-                          selected
-                            ? "border-primary bg-primary text-primary-foreground"
-                            : "border-border bg-background text-foreground hover:border-primary/40",
-                        )}
-                      >
-                        {opt.label}
-                      </label>
-                    </div>
+                      {opt.label}
+                    </label>
                   );
                 })}
-              </RadioGroup>
+              </div>
             </fieldset>
 
             {/* Reserved slot so chip → custom/consultation does not shift the Buy button. */}
@@ -241,21 +243,32 @@ export default function GiftVouchers() {
                       id={customInputId}
                       type="text"
                       inputMode="numeric"
-                      pattern="[0-9]*"
                       autoComplete="off"
                       value={customRaw}
                       onChange={(e) => {
-                        const next = e.target.value.replace(/[^\d]/g, "");
+                        const next = e.target.value;
+                        // Keep raw text so decimals like "50.5" stay visible and fail validation
+                        // instead of stripping the dot into "505".
+                        if (next === "" || /^\d*$/.test(next)) {
+                          setCustomRaw(next);
+                          setBuyError(null);
+                          return;
+                        }
                         setCustomRaw(next);
-                        setBuyError(null);
+                        setCustomTouched(true);
+                        setBuyError(
+                          `Enter a whole-pound amount between ${formatGbp(CUSTOM_AMOUNT_MIN_GBP)} and ${formatGbp(CUSTOM_AMOUNT_MAX_GBP)}.`,
+                        );
                       }}
                       onBlur={() => setCustomTouched(true)}
-                      aria-invalid={customInvalid}
+                      aria-invalid={customInvalid || Boolean(buyError && option.kind === "custom")}
                       aria-describedby={`${customInputId}-hint`}
                       className={cn(
                         "w-full h-11 rounded-full border bg-background pl-7 pr-4 text-sm text-foreground",
                         "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                        customInvalid ? "border-destructive" : "border-border",
+                        customInvalid || (buyError && option.kind === "custom")
+                          ? "border-destructive"
+                          : "border-border",
                       )}
                       placeholder={`${CUSTOM_AMOUNT_MIN_GBP}`}
                     />
@@ -264,7 +277,9 @@ export default function GiftVouchers() {
                     id={`${customInputId}-hint`}
                     className={cn(
                       "mt-2 text-xs leading-relaxed",
-                      customInvalid ? "text-destructive" : "text-muted-foreground",
+                      customInvalid || (buyError && option.kind === "custom")
+                        ? "text-destructive"
+                        : "text-muted-foreground",
                     )}
                   >
                     Whole pounds from {formatGbp(CUSTOM_AMOUNT_MIN_GBP)} to{" "}
@@ -332,7 +347,7 @@ export default function GiftVouchers() {
             <li>Transferable</li>
             <li>Non-refundable</li>
             <li>Cannot be exchanged for cash</li>
-            <li>Valid for consultations and treatments only, not for medicines.</li>
+            <li>Valid for consultations and treatments at The Oxford Wellness Doctor.</li>
           </ul>
         </FadeIn>
 
