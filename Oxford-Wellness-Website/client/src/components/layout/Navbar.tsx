@@ -133,9 +133,23 @@ export default function Navbar() {
       <div className="container-page grid grid-cols-[1fr_auto] lg:grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
         <Link
           href={homeHref}
-          className="relative z-[60] justify-self-start whitespace-nowrap font-sans text-[15px] font-semibold tracking-tight text-primary shrink-0"
+          className="relative z-[60] justify-self-start shrink-0"
+          aria-label={brand}
         >
-          {brand}
+          {pain ? (
+            <span className="whitespace-nowrap font-sans text-[15px] font-semibold tracking-tight text-primary">
+              {brand}
+            </span>
+          ) : (
+            <img
+              src="/brand/lockup-compact.svg"
+              alt="The Oxford Wellness Doctor"
+              width={177}
+              height={40}
+              className="h-[34px] w-[150px] lg:h-10 lg:w-[177px]"
+              decoding="async"
+            />
+          )}
         </Link>
 
         {!pain ? (
