@@ -222,8 +222,8 @@ export default function GiftVouchers() {
               </div>
             </div>
 
-            {/* Reserved slot so Custom amount does not shift the Buy button. */}
-            <div className="min-h-[5.25rem] mt-4 mb-6">
+            {/* Fixed-height slot so choosing Custom never shifts the Buy button. */}
+            <div className="mt-4 mb-6 h-[7.5rem]">
               {option.kind === "custom" ? (
                 <div>
                   <label
@@ -289,10 +289,6 @@ export default function GiftVouchers() {
               ) : consultationPending ? (
                 <p className="text-sm font-medium text-muted-foreground pt-1">
                   Price to be confirmed
-                </p>
-              ) : option.amountGbp != null ? (
-                <p className="text-sm text-muted-foreground pt-1">
-                  {formatGbp(option.amountGbp)}
                 </p>
               ) : null}
             </div>
