@@ -2,6 +2,9 @@ import { createLazyRoute, type LazyPage } from "@/lib/lazyRoute";
 
 /** Exact-path lazy pages (homepage stays eager in App.tsx). */
 export const Services = createLazyRoute(() => import("@/pages/services"));
+export const TreatmentCategoryPage = createLazyRoute(() => import("@/pages/treatments/category"));
+export const ConcernsHub = createLazyRoute(() => import("@/pages/concerns/index"));
+export const ConcernDetail = createLazyRoute(() => import("@/pages/concerns/concern"));
 export const About = createLazyRoute(() => import("@/pages/about"));
 export const Contact = createLazyRoute(() => import("@/pages/contact"));
 export const AIPreConsult = createLazyRoute(() => import("@/pages/ai-pre-consult"));
@@ -86,6 +89,12 @@ const EXACT_PAGES: Record<string, LazyPage> = {
   "/programmes/skin-health-regeneration": SkinHealthProgramme,
   "/programmes/intimate-wellness": IntimateWellnessProgramme,
   "/treatments": Services,
+  "/treatments/womens-health": TreatmentCategoryPage,
+  "/treatments/intimate-health": TreatmentCategoryPage,
+  "/treatments/longevity": TreatmentCategoryPage,
+  "/treatments/skin": TreatmentCategoryPage,
+  "/treatments/body": TreatmentCategoryPage,
+  "/concerns": ConcernsHub,
   "/treatments/anti-wrinkle-injections-oxford": AntiWrinkle,
   "/treatments/dermal-fillers-oxford": DermalFillers,
   "/treatments/lip-fillers-oxford": LipFillers,
@@ -159,6 +168,7 @@ function pageForPath(pathname: string): LazyPage | null {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (path === "/") return null;
   if (EXACT_PAGES[path]) return EXACT_PAGES[path];
+  if (path.startsWith("/concerns/") && path !== "/concerns") return ConcernDetail;
   if (path.startsWith("/oxford-pain-doctor/library/")) return PainLibraryArticle;
   return NotFound;
 }
