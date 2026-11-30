@@ -11,13 +11,14 @@ import menuMorpheus8 from "@/assets/treatments/menu-morpheus8.jpg";
 import menuSkinAesthetics from "@/assets/treatments/menu-skin-aesthetics.jpg";
 import menuWeightScale from "@/assets/treatments/menu-weight-scale.jpg";
 import menuWeightBody from "@/assets/treatments/menu-weight-body.jpg";
-import skinMorpheus8 from "@/assets/treatments/skin-morpheus8.jpg";
+import journeyBotanical from "@/assets/journey-botanical.png";
+import journeyDoorway from "@/assets/journey-doorway.png";
+import journeyNotebook from "@/assets/journey-notebook.png";
 
 export type CatalogCard = {
   name: string;
   href: string;
   description: string;
-  /** Watercolour asset URL, or null for a Cormorant initial tone card. */
   image: string | null;
   imageAlt: string;
   imageWidth: number;
@@ -45,26 +46,7 @@ const CARD_H = 800;
 const HERO_W = 1600;
 const HERO_H = 900;
 
-/** Tone card (no photo) — keeps carousels visually consistent. */
-function tone(
-  name: string,
-  href: string,
-  description: string,
-  fromPrice?: string | null,
-): CatalogCard {
-  return {
-    name,
-    href,
-    description,
-    image: null,
-    imageAlt: "",
-    imageWidth: CARD_W,
-    imageHeight: CARD_H,
-    fromPrice: fromPrice ?? null,
-  };
-}
-
-function watercolour(
+function card(
   name: string,
   href: string,
   description: string,
@@ -87,6 +69,10 @@ function watercolour(
 export const treatmentsHubIntro =
   "Doctor-led care for women's health, skin and body at Belsyre Court in Oxford. Browse by category, then book a consultation with Dr Inga Taganova, GP.";
 
+/**
+ * Category pages use watercolour art only. Images may repeat across pages,
+ * but never twice on the same page (including the hero).
+ */
 export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
   {
     slug: "womens-health",
@@ -105,7 +91,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
         id: "womens-health-consultations",
         title: "Consultations and care",
         cards: [
-          watercolour(
+          card(
             "Menopause consultation",
             "/menopause-clinic-oxford",
             "Assessment of midlife symptoms and a clear plan for next steps.",
@@ -113,29 +99,35 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             "Watercolour of an olive branch and blossom",
             "From £275",
           ),
-          watercolour(
+          card(
             "Perimenopause",
             "/perimenopause-oxford",
             "Support for irregular cycles, fatigue and early midlife change.",
             menuWomensHealth,
             "Watercolour study for women's health",
           ),
-          tone(
+          card(
             "Women's health consultation",
             "/womens-health-oxford",
             "A broader review of hormones, energy and wellbeing.",
+            typeFillers,
+            "Watercolour of a dusty-rose peony",
             "From £275",
           ),
-          tone(
+          card(
             "Vitamin B12",
             "/treatments/vitamin-b12-injection-oxford",
             "Intramuscular B12 in clinic after a short review.",
+            typeAntiWrinkle,
+            "Watercolour of a blue flax flower and fern",
             "From £45",
           ),
-          tone(
+          card(
             "Medical form completion",
             "/treatments/medical-form-completion-oxford",
             "GP completion and signature of medical forms.",
+            typeSkinBoosters,
+            "Watercolour of a pale blue hydrangea",
             "From £75",
           ),
         ],
@@ -159,7 +151,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
         id: "intimate-health-care",
         title: "Consultations and treatments",
         cards: [
-          watercolour(
+          card(
             "Intimate health consultation",
             "/sexual-wellness-oxford",
             "A confidential conversation about comfort and next steps.",
@@ -167,7 +159,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             "Watercolour of olive leaves and a blush flower",
             "From £150",
           ),
-          watercolour(
+          card(
             "Forma V",
             "/treatments/votiva-forma-v-oxford",
             "Radiofrequency support for intimate comfort after assessment.",
@@ -175,10 +167,12 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             "Watercolour of a pale blue hydrangea",
             "From £450",
           ),
-          tone(
+          card(
             "Neauvia N Rose",
             "/treatments/neauvia-n-rose-intimate-rejuvenation-oxford",
             "Intimate hyaluronic acid treatment, confirmed at consultation.",
+            typeWomensHealth,
+            "Watercolour of an olive branch and blossom",
           ),
         ],
       },
@@ -201,22 +195,26 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
         id: "longevity-care",
         title: "Consultations and plans",
         cards: [
-          watercolour(
+          card(
             "Longevity consultation",
             "/longevity-medicine-oxford",
             "A structured review of midlife health and prevention priorities.",
             typeAntiWrinkle,
             "Watercolour of a blue flax flower and fern",
           ),
-          tone(
+          card(
             "Personalised treatment plans",
             "/personalised-treatment-plans",
             "A coordinated plan after consultation across related concerns.",
+            typeRejuvenation,
+            "Watercolour of olive leaves and a blush flower",
           ),
-          tone(
+          card(
             "Postpartum recovery",
             "/postpartum-recovery-oxford",
             "Doctor-led guidance on recovery, comfort and wellbeing after birth.",
+            menuWomensHealth,
+            "Watercolour study for women's health",
           ),
         ],
       },
@@ -239,7 +237,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
         id: "injectables",
         title: "Injectables",
         cards: [
-          watercolour(
+          card(
             "Lines and wrinkles",
             "/treatments/anti-wrinkle-injections-oxford",
             "Softening forehead lines, frown lines and crow's feet.",
@@ -247,7 +245,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             "Watercolour of a blue flax flower and fern",
             "From £230",
           ),
-          watercolour(
+          card(
             "Dermal fillers",
             "/treatments/dermal-fillers-oxford",
             "Hyaluronic acid to restore volume in selected areas.",
@@ -255,13 +253,15 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             "Watercolour of a dusty-rose peony",
             "From £250",
           ),
-          tone(
+          card(
             "Lip fillers",
             "/treatments/lip-fillers-oxford",
             "Subtle definition or volume in the lips after assessment.",
+            typeSkinBoosters,
+            "Watercolour of a pale blue hydrangea",
             "From £320",
           ),
-          watercolour(
+          card(
             "Filler dissolving",
             "/treatments/filler-dissolving-oxford",
             "Careful adjustment when previous filler needs revision.",
@@ -269,16 +269,20 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             "Watercolour skin aesthetics study",
             "From £275",
           ),
-          tone(
+          card(
             "Jaw and grinding treatment",
             "/treatments/jaw-slimming-teeth-grinding-oxford",
             "Treatment of the jaw muscles for tension or grinding.",
+            typeWomensHealth,
+            "Watercolour of an olive branch and blossom",
             "From £295",
           ),
-          tone(
+          card(
             "Excessive sweating",
             "/treatments/excessive-sweating-treatment-oxford",
             "Underarm treatment where it is clinically suitable.",
+            journeyNotebook,
+            "Watercolour notebook study",
             "From £450",
           ),
         ],
@@ -287,18 +291,20 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
         id: "skin-boosters",
         title: "Skin boosters",
         cards: [
-          watercolour(
+          card(
             "Profhilo",
             "/treatments/profhilo-oxford",
             "Injectable hyaluronic acid for firmness and glow.",
-            typeSkinBoosters,
-            "Watercolour of a pale blue hydrangea",
+            typeRejuvenation,
+            "Watercolour of olive leaves and a blush flower",
             "From £350",
           ),
-          tone(
+          card(
             "Skin boosters and polynucleotides",
             "/treatments/skin-boosters-oxford",
             "Injectable support for hydration and skin quality.",
+            menuWomensHealth,
+            "Watercolour study for women's health",
             "From £250",
           ),
         ],
@@ -307,7 +313,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
         id: "skin-rejuvenation",
         title: "Skin rejuvenation",
         cards: [
-          watercolour(
+          card(
             "Morpheus8",
             "/treatments/morpheus8-oxford",
             "Radiofrequency microneedling for texture and firmness.",
@@ -315,39 +321,43 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             "Watercolour Morpheus8 study",
             "From £450",
           ),
-          watercolour(
+          card(
             "Forma",
             "/treatments/forma-facelift-oxford",
             "Radiofrequency firming for facial skin.",
-            skinMorpheus8,
-            "Watercolour skin rejuvenation study",
+            menuWeightScale,
+            "Watercolour of a brass balance scale",
             "From £195",
           ),
-          watercolour(
+          card(
             "Lumecca IPL",
             "/treatments/lumecca-ipl-oxford",
             "Intense pulsed light for pigment and redness.",
-            typeRejuvenation,
-            "Watercolour of olive leaves and a blush flower",
+            menuWomensFigure,
+            "Watercolour of a female figure with vine leaves",
             "From £175",
           ),
-          tone(
+          card(
             "Chemical peels",
             "/treatments/chemical-peels-oxford",
             "Medical-grade peels for tone and fine texture.",
+            menuWeightBody,
+            "Watercolour body care study",
             "From £125",
           ),
-          watercolour(
+          card(
             "Menopause and skin",
             "/menopause-skin",
             "How midlife change shows in the skin, and what may help.",
-            typeWomensHealth,
-            "Watercolour of an olive branch and blossom",
+            journeyBotanical,
+            "Watercolour botanical study",
           ),
-          tone(
+          card(
             "Skin clinic",
             "/skin-clinic-oxford",
             "A broader doctor-led skin consultation in Oxford.",
+            journeyDoorway,
+            "Watercolour doorway study",
           ),
         ],
       },
@@ -370,7 +380,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
         id: "body-treatments",
         title: "Body treatments",
         cards: [
-          watercolour(
+          card(
             "Forma Plus",
             "/treatments/forma-plus-body-contouring-oxford",
             "Radiofrequency firming for areas such as the abdomen and arms.",
@@ -378,7 +388,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             "Watercolour of an olive branch",
             "From £250",
           ),
-          watercolour(
+          card(
             "InMode FX",
             "/treatments/inmode-fx-skin-tightening-oxford",
             "Body treatment for firmness and the look of cellulite.",
@@ -399,12 +409,11 @@ export function getTreatmentCategory(slug: string): TreatmentCategory | undefine
 export type MegaMenuItem = { name: string; href: string };
 export type MegaMenuGroup = { title: string; href: string; items: MegaMenuItem[] };
 
-/** Desktop mega-menu: one column per category with its treatment links. */
 export const treatmentMegaMenu: MegaMenuGroup[] = TREATMENT_CATEGORIES.map((category) => ({
   title: category.name,
   href: `/treatments/${category.slug}`,
   items: category.rows.flatMap((row) =>
-    row.cards.map((card) => ({ name: card.name, href: card.href })),
+    row.cards.map((cardItem) => ({ name: cardItem.name, href: cardItem.href })),
   ),
 }));
 
@@ -412,7 +421,6 @@ export const TREATMENT_CATEGORY_PATHS = TREATMENT_CATEGORIES.map(
   (c) => `/treatments/${c.slug}`,
 );
 
-/** Hub cards for /treatments overview — each category hero once. */
 export const treatmentHubCards: CatalogCard[] = TREATMENT_CATEGORIES.map((category) => ({
   name: category.name,
   href: `/treatments/${category.slug}`,
