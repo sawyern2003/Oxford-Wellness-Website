@@ -27,6 +27,16 @@ const painNavLinks = [
   { name: "Wellness", href: "/" },
 ];
 
+/** Compact lockup aspect ≈ 2000×453 → ~4.415:1 */
+const LOGO_DESKTOP = { w: 212, h: 48 };
+const LOGO_MOBILE = { w: 177, h: 40 };
+
+const navyFocus =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#293C56]";
+
+const creamFocus =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -49,6 +59,11 @@ export default function Navbar() {
       location.startsWith("/menopause-skin"));
   const homeHref = pain ? "/oxford-pain-doctor" : "/";
   const brand = pain ? "The Oxford Pain Doctor" : "The Oxford Wellness Doctor";
+  // Cream menu sheet: bar matches cream so navy logo/X meet AA; otherwise sticky navy.
+  const menuChrome = isOpen;
+  const lockupSrc = menuChrome
+    ? "/brand/lockup-compact.svg"
+    : "/brand/lockup-compact-cream.svg";
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -120,33 +135,53 @@ export default function Navbar() {
     return location.startsWith(href);
   };
 
+  const navLinkClass = (active: boolean) =>
+    cn(
+      "text-sm whitespace-nowrap transition-colors shrink-0 border-b border-transparent",
+      navyFocus,
+      active
+        ? "text-[#F5ECDC] font-medium border-[#7EA4CD]"
+        : "text-[#F5ECDC]/90 hover:text-[#F5ECDC] hover:border-[#7EA4CD]",
+    );
+
   return (
     <header
       ref={headerRef}
       className={cn(
         "fixed top-0 w-full z-50 transition-all duration-300",
-        scrolled || helpOpen || isOpen
+        menuChrome
           ? "bg-background border-b border-border/80 py-3"
-          : "bg-background/90 py-4",
+          : cn(
+              "bg-[#293C56] text-[#F5ECDC]",
+              scrolled || helpOpen ? "py-3 shadow-sm" : "py-4",
+            ),
       )}
     >
       <div className="container-page grid grid-cols-[1fr_auto] lg:grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
         <Link
           href={homeHref}
-          className="relative z-[60] justify-self-start shrink-0"
+          className={cn(
+            "relative z-[60] justify-self-start shrink-0 rounded-sm",
+            menuChrome ? creamFocus : navyFocus,
+          )}
           aria-label={brand}
         >
           {pain ? (
-            <span className="whitespace-nowrap font-sans text-[15px] font-semibold tracking-tight text-primary">
+            <span
+              className={cn(
+                "whitespace-nowrap font-sans text-[15px] font-semibold tracking-tight",
+                menuChrome ? "text-primary" : "text-[#F5ECDC]",
+              )}
+            >
               {brand}
             </span>
           ) : (
             <img
-              src="/brand/lockup-compact.svg"
+              src={lockupSrc}
               alt="The Oxford Wellness Doctor"
-              width={177}
-              height={40}
-              className="h-[34px] w-[150px] lg:h-10 lg:w-[177px]"
+              width={LOGO_DESKTOP.w}
+              height={LOGO_DESKTOP.h}
+              className="h-10 w-[177px] lg:h-12 lg:w-[212px]"
               decoding="async"
             />
           )}
@@ -174,12 +209,7 @@ export default function Navbar() {
                     aria-controls="how-can-we-help"
                     onClick={() => setHelpOpen(true)}
                     onFocus={openHelp}
-                    className={cn(
-                      "text-sm whitespace-nowrap transition-colors",
-                      helpOpen || treatmentsActive
-                        ? "text-primary font-medium"
-                        : "text-muted-foreground hover:text-primary",
-                    )}
+                    className={navLinkClass(helpOpen || treatmentsActive)}
                   >
                     {link.name}
                   </button>
@@ -190,12 +220,9 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "text-sm whitespace-nowrap transition-colors shrink-0",
-                    // Journal stays in the footer below 1536px so the logo never wraps.
+                    navLinkClass(isActive(link.href)),
+                    // Journal stays in the footer below 1536px so the logo never overflows.
                     link.href === "/blog" && "hidden 2xl:inline",
-                    isActive(link.href)
-                      ? "text-primary font-medium"
-                      : "text-muted-foreground hover:text-primary",
                   )}
                 >
                   {link.name}
@@ -206,16 +233,7 @@ export default function Navbar() {
         ) : (
           <nav className="hidden min-w-0 lg:flex items-center justify-center gap-3 xl:gap-4 2xl:gap-5">
             {painNavLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "text-sm whitespace-nowrap transition-colors shrink-0",
-                  isActive(link.href)
-                    ? "text-primary font-medium"
-                    : "text-muted-foreground hover:text-primary",
-                )}
-              >
+              <Link key={link.href} href={link.href} className={navLinkClass(isActive(link.href))}>
                 {link.name}
               </Link>
             ))}
@@ -224,19 +242,42 @@ export default function Navbar() {
 
         <div className="relative z-[60] flex shrink-0 items-center justify-self-end gap-2 sm:gap-3">
           <Link href={pain ? PAIN_BOOK_HREF : "/book"} className="hidden lg:inline-flex">
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-4 xl:px-5 h-9 text-sm font-medium whitespace-nowrap">
+            <Button
+              className={cn(
+                "rounded-full px-4 xl:px-5 h-9 text-sm font-medium whitespace-nowrap",
+                menuChrome
+                  ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                  : cn(
+                      "bg-[#F5ECDC] text-[#293C56] hover:bg-[#F5ECDC]/90",
+                      navyFocus,
+                    ),
+              )}
+            >
               Book a consultation
             </Button>
           </Link>
           <Link href={pain ? PAIN_BOOK_HREF : "/book"} className="lg:hidden">
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-3.5 h-9 text-xs font-medium">
+            <Button
+              className={cn(
+                "rounded-full px-3.5 h-9 text-xs font-medium",
+                menuChrome
+                  ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                  : cn(
+                      "bg-[#F5ECDC] text-[#293C56] hover:bg-[#F5ECDC]/90",
+                      navyFocus,
+                    ),
+              )}
+            >
               Book
             </Button>
           </Link>
           <button
-            className="lg:hidden text-primary p-1"
+            className={cn(
+              "lg:hidden rounded-sm p-1",
+              menuChrome ? cn("text-primary", creamFocus) : cn("text-[#F5ECDC]", navyFocus),
+            )}
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -263,6 +304,7 @@ export default function Navbar() {
                       href={link.href}
                       className={cn(
                         "block py-3 text-base border-b border-border/50",
+                        creamFocus,
                         isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground",
                       )}
                       onClick={() => setIsOpen(false)}
@@ -278,6 +320,7 @@ export default function Navbar() {
                   href={link.href}
                   className={cn(
                     "block py-3 text-base border-b border-border/50",
+                    creamFocus,
                     isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground",
                   )}
                   onClick={() => setIsOpen(false)}
@@ -288,7 +331,10 @@ export default function Navbar() {
             )}
             <Link href={pain ? PAIN_BOOK_HREF : "/book"}>
               <Button
-                className="w-full mt-6 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90"
+                className={cn(
+                  "w-full mt-6 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90",
+                  creamFocus,
+                )}
                 onClick={() => setIsOpen(false)}
               >
                 Book a consultation
