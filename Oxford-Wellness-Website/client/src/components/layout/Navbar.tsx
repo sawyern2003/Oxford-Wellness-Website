@@ -29,17 +29,23 @@ const painNavLinks = [
 
 /** Compact lockup aspect ≈ 2000×453 → ~4.415:1 */
 const LOGO_DESKTOP = { w: 212, h: 48 };
-const LOGO_MOBILE = { w: 177, h: 40 };
 
-const navyFocus =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#293C56]";
+const SCROLL_THRESHOLD_PX = 56;
 
-const creamFocus =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+const motion =
+  "transition-[background-color,color,border-color,box-shadow,opacity] duration-300 ease-out motion-reduce:duration-0 motion-reduce:transition-none";
+
+function focusRing(onNavy: boolean) {
+  return cn(
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2",
+    onNavy ? "focus-visible:ring-offset-[#293C56]" : "focus-visible:ring-offset-[#F5ECDC]",
+  );
+}
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
+  // Default false so prerender / first paint stays navy at the top of the page.
   const [scrolled, setScrolled] = useState(false);
   const [location] = useLocation();
   const headerRef = useRef<HTMLElement>(null);
@@ -59,15 +65,15 @@ export default function Navbar() {
       location.startsWith("/menopause-skin"));
   const homeHref = pain ? "/oxford-pain-doctor" : "/";
   const brand = pain ? "The Oxford Pain Doctor" : "The Oxford Wellness Doctor";
-  // Cream menu sheet: bar matches cream so navy logo/X meet AA; otherwise sticky navy.
-  const menuChrome = isOpen;
-  const lockupSrc = menuChrome
-    ? "/brand/lockup-compact.svg"
-    : "/brand/lockup-compact-cream.svg";
+
+  // Mobile open menu stays cream with navy chrome (unchanged). Scrolled → cream header.
+  const light = isOpen || scrolled;
+  const onNavy = !light;
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD_PX);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -137,53 +143,91 @@ export default function Navbar() {
 
   const navLinkClass = (active: boolean) =>
     cn(
-      "text-sm whitespace-nowrap transition-colors shrink-0 border-b border-transparent",
-      navyFocus,
-      active
-        ? "text-[#F5ECDC] font-medium border-[#7EA4CD]"
-        : "text-[#F5ECDC]/90 hover:text-[#F5ECDC] hover:border-[#7EA4CD]",
+      "text-sm whitespace-nowrap shrink-0 border-b border-transparent",
+      motion,
+      focusRing(onNavy),
+      onNavy
+        ? active
+          ? "text-[#F5ECDC] font-medium border-[#7EA4CD]"
+          : "text-[#F5ECDC]/90 hover:text-[#F5ECDC] hover:border-[#7EA4CD]"
+        : active
+          ? "text-[#293C56] font-medium border-[#7EA4CD]"
+          : "text-[#293C56]/85 hover:text-[#293C56] hover:border-[#7EA4CD]",
     );
+
+  const bookClass = cn(
+    "rounded-full h-9 text-sm font-medium whitespace-nowrap",
+    motion,
+    focusRing(onNavy),
+    onNavy
+      ? "bg-[#F5ECDC] text-[#293C56] hover:bg-[#F5ECDC]/90 border-transparent"
+      : "bg-[#293C56] text-[#F5ECDC] hover:bg-[#293C56]/90 border-transparent",
+  );
 
   return (
     <header
       ref={headerRef}
       className={cn(
-        "fixed top-0 w-full z-50 transition-all duration-300",
-        menuChrome
-          ? "bg-background border-b border-border/80 py-3"
-          : cn(
+        "fixed top-0 w-full z-50",
+        motion,
+        onNavy
+          ? cn(
               "bg-[#293C56] text-[#F5ECDC]",
-              scrolled || helpOpen ? "py-3 shadow-sm" : "py-4",
+              scrolled || helpOpen || isOpen ? "py-3" : "py-4",
+            )
+          : cn(
+              "bg-[#F5ECDC] text-[#293C56] border-b border-[#293C56]/10 shadow-sm",
+              "py-3",
             ),
       )}
     >
       <div className="container-page grid grid-cols-[1fr_auto] lg:grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
         <Link
           href={homeHref}
-          className={cn(
-            "relative z-[60] justify-self-start shrink-0 rounded-sm",
-            menuChrome ? creamFocus : navyFocus,
-          )}
+          className={cn("relative z-[60] justify-self-start shrink-0 rounded-sm", focusRing(onNavy))}
           aria-label={brand}
         >
           {pain ? (
             <span
               className={cn(
                 "whitespace-nowrap font-sans text-[15px] font-semibold tracking-tight",
-                menuChrome ? "text-primary" : "text-[#F5ECDC]",
+                motion,
+                onNavy ? "text-[#F5ECDC]" : "text-[#293C56]",
               )}
             >
               {brand}
             </span>
           ) : (
-            <img
-              src={lockupSrc}
-              alt="The Oxford Wellness Doctor"
-              width={LOGO_DESKTOP.w}
-              height={LOGO_DESKTOP.h}
-              className="h-10 w-[177px] lg:h-12 lg:w-[212px]"
-              decoding="async"
-            />
+            <span
+              className="relative block h-10 w-[177px] lg:h-12 lg:w-[212px]"
+              aria-hidden={false}
+            >
+              {/* Stacked lockups crossfade with no layout shift. */}
+              <img
+                src="/brand/lockup-compact-cream.svg"
+                alt=""
+                width={LOGO_DESKTOP.w}
+                height={LOGO_DESKTOP.h}
+                className={cn(
+                  "absolute inset-0 h-full w-full object-contain",
+                  motion,
+                  onNavy ? "opacity-100" : "opacity-0",
+                )}
+                decoding="async"
+              />
+              <img
+                src="/brand/lockup-compact.svg"
+                alt="The Oxford Wellness Doctor"
+                width={LOGO_DESKTOP.w}
+                height={LOGO_DESKTOP.h}
+                className={cn(
+                  "absolute inset-0 h-full w-full object-contain",
+                  motion,
+                  onNavy ? "opacity-0" : "opacity-100",
+                )}
+                decoding="async"
+              />
+            </span>
           )}
         </Link>
 
@@ -242,39 +286,17 @@ export default function Navbar() {
 
         <div className="relative z-[60] flex shrink-0 items-center justify-self-end gap-2 sm:gap-3">
           <Link href={pain ? PAIN_BOOK_HREF : "/book"} className="hidden lg:inline-flex">
-            <Button
-              className={cn(
-                "rounded-full px-4 xl:px-5 h-9 text-sm font-medium whitespace-nowrap",
-                menuChrome
-                  ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                  : cn(
-                      "bg-[#F5ECDC] text-[#293C56] hover:bg-[#F5ECDC]/90",
-                      navyFocus,
-                    ),
-              )}
-            >
-              Book a consultation
-            </Button>
+            <Button className={cn(bookClass, "px-4 xl:px-5")}>Book a consultation</Button>
           </Link>
           <Link href={pain ? PAIN_BOOK_HREF : "/book"} className="lg:hidden">
-            <Button
-              className={cn(
-                "rounded-full px-3.5 h-9 text-xs font-medium",
-                menuChrome
-                  ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                  : cn(
-                      "bg-[#F5ECDC] text-[#293C56] hover:bg-[#F5ECDC]/90",
-                      navyFocus,
-                    ),
-              )}
-            >
-              Book
-            </Button>
+            <Button className={cn(bookClass, "px-3.5 text-xs")}>Book</Button>
           </Link>
           <button
             className={cn(
               "lg:hidden rounded-sm p-1",
-              menuChrome ? cn("text-primary", creamFocus) : cn("text-[#F5ECDC]", navyFocus),
+              motion,
+              focusRing(onNavy),
+              onNavy ? "text-[#F5ECDC]" : "text-[#293C56]",
             )}
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? "Close menu" : "Open menu"}
@@ -303,8 +325,7 @@ export default function Navbar() {
                       key={link.href}
                       href={link.href}
                       className={cn(
-                        "block py-3 text-base border-b border-border/50",
-                        creamFocus,
+                        "block py-3 text-base border-b border-border/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5ECDC]",
                         isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground",
                       )}
                       onClick={() => setIsOpen(false)}
@@ -319,8 +340,7 @@ export default function Navbar() {
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    "block py-3 text-base border-b border-border/50",
-                    creamFocus,
+                    "block py-3 text-base border-b border-border/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5ECDC]",
                     isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground",
                   )}
                   onClick={() => setIsOpen(false)}
@@ -331,10 +351,7 @@ export default function Navbar() {
             )}
             <Link href={pain ? PAIN_BOOK_HREF : "/book"}>
               <Button
-                className={cn(
-                  "w-full mt-6 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90",
-                  creamFocus,
-                )}
+                className="w-full mt-6 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5ECDC]"
                 onClick={() => setIsOpen(false)}
               >
                 Book a consultation
