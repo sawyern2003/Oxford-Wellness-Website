@@ -91,6 +91,9 @@ import {
   PainHowWeHelp,
   PainLibrary,
   PainLibraryArticle,
+  TreatmentCategoryPage,
+  ConcernsHub,
+  ConcernDetail,
   isPathPreloaded,
 } from "@/routes/lazyPages";
 
@@ -112,6 +115,25 @@ function Router() {
         <Route path="/programmes/skin-health-regeneration" component={SkinHealthProgramme} />
         <Route path="/programmes/intimate-wellness" component={IntimateWellnessProgramme} />
         <Route path="/treatments" component={Services} />
+        <Route path="/treatments/womens-health">
+          {() => <TreatmentCategoryPage slug="womens-health" />}
+        </Route>
+        <Route path="/treatments/intimate-health">
+          {() => <TreatmentCategoryPage slug="intimate-health" />}
+        </Route>
+        <Route path="/treatments/longevity">
+          {() => <TreatmentCategoryPage slug="longevity" />}
+        </Route>
+        <Route path="/treatments/skin">
+          {() => <TreatmentCategoryPage slug="skin" />}
+        </Route>
+        <Route path="/treatments/body">
+          {() => <TreatmentCategoryPage slug="body" />}
+        </Route>
+        <Route path="/concerns" component={ConcernsHub} />
+        <Route path="/concerns/:slug">
+          {(params) => <ConcernDetail slug={params.slug} />}
+        </Route>
         <Route path="/treatments/anti-wrinkle-injections-oxford" component={AntiWrinkle} />
         <Route path="/treatments/dermal-fillers-oxford" component={DermalFillers} />
         <Route path="/treatments/lip-fillers-oxford" component={LipFillers} />

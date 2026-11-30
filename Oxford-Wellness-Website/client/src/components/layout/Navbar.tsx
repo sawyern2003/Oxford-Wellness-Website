@@ -4,7 +4,11 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { isPainRoute, PAIN_BOOK_HREF, PAIN_CONTACT_HREF } from "@/lib/brand";
-import { TreatmentMenuMobile, TreatmentMenuPanel } from "@/components/layout/TreatmentMenu";
+import {
+  TreatmentsMenuPanel,
+  ConcernsMenuPanel,
+  TreatmentsConcernsMobile,
+} from "@/components/layout/TreatmentsConcernsMenus";
 
 const wellnessNavLinks = [
   { name: "About", href: "/about" },
@@ -21,22 +25,30 @@ const painNavLinks = [
   { name: "Wellness", href: "/" },
 ];
 
+type MegaKey = "treatments" | "concerns" | null;
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [helpOpen, setHelpOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState<MegaKey>(null);
   const [scrolled, setScrolled] = useState(false);
   const [location] = useLocation();
   const headerRef = useRef<HTMLElement>(null);
-  const helpCloseTimer = useRef<number | null>(null);
+  const megaCloseTimer = useRef<number | null>(null);
   const pain = isPainRoute(location);
   const navLinks = pain ? painNavLinks : wellnessNavLinks;
-  const helpActive =
+  const treatmentsActive =
     !pain &&
     (location.startsWith("/treatments") ||
       location.startsWith("/personalised-treatment-plans") ||
       location.startsWith("/womens-health") ||
       location.startsWith("/menopause-clinic") ||
-      location.startsWith("/perimenopause"));
+      location.startsWith("/perimenopause") ||
+      location.startsWith("/sexual-wellness") ||
+      location.startsWith("/longevity-medicine") ||
+      location.startsWith("/postpartum-recovery") ||
+      location.startsWith("/skin-clinic") ||
+      location.startsWith("/menopause-skin"));
+  const concernsActive = !pain && location.startsWith("/concerns");
   const homeHref = pain ? "/oxford-pain-doctor" : "/";
   const brand = pain ? "The Oxford Pain Doctor" : "The Oxford Wellness Doctor";
 
@@ -48,35 +60,35 @@ export default function Navbar() {
 
   useEffect(() => {
     setIsOpen(false);
-    setHelpOpen(false);
+    setMegaOpen(null);
   }, [location]);
 
-  const clearHelpClose = () => {
-    if (helpCloseTimer.current !== null) {
-      window.clearTimeout(helpCloseTimer.current);
-      helpCloseTimer.current = null;
+  const clearMegaClose = () => {
+    if (megaCloseTimer.current !== null) {
+      window.clearTimeout(megaCloseTimer.current);
+      megaCloseTimer.current = null;
     }
   };
 
-  const openHelp = () => {
-    clearHelpClose();
-    setHelpOpen(true);
+  const openMega = (key: MegaKey) => {
+    clearMegaClose();
+    setMegaOpen(key);
   };
 
-  const scheduleHelpClose = () => {
-    clearHelpClose();
-    helpCloseTimer.current = window.setTimeout(() => setHelpOpen(false), 220);
+  const scheduleMegaClose = () => {
+    clearMegaClose();
+    megaCloseTimer.current = window.setTimeout(() => setMegaOpen(null), 220);
   };
 
-  useEffect(() => () => clearHelpClose(), []);
+  useEffect(() => () => clearMegaClose(), []);
 
   useEffect(() => {
-    if (!helpOpen) return;
+    if (!megaOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setHelpOpen(false);
+      if (event.key === "Escape") setMegaOpen(null);
     };
     const onPointer = (event: MouseEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) setHelpOpen(false);
+      if (!headerRef.current?.contains(event.target as Node)) setMegaOpen(null);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onPointer);
@@ -84,16 +96,11 @@ export default function Navbar() {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onPointer);
     };
-  }, [helpOpen]);
+  }, [megaOpen]);
 
-  const closeMenus = (href?: string) => {
-    setHelpOpen(false);
+  const closeMenus = (_href?: string) => {
+    setMegaOpen(null);
     setIsOpen(false);
-    const hash = href?.split("#")[1];
-    if (!hash || window.location.pathname !== "/treatments") return;
-    window.setTimeout(() => {
-      document.getElementById(hash)?.scrollIntoView();
-    }, 0);
   };
 
   const isActive = (href: string) => {
@@ -106,7 +113,7 @@ export default function Navbar() {
       ref={headerRef}
       className={cn(
         "fixed top-0 w-full z-50 transition-all duration-300",
-        scrolled || helpOpen ? "bg-white/95 backdrop-blur-md border-b border-border/80 py-3" : "bg-white/80 py-4"
+        scrolled || megaOpen ? "bg-white/95 backdrop-blur-md border-b border-border/80 py-3" : "bg-white/80 py-4"
       )}
     >
       <div className="container-page flex items-center justify-between gap-4">
@@ -133,29 +140,58 @@ export default function Navbar() {
               </Link>
             ))}
           {!pain ? (
-            <div
-              onMouseEnter={openHelp}
-              onMouseLeave={scheduleHelpClose}
-              onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget as Node)) setHelpOpen(false);
-              }}
-            >
-              <button
-                type="button"
-                aria-expanded={helpOpen}
-                aria-haspopup="true"
-                aria-controls="how-can-we-help"
-                onClick={() => setHelpOpen(true)}
-                onFocus={openHelp}
-                className={cn(
-                  "text-sm whitespace-nowrap transition-colors",
-                  helpOpen || helpActive ? "text-primary font-medium" : "text-muted-foreground hover:text-primary"
-                )}
+            <>
+              <div
+                onMouseEnter={() => openMega("treatments")}
+                onMouseLeave={scheduleMegaClose}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node)) setMegaOpen(null);
+                }}
               >
-                Treatments
-              </button>
-              {helpOpen ? <TreatmentMenuPanel onNavigate={closeMenus} /> : null}
-            </div>
+                <button
+                  type="button"
+                  aria-expanded={megaOpen === "treatments"}
+                  aria-haspopup="true"
+                  aria-controls="treatments-mega-menu"
+                  onClick={() => openMega("treatments")}
+                  onFocus={() => openMega("treatments")}
+                  className={cn(
+                    "text-sm whitespace-nowrap transition-colors",
+                    megaOpen === "treatments" || treatmentsActive
+                      ? "text-primary font-medium"
+                      : "text-muted-foreground hover:text-primary"
+                  )}
+                >
+                  Treatments
+                </button>
+                {megaOpen === "treatments" ? <TreatmentsMenuPanel onNavigate={closeMenus} /> : null}
+              </div>
+              <div
+                onMouseEnter={() => openMega("concerns")}
+                onMouseLeave={scheduleMegaClose}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node)) setMegaOpen(null);
+                }}
+              >
+                <button
+                  type="button"
+                  aria-expanded={megaOpen === "concerns"}
+                  aria-haspopup="true"
+                  aria-controls="concerns-mega-menu"
+                  onClick={() => openMega("concerns")}
+                  onFocus={() => openMega("concerns")}
+                  className={cn(
+                    "text-sm whitespace-nowrap transition-colors",
+                    megaOpen === "concerns" || concernsActive
+                      ? "text-primary font-medium"
+                      : "text-muted-foreground hover:text-primary"
+                  )}
+                >
+                  Concerns
+                </button>
+                {megaOpen === "concerns" ? <ConcernsMenuPanel onNavigate={closeMenus} /> : null}
+              </div>
+            </>
           ) : null}
           {navLinks.filter((link) => pain || link.href !== "/about").map((link) => (
             <Link
@@ -213,7 +249,7 @@ export default function Navbar() {
                   </Link>
                 ))
             : null}
-          {!pain ? <TreatmentMenuMobile onNavigate={closeMenus} /> : null}
+          {!pain ? <TreatmentsConcernsMobile onNavigate={closeMenus} /> : null}
           {navLinks.filter((link) => pain || link.href !== "/about").map((link) => (
             <Link
               key={link.href}
