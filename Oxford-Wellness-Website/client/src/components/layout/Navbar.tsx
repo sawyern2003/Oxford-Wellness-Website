@@ -1,6 +1,5 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { isPainRoute, PAIN_BOOK_HREF, PAIN_CONTACT_HREF } from "@/lib/brand";
@@ -30,7 +29,9 @@ const painNavLinks = [
 /** Compact lockup aspect ≈ 2000×453 → ~4.415:1 */
 const LOGO_DESKTOP = { w: 212, h: 48 };
 
-const SCROLL_THRESHOLD_PX = 56;
+/** Hysteresis: enter cream above enter, leave cream below leave. */
+const SCROLL_ENTER_CREAM_PX = 64;
+const SCROLL_LEAVE_CREAM_PX = 48;
 
 const motion =
   "transition-[background-color,color,border-color,box-shadow,opacity] duration-300 ease-out motion-reduce:duration-0 motion-reduce:transition-none";
@@ -65,13 +66,21 @@ export default function Navbar() {
       location.startsWith("/menopause-skin"));
   const homeHref = pain ? "/oxford-pain-doctor" : "/";
   const brand = pain ? "The Oxford Pain Doctor" : "The Oxford Wellness Doctor";
+  const bookHref = pain ? PAIN_BOOK_HREF : "/book";
 
-  // Mobile open menu stays cream with navy chrome (unchanged). Scrolled → cream header.
+  // Mobile open menu stays cream with navy chrome. Scrolled → cream header.
   const light = isOpen || scrolled;
   const onNavy = !light;
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > SCROLL_THRESHOLD_PX);
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled((prev) => {
+        if (!prev && y > SCROLL_ENTER_CREAM_PX) return true;
+        if (prev && y < SCROLL_LEAVE_CREAM_PX) return false;
+        return prev;
+      });
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -155,30 +164,26 @@ export default function Navbar() {
           : "text-[#293C56]/85 hover:text-[#293C56] hover:border-[#7EA4CD]",
     );
 
-  const bookClass = cn(
-    "rounded-full h-9 text-sm font-medium whitespace-nowrap",
+  // Single focusable pill link (no nested <button>).
+  const bookPillClass = cn(
+    "inline-flex items-center justify-center rounded-full h-9 font-medium whitespace-nowrap",
     motion,
     focusRing(onNavy),
     onNavy
-      ? "bg-[#F5ECDC] text-[#293C56] hover:bg-[#F5ECDC]/90 border-transparent"
-      : "bg-[#293C56] text-[#F5ECDC] hover:bg-[#293C56]/90 border-transparent",
+      ? "bg-[#F5ECDC] text-[#293C56] hover:bg-[#F5ECDC]/90"
+      : "bg-[#293C56] text-[#F5ECDC] hover:bg-[#293C56]/90",
   );
 
   return (
     <header
       ref={headerRef}
       className={cn(
-        "fixed top-0 w-full z-50",
+        // Constant py-3 avoids a height jump while colours crossfade (no CLS).
+        "fixed top-0 w-full z-50 py-3",
         motion,
         onNavy
-          ? cn(
-              "bg-[#293C56] text-[#F5ECDC]",
-              scrolled || helpOpen || isOpen ? "py-3" : "py-4",
-            )
-          : cn(
-              "bg-[#F5ECDC] text-[#293C56] border-b border-[#293C56]/10 shadow-sm",
-              "py-3",
-            ),
+          ? "bg-[#293C56] text-[#F5ECDC]"
+          : "bg-[#F5ECDC] text-[#293C56] border-b border-[#293C56]/10 shadow-sm",
       )}
     >
       <div className="container-page grid grid-cols-[1fr_auto] lg:grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
@@ -198,10 +203,7 @@ export default function Navbar() {
               {brand}
             </span>
           ) : (
-            <span
-              className="relative block h-10 w-[177px] lg:h-12 lg:w-[212px]"
-              aria-hidden={false}
-            >
+            <span className="relative block h-10 w-[177px] lg:h-12 lg:w-[212px]">
               {/* Stacked lockups crossfade with no layout shift. */}
               <img
                 src="/brand/lockup-compact-cream.svg"
@@ -285,13 +287,17 @@ export default function Navbar() {
         )}
 
         <div className="relative z-[60] flex shrink-0 items-center justify-self-end gap-2 sm:gap-3">
-          <Link href={pain ? PAIN_BOOK_HREF : "/book"} className="hidden lg:inline-flex">
-            <Button className={cn(bookClass, "px-4 xl:px-5")}>Book a consultation</Button>
+          <Link
+            href={bookHref}
+            className={cn(bookPillClass, "hidden lg:inline-flex px-4 xl:px-5 text-sm")}
+          >
+            Book a consultation
           </Link>
-          <Link href={pain ? PAIN_BOOK_HREF : "/book"} className="lg:hidden">
-            <Button className={cn(bookClass, "px-3.5 text-xs")}>Book</Button>
+          <Link href={bookHref} className={cn(bookPillClass, "lg:hidden px-3.5 text-xs")}>
+            Book
           </Link>
           <button
+            type="button"
             className={cn(
               "lg:hidden rounded-sm p-1",
               motion,
@@ -349,13 +355,12 @@ export default function Navbar() {
                 </Link>
               ))
             )}
-            <Link href={pain ? PAIN_BOOK_HREF : "/book"}>
-              <Button
-                className="w-full mt-6 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5ECDC]"
-                onClick={() => setIsOpen(false)}
-              >
-                Book a consultation
-              </Button>
+            <Link
+              href={bookHref}
+              className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5ECDC]"
+              onClick={() => setIsOpen(false)}
+            >
+              Book a consultation
             </Link>
           </div>
         </div>
