@@ -52,7 +52,7 @@ function paidFromSearch(): boolean {
 }
 
 export default function GiftVouchers() {
-  const groupName = useId();
+  const amountSelectId = useId();
   const customInputId = useId();
   const [selectedId, setSelectedId] = useState<GiftAmountOptionId>(DEFAULT_GIFT_AMOUNT_ID);
   const [customRaw, setCustomRaw] = useState("");
@@ -178,51 +178,51 @@ export default function GiftVouchers() {
               {description}
             </p>
 
-            <fieldset className="mb-2">
-              <legend className="text-sm font-medium text-foreground mb-3">
-                Choose an amount
-              </legend>
-              <div
-                role="radiogroup"
-                aria-label="Gift voucher amount"
-                className="flex flex-wrap gap-2"
+            <div className="mb-2">
+              <label
+                htmlFor={amountSelectId}
+                className="block text-sm font-medium text-foreground mb-3"
               >
-                {GIFT_AMOUNT_OPTIONS.map((opt) => {
-                  const itemId = `${groupName}-${opt.id}`;
-                  const selected = selectedId === opt.id;
-                  return (
-                    <label
-                      key={opt.id}
-                      htmlFor={itemId}
-                      className={cn(
-                        "inline-flex items-center justify-center rounded-full border px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer",
-                        "min-h-10",
-                        "has-[:focus-visible]:outline-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2",
-                        selected
-                          ? "border-primary bg-primary text-primary-foreground"
-                          : "border-border bg-background text-foreground hover:border-primary/40",
-                      )}
-                    >
-                      <input
-                        type="radio"
-                        id={itemId}
-                        name={groupName}
-                        value={opt.id}
-                        checked={selected}
-                        onChange={() => {
-                          setSelectedId(opt.id);
-                          setBuyError(null);
-                        }}
-                        className="sr-only"
-                      />
+                Choose an amount
+              </label>
+              <div className="relative">
+                <select
+                  id={amountSelectId}
+                  value={selectedId}
+                  onChange={(e) => {
+                    setSelectedId(e.target.value as GiftAmountOptionId);
+                    setBuyError(null);
+                  }}
+                  className={cn(
+                    "w-full h-11 appearance-none rounded-full border border-border bg-background",
+                    "pl-5 pr-11 text-sm text-foreground",
+                    "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                  )}
+                >
+                  {GIFT_AMOUNT_OPTIONS.map((opt) => (
+                    <option key={opt.id} value={opt.id}>
                       {opt.label}
-                    </label>
-                  );
-                })}
+                    </option>
+                  ))}
+                </select>
+                <span
+                  className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground"
+                  aria-hidden
+                >
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                    <path
+                      d="M3.5 5.25 7 8.75l3.5-3.5"
+                      stroke="currentColor"
+                      strokeWidth="1.25"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
               </div>
-            </fieldset>
+            </div>
 
-            {/* Reserved slot so chip → custom/consultation does not shift the Buy button. */}
+            {/* Reserved slot so Custom amount does not shift the Buy button. */}
             <div className="min-h-[5.25rem] mt-4 mb-6">
               {option.kind === "custom" ? (
                 <div>
