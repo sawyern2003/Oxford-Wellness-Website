@@ -42,8 +42,8 @@ export default function Hero() {
               </p>
 
               <h1 className="text-primary tracking-tight text-balance text-[2.35rem] sm:text-[2.85rem] lg:text-[3.65rem] xl:text-[4.25rem] leading-[1.12] mb-5 lg:mb-7">
-                Unhurried medicine for women, on{" "}
-                <em className="italic font-normal">Woodstock Road</em>
+                Unhurried medicine for women in{" "}
+                <em className="italic font-normal">North Oxford</em>
               </h1>
 
               <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed text-pretty mb-8 lg:mb-10 max-w-md">
