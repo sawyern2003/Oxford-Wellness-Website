@@ -154,18 +154,19 @@ export default function Navbar() {
     <header
       ref={headerRef}
       className={cn(
-        // Constant py-3 — no padding jump on scroll.
-        "fixed top-0 w-full z-50 py-3 transition-shadow duration-300 motion-reduce:transition-none",
+        // Constant py-4 — matches hero inset, no padding jump on scroll.
+        "fixed top-0 w-full z-50 py-4 transition-shadow duration-300 motion-reduce:transition-none",
         menuChrome
           ? "bg-[#F5ECDC] text-[#293C56] border-b border-border/80"
           : cn("bg-[#293C56] text-[#F5ECDC]", scrolled && "shadow-sm"),
       )}
     >
-      <div className="container-page grid grid-cols-[1fr_auto] lg:grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
+      {/* Full-bleed row: same horizontal padding as homepage hero copy. */}
+      <div className="flex w-full items-center px-6 sm:px-10 lg:px-14 xl:px-20">
         <Link
           href={homeHref}
           className={cn(
-            "relative z-[60] justify-self-start shrink-0 rounded-sm",
+            "relative z-[60] shrink-0 rounded-sm",
             menuChrome ? creamFocus : navyFocus,
           )}
           aria-label={brand}
@@ -195,73 +196,76 @@ export default function Navbar() {
           )}
         </Link>
 
-        {!pain ? (
-          <nav className="hidden min-w-0 lg:flex items-center justify-center gap-3 xl:gap-4 2xl:gap-5">
-            {wellnessCentreLinks.map((link) =>
-              "mega" in link && link.mega === "treatments" ? (
-                <div
-                  key={link.href}
-                  className="shrink-0"
-                  onMouseEnter={openHelp}
-                  onMouseLeave={scheduleHelpClose}
-                  onBlur={(event) => {
-                    if (!event.currentTarget.contains(event.relatedTarget as Node)) {
-                      setHelpOpen(false);
-                    }
-                  }}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={helpOpen}
-                    aria-haspopup="true"
-                    aria-controls="how-can-we-help"
-                    onClick={() => setHelpOpen(true)}
-                    onFocus={openHelp}
-                    className={navLinkClass(helpOpen || treatmentsActive)}
+        {/* Desktop: nav + Book sit toward the right with generous gaps. */}
+        <div className="relative z-[60] ml-8 hidden min-w-0 flex-1 items-center justify-end gap-6 xl:ml-12 xl:gap-8 2xl:gap-10 lg:flex">
+          {!pain ? (
+            <nav className="flex shrink-0 items-center gap-6 xl:gap-8 2xl:gap-10">
+              {wellnessCentreLinks.map((link) =>
+                "mega" in link && link.mega === "treatments" ? (
+                  <div
+                    key={link.href}
+                    className="shrink-0"
+                    onMouseEnter={openHelp}
+                    onMouseLeave={scheduleHelpClose}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+                        setHelpOpen(false);
+                      }
+                    }}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={helpOpen}
+                      aria-haspopup="true"
+                      aria-controls="how-can-we-help"
+                      onClick={() => setHelpOpen(true)}
+                      onFocus={openHelp}
+                      className={navLinkClass(helpOpen || treatmentsActive)}
+                    >
+                      {link.name}
+                    </button>
+                    {helpOpen ? <TreatmentMenuPanel onNavigate={closeMenus} /> : null}
+                  </div>
+                ) : (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cn(
+                      navLinkClass(isActive(link.href)),
+                      // Journal stays in the footer below 1536px so the logo never overflows.
+                      link.href === "/blog" && "hidden 2xl:inline",
+                    )}
                   >
                     {link.name}
-                  </button>
-                  {helpOpen ? <TreatmentMenuPanel onNavigate={closeMenus} /> : null}
-                </div>
-              ) : (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    navLinkClass(isActive(link.href)),
-                    // Journal stays in the footer below 1536px so the logo never overflows.
-                    link.href === "/blog" && "hidden 2xl:inline",
-                  )}
-                >
+                  </Link>
+                ),
+              )}
+            </nav>
+          ) : (
+            <nav className="flex shrink-0 items-center gap-6 xl:gap-8 2xl:gap-10">
+              {painNavLinks.map((link) => (
+                <Link key={link.href} href={link.href} className={navLinkClass(isActive(link.href))}>
                   {link.name}
                 </Link>
-              ),
-            )}
-          </nav>
-        ) : (
-          <nav className="hidden min-w-0 lg:flex items-center justify-center gap-3 xl:gap-4 2xl:gap-5">
-            {painNavLinks.map((link) => (
-              <Link key={link.href} href={link.href} className={navLinkClass(isActive(link.href))}>
-                {link.name}
-              </Link>
-            ))}
-          </nav>
-        )}
-
-        <div className="relative z-[60] flex shrink-0 items-center justify-self-end gap-2 sm:gap-3">
+              ))}
+            </nav>
+          )}
           <Link
             href={bookHref}
-            className={cn(bookPillClass, "hidden lg:inline-flex px-4 xl:px-5 text-sm")}
+            className={cn(bookPillClass, "shrink-0 px-4 xl:px-5 text-sm")}
           >
             Book a consultation
           </Link>
-          <Link href={bookHref} className={cn(bookPillClass, "lg:hidden px-3.5 text-xs")}>
+        </div>
+
+        <div className="relative z-[60] ml-auto flex shrink-0 items-center gap-2 sm:gap-3 lg:hidden">
+          <Link href={bookHref} className={cn(bookPillClass, "px-3.5 text-xs")}>
             Book
           </Link>
           <button
             type="button"
             className={cn(
-              "lg:hidden rounded-sm p-1",
+              "rounded-sm p-1",
               menuChrome ? cn("text-[#293C56]", creamFocus) : cn("text-[#F5ECDC]", navyFocus),
             )}
             onClick={() => setIsOpen(!isOpen)}
@@ -275,12 +279,12 @@ export default function Navbar() {
 
       {isOpen ? (
         <div
-          className="lg:hidden fixed inset-0 z-40 flex flex-col bg-background pt-[4.25rem]"
+          className="lg:hidden fixed inset-0 z-40 flex flex-col bg-background pt-[4.75rem]"
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
         >
-          <div className="flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-2">
+          <div className="flex-1 overflow-y-auto overscroll-contain px-6 sm:px-10 pb-10 pt-2">
             {!pain ? (
               <>
                 <TreatmentMenuMobile onNavigate={closeMenus} />
