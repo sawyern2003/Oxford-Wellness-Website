@@ -36,16 +36,15 @@ function readBodyAmount(req: VercelRequest): unknown {
   return undefined;
 }
 
-/** Production site, or the current Vercel preview host from VERCEL_URL. Never trust x-forwarded-host. */
+/** Production always pins to www; preview may use VERCEL_URL. Never trust x-forwarded-host. */
 function safeRedirectUrl(): string {
+  if (process.env.VERCEL_ENV === "production") {
+    return PRODUCTION_REDIRECT;
+  }
   const vercelUrl = process.env.VERCEL_URL?.trim();
   if (vercelUrl) {
     const host = vercelUrl.replace(/^https?:\/\//i, "").split("/")[0].toLowerCase();
-    if (
-      host.endsWith(".vercel.app") ||
-      host === "www.theoxfordwellnessdoctor.com" ||
-      host === "theoxfordwellnessdoctor.com"
-    ) {
+    if (host.endsWith(".vercel.app")) {
       return `https://${host}/gift-vouchers?paid=1`;
     }
   }
