@@ -13,23 +13,25 @@ type ConcernPageProps = {
 
 function relatedCardsFor(concern: ConcernPageData): CatalogCard[] {
   const allCards = TREATMENT_CATEGORIES.flatMap((c) => c.rows.flatMap((r) => r.cards));
+  const usedImages = new Set<string>();
   return concern.related.map((link) => {
     const match = allCards.find((card) => card.href === link.href);
-    if (match) {
-      return {
-        ...match,
-        name: link.label,
-      };
+    const base: CatalogCard = match
+      ? { ...match, name: link.label }
+      : {
+          name: link.label,
+          href: link.href,
+          description: "Doctor-led care at The Oxford Wellness Doctor.",
+          image: null,
+          imageAlt: "",
+          imageWidth: 600,
+          imageHeight: 800,
+        };
+    if (base.image && usedImages.has(base.image)) {
+      return { ...base, image: null, imageAlt: "" };
     }
-    return {
-      name: link.label,
-      href: link.href,
-      description: "Doctor-led care at The Oxford Wellness Doctor.",
-      image: concern.cardImage ?? null,
-      imageAlt: concern.cardAlt ?? link.label,
-      imageWidth: concern.cardWidth ?? 600,
-      imageHeight: concern.cardHeight ?? 800,
-    };
+    if (base.image) usedImages.add(base.image);
+    return base;
   });
 }
 

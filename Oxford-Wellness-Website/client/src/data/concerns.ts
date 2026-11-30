@@ -1060,6 +1060,7 @@ const bySlug = (slug: string) => {
 const pick = (...slugs: string[]) =>
   slugs.map(bySlug).filter((x): x is { name: string; href: string } => Boolean(x));
 
+/** Each concern appears in exactly one mega-menu column. */
 export const concernsMegaMenu: ConcernMegaGroup[] = [
   {
     title: "Midlife",
@@ -1070,7 +1071,6 @@ export const concernsMegaMenu: ConcernMegaGroup[] = [
       "fatigue",
       "low-energy",
       "weight-changes-midlife",
-      "menopause-skin-changes",
     ),
   },
   {
@@ -1103,21 +1103,22 @@ export const concernsMegaMenu: ConcernMegaGroup[] = [
       "loose-skin-body",
       "excessive-sweating",
       "teeth-grinding-jaw-tension",
-      "weight-changes-midlife",
-      "postpartum-recovery",
     ),
   },
 ];
 
-/** Hub carousel cards derived from concern pages. */
+/**
+ * Hub carousel cards. Tone cards (Cormorant initial) keep the concerns hub
+ * visually consistent; mixed photo styles are avoided.
+ */
 export function concernCatalogCards() {
   return concerns.map((c) => ({
     name: c.name,
     href: `/concerns/${c.slug}`,
     description: c.intro.split(". ").slice(0, 1)[0] + ".",
-    image: c.cardImage ?? null,
-    imageAlt: c.cardAlt ?? c.name,
-    imageWidth: c.cardWidth ?? CARD_W,
-    imageHeight: c.cardHeight ?? CARD_H,
+    image: null,
+    imageAlt: "",
+    imageWidth: CARD_W,
+    imageHeight: CARD_H,
   }));
 }

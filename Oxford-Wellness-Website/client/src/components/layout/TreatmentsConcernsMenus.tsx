@@ -22,8 +22,14 @@ export function TreatmentsMenuPanel({ onNavigate }: { onNavigate: (href: string)
               >
                 {group.title}
               </Link>
-              <ul className="space-y-2">
-                {group.items.slice(0, 8).map((item) => (
+              <ul
+                className={
+                  group.items.length > 8
+                    ? "grid grid-cols-2 gap-x-4 gap-y-2"
+                    : "space-y-2"
+                }
+              >
+                {group.items.map((item) => (
                   <li key={item.href + item.name}>
                     <Link
                       href={item.href}
