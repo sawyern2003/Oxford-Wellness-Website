@@ -30,8 +30,8 @@ export default function Hero() {
     <>
       <section className="relative bg-background pt-20 md:pt-24 overflow-hidden">
         <div className="grid lg:grid-cols-2 lg:min-h-[min(88vh,820px)] lg:items-stretch">
-          {/* Copy panel */}
-          <div className="order-2 lg:order-1 flex flex-col justify-center px-6 sm:px-10 lg:px-14 xl:px-20 py-10 lg:py-16">
+          {/* Copy panel — first on mobile so eyebrow/H1/CTAs sit above the fold */}
+          <div className="order-1 lg:order-1 flex flex-col justify-center px-6 sm:px-10 lg:px-14 xl:px-20 py-10 lg:py-16">
             <div className="max-w-xl">
               <p className="flex items-center gap-3 text-[13px] text-muted-foreground mb-6 md:mb-8">
                 <span
@@ -74,8 +74,8 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Portrait */}
-          <div className="order-1 lg:order-2 relative bg-background">
+          {/* Portrait — below copy on mobile */}
+          <div className="order-2 lg:order-2 relative bg-background">
             <div className="relative h-[48vh] max-h-[420px] sm:h-[52vh] sm:max-h-[480px] lg:h-full lg:max-h-none lg:min-h-[min(88vh,820px)] overflow-hidden">
               <picture>
                 <source

@@ -6,12 +6,16 @@ import { useState, useEffect, useRef } from "react";
 import { isPainRoute, PAIN_BOOK_HREF, PAIN_CONTACT_HREF } from "@/lib/brand";
 import { TreatmentMenuMobile, TreatmentMenuPanel } from "@/components/layout/TreatmentMenu";
 
-/** Editorial centre nav — routes adapted to what the site already serves. */
+/**
+ * Editorial centre nav — live routes only on this branch.
+ * Concerns arrives with the treatments/concerns PR; omit until then.
+ */
 const wellnessCentreLinks = [
   { name: "Treatments", href: "/treatments", mega: "treatments" as const },
-  { name: "Concerns", href: "/concerns" },
   { name: "Menopause", href: "/menopause-clinic-oxford" },
   { name: "About Dr Inga", href: "/about" },
+  { name: "Prices & booking", href: "/pricing" },
+  { name: "Gift vouchers", href: "/gift-vouchers" },
   { name: "Journal", href: "/blog" },
 ];
 
@@ -56,6 +60,15 @@ export default function Navbar() {
     setIsOpen(false);
     setHelpOpen(false);
   }, [location]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [isOpen]);
 
   const clearHelpClose = () => {
     if (helpCloseTimer.current !== null) {
@@ -112,21 +125,21 @@ export default function Navbar() {
       ref={headerRef}
       className={cn(
         "fixed top-0 w-full z-50 transition-all duration-300",
-        scrolled || helpOpen
-          ? "bg-background/95 backdrop-blur-md border-b border-border/80 py-3"
+        scrolled || helpOpen || isOpen
+          ? "bg-background border-b border-border/80 py-3"
           : "bg-background/90 py-4",
       )}
     >
       <div className="container-page grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-3">
         <Link
           href={homeHref}
-          className="font-sans font-semibold text-[15px] md:text-base text-primary tracking-tight justify-self-start"
+          className="font-sans font-semibold text-[15px] md:text-base text-primary tracking-tight justify-self-start relative z-[60]"
         >
           {brand}
         </Link>
 
         {!pain ? (
-          <nav className="hidden lg:flex items-center justify-center gap-6 xl:gap-7">
+          <nav className="hidden lg:flex items-center justify-center gap-5 xl:gap-6">
             {wellnessCentreLinks.map((link) =>
               "mega" in link && link.mega === "treatments" ? (
                 <div
@@ -192,7 +205,7 @@ export default function Navbar() {
           </nav>
         )}
 
-        <div className="justify-self-end flex items-center gap-2 sm:gap-3">
+        <div className="justify-self-end flex items-center gap-2 sm:gap-3 relative z-[60]">
           <Link href={pain ? PAIN_BOOK_HREF : "/book"} className="hidden lg:inline-flex">
             <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-5 h-9 text-sm font-medium">
               Book a consultation
@@ -214,52 +227,59 @@ export default function Navbar() {
         </div>
       </div>
 
-      {isOpen && (
-        <div className="lg:hidden absolute top-full left-0 w-full bg-background border-b border-border px-5 py-4 flex flex-col gap-1 max-h-[calc(100vh-4.5rem)] overflow-y-auto">
-          {!pain ? (
-            <>
-              <TreatmentMenuMobile onNavigate={closeMenus} />
-              {wellnessCentreLinks
-                .filter((link) => !("mega" in link && link.mega === "treatments"))
-                .map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={cn(
-                      "py-3 text-base border-b border-border/50",
-                      isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground",
-                    )}
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-            </>
-          ) : (
-            painNavLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "py-3 text-base border-b border-border/50",
-                  isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground",
-                )}
+      {isOpen ? (
+        <div
+          className="lg:hidden fixed inset-0 z-40 flex flex-col bg-background pt-[4.25rem]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+        >
+          <div className="flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-2">
+            {!pain ? (
+              <>
+                <TreatmentMenuMobile onNavigate={closeMenus} />
+                {wellnessCentreLinks
+                  .filter((link) => !("mega" in link && link.mega === "treatments"))
+                  .map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={cn(
+                        "block py-3 text-base border-b border-border/50",
+                        isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground",
+                      )}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+              </>
+            ) : (
+              painNavLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "block py-3 text-base border-b border-border/50",
+                    isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground",
+                  )}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {link.name}
+                </Link>
+              ))
+            )}
+            <Link href={pain ? PAIN_BOOK_HREF : "/book"}>
+              <Button
+                className="w-full mt-6 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90"
                 onClick={() => setIsOpen(false)}
               >
-                {link.name}
-              </Link>
-            ))
-          )}
-          <Link href={pain ? PAIN_BOOK_HREF : "/book"}>
-            <Button
-              className="w-full mt-4 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90"
-              onClick={() => setIsOpen(false)}
-            >
-              Book a consultation
-            </Button>
-          </Link>
+                Book a consultation
+              </Button>
+            </Link>
+          </div>
         </div>
-      )}
+      ) : null}
     </header>
   );
 }
