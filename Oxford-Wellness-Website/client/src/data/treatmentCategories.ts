@@ -423,3 +423,19 @@ export const treatmentHubCards: CatalogCard[] = TREATMENT_CATEGORIES.map((catego
   imageWidth: CARD_W,
   imageHeight: CARD_H,
 }));
+
+export function allTreatmentCatalogCards(): CatalogCard[] {
+  return TREATMENT_CATEGORIES.flatMap((category) => category.rows.flatMap((row) => row.cards));
+}
+
+export function findCatalogCardByHref(href: string): CatalogCard | undefined {
+  const path = href.replace(/\/$/, "") || "/";
+  return allTreatmentCatalogCards().find((card) => card.href === path);
+}
+
+export function findCategoryForHref(href: string): TreatmentCategory | undefined {
+  const path = href.replace(/\/$/, "") || "/";
+  return TREATMENT_CATEGORIES.find((category) =>
+    category.rows.some((row) => row.cards.some((card) => card.href === path)),
+  );
+}

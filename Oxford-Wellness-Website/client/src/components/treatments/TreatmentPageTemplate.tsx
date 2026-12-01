@@ -22,6 +22,7 @@ import { getTreatmentGlance, type AtAGlanceItem, type AtAGlanceIcon } from "@/da
 import { itemsForPath, publicPrice } from "@/data/catalogue";
 import RelatedTreatments from "./RelatedTreatments";
 import ConcernsThisMayHelp from "./ConcernsThisMayHelp";
+import { findCategoryForHref } from "@/data/treatmentCategories";
 
 export interface PricingItem {
   name: string;
@@ -158,6 +159,7 @@ function filterSections(sections: ContentSection[]): ContentSection[] {
 export default function TreatmentPageTemplate({ data }: { data: TreatmentPageData }) {
   const glance = getTreatmentGlance(data.canonical);
   const detailPath = data.canonical.replace("https://www.theoxfordwellnessdoctor.com", "");
+  const category = findCategoryForHref(detailPath);
   const cataloguePrices = itemsForPath(detailPath);
   const priceRows = cataloguePrices.length
     ? cataloguePrices.map((item) => ({ name: item.name, price: publicPrice(item) }))
@@ -242,10 +244,26 @@ export default function TreatmentPageTemplate({ data }: { data: TreatmentPageDat
       <section className="bg-background">
         <div className="container mx-auto px-6 py-12 md:py-16 max-w-4xl">
           <FadeIn direction="up">
-            <nav className="text-sm text-muted-foreground mb-5 flex items-center gap-2">
-              <Link href="/treatments" className="hover:text-secondary transition-colors">Treatments</Link>
-              <span>/</span>
-              <span>{treatmentName}</span>
+            <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted-foreground">
+              <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                <li>
+                  <Link href="/treatments" className="hover:text-primary">
+                    Treatments
+                  </Link>
+                </li>
+                {category ? (
+                  <>
+                    <li aria-hidden="true">/</li>
+                    <li>
+                      <Link href={`/treatments/${category.slug}`} className="hover:text-primary">
+                        {category.name}
+                      </Link>
+                    </li>
+                  </>
+                ) : null}
+                <li aria-hidden="true">/</li>
+                <li className="text-foreground">{treatmentName}</li>
+              </ol>
             </nav>
 
             <h1 className="font-sans font-semibold text-4xl md:text-5xl text-foreground tracking-tight mb-4 leading-snug">
