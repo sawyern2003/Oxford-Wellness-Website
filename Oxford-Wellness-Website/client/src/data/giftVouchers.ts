@@ -1,14 +1,16 @@
 import { whatsappHref } from "@/lib/whatsapp";
 
 /**
- * Gift voucher options for /gift-vouchers (one product, amount chosen on the page).
+ * Gift voucher amount options for the shop product page
+ * (/gift-vouchers/gift-voucher) and basket checkout.
  *
  * TODO (Nicholas):
  * 1. Set CONSULTATION_VOUCHER_PRICE once the consultation voucher fee is confirmed.
  * 2. Paste each SumUp payment-link URL into sumUpPaymentLink below for fixed amounts.
- *    Leave null until the real link exists; Buy falls back to WhatsApp.
- * 3. For Custom amount, set SUMUP_API_KEY and SUMUP_MERCHANT_CODE on Vercel
- *    (serverless /api/sumup-checkout). If those are missing, Buy falls back to WhatsApp.
+ *    Leave null until the real link exists; checkout falls back to WhatsApp.
+ * 3. For basket totals / custom amounts, set SUMUP_API_KEY and SUMUP_MERCHANT_CODE
+ *    on Vercel (serverless /api/sumup-checkout). If those are missing, checkout
+ *    falls back to WhatsApp.
  * Do NOT invent SumUp URLs.
  */
 
