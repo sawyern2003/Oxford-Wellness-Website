@@ -57,10 +57,6 @@ export const TREATMENT_CONCERNS: Record<string, TreatmentConcernLink[]> = {
     { name: "Menopause skin changes", href: "/conditions/midlife/menopause-skin-changes" },
     { name: "Aged hands", href: "/conditions/skin/aged-hands" },
   ],
-  "/personalised-treatment-plans": [
-    { name: "Weight changes in midlife", href: "/conditions/midlife/weight-changes-midlife" },
-    { name: "Menopause and perimenopause symptoms", href: "/conditions/midlife/menopause-perimenopause" },
-  ],
   "/treatments/anti-wrinkle-injections-oxford": [
     { name: "Lines and wrinkles", href: "/conditions/skin/lines-and-wrinkles" },
   ],

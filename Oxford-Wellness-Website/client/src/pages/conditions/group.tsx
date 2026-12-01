@@ -24,7 +24,9 @@ export default function ConditionGroupHub({ group: groupProp }: { group?: string
   const artByHref = new Map(conditionCatalogCards().map((c) => [c.href, c]));
 
   useSEO({
-    title: group ? `${group.title} Conditions | The Oxford Wellness Doctor` : "Conditions | The Oxford Wellness Doctor",
+    title: group
+      ? `${group.documentTitle} | The Oxford Wellness Doctor`
+      : "Conditions | The Oxford Wellness Doctor",
     description: group?.intro ?? "Browse conditions at The Oxford Wellness Doctor.",
     canonical: `https://www.theoxfordwellnessdoctor.com/conditions/${groupId || ""}`,
   });

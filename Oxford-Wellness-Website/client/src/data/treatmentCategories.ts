@@ -190,7 +190,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
     name: "Longevity",
     title: "Longevity | The Oxford Wellness Doctor",
     metaDescription:
-      "Longevity consultation and personalised treatment plans with Dr Inga Taganova, GP, in Oxford.",
+      "Longevity consultation with Dr Inga Taganova, GP, in Oxford.",
     intro:
       "A longer view of midlife health: energy, recovery, skin quality and how systems interact over time.",
     heroImage: typeWeightBody,
@@ -200,7 +200,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
     rows: [
       {
         id: "longevity-care",
-        title: "Consultations and plans",
+        title: "Consultations",
         cards: [
           card(
             "Longevity consultation",
@@ -208,13 +208,6 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             "A structured review of midlife health and prevention priorities.",
             typeAntiWrinkle,
             "Watercolour of a blue flax flower and fern",
-          ),
-          card(
-            "Personalised treatment plans",
-            "/personalised-treatment-plans",
-            "A coordinated plan after consultation across related concerns.",
-            typeRejuvenation,
-            "Watercolour of olive leaves and a blush flower",
           ),
         ],
       },

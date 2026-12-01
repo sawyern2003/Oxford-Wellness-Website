@@ -335,7 +335,6 @@ export const conditions: ConditionPageData[] = [
       { label: "Women's health consultation", href: "/womens-health-oxford" },
       { label: "Menopause consultation", href: "/menopause-clinic-oxford" },
       { label: "Longevity consultation", href: "/longevity-medicine-oxford" },
-      { label: "Personalised treatment plans", href: "/personalised-treatment-plans" },
     ],
     faqs: [
       {
@@ -1271,25 +1270,35 @@ const pick = (...slugs: string[]) =>
   slugs.map(bySlug).filter((x): x is { name: string; href: string } => Boolean(x));
 
 /** Each concern appears in exactly one mega-menu column. */
-export const CONDITION_GROUPS: { id: ConditionGroupId; title: string; intro: string }[] = [
+export const CONDITION_GROUPS: {
+  id: ConditionGroupId;
+  title: string;
+  /** Browser / SEO document title (without brand suffix). */
+  documentTitle: string;
+  intro: string;
+}[] = [
   {
     id: "midlife",
     title: "Midlife",
+    documentTitle: "Midlife",
     intro: "Changes that often appear around perimenopause and menopause.",
   },
   {
     id: "intimate-health",
     title: "Intimate health",
+    documentTitle: "Intimate Health",
     intro: "Intimate comfort, sensitivity and recovery after birth or midlife change.",
   },
   {
     id: "skin",
     title: "Skin",
+    documentTitle: "Skin Concerns",
     intro: "Texture, tone, firmness and the face of midlife skin.",
   },
   {
     id: "body",
     title: "Body",
+    documentTitle: "Body Concerns",
     intro: "Body contour, sweating and jaw tension.",
   },
 ];
