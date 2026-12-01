@@ -22,27 +22,21 @@ type ConditionPageProps = {
 
 function relatedTreatmentCards(condition: ConditionPageData): CatalogCard[] {
   const allCards = TREATMENT_CATEGORIES.flatMap((c) => c.rows.flatMap((r) => r.cards));
-  const usedImages = new Set<string>();
 
   return condition.related.map((link) => {
     const match = allCards.find((card) => card.href === link.href);
-    const base: CatalogCard = match
-      ? { ...match, name: link.label }
-      : {
-          name: link.label,
-          href: link.href,
-          description: "Doctor-led care at The Oxford Wellness Doctor.",
-          image: null,
-          imageAlt: "",
-          imageWidth: 600,
-          imageHeight: 800,
-        };
-
-    if (base.image && usedImages.has(base.image)) {
-      return { ...base, image: null, imageAlt: "" };
+    if (match) {
+      return { ...match, name: link.label };
     }
-    if (base.image) usedImages.add(base.image);
-    return base;
+    return {
+      name: link.label,
+      href: link.href,
+      description: "Doctor-led care at The Oxford Wellness Doctor.",
+      image: null,
+      imageAlt: "",
+      imageWidth: 600,
+      imageHeight: 800,
+    };
   });
 }
 
@@ -82,7 +76,7 @@ export default function ConditionPage({ condition }: ConditionPageProps) {
 
   return (
     <div className="min-h-screen bg-background pt-28">
-      <header className="container-page pb-10 md:pb-14">
+      <header className="container-page pb-6 md:pb-8">
         <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-foreground">
           <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
             <li>
@@ -113,7 +107,7 @@ export default function ConditionPage({ condition }: ConditionPageProps) {
         </p>
       </header>
 
-      <section className="border-y border-border/40 bg-card/40 py-12 md:py-16">
+      <section className="border-t border-border/50 bg-[#F5ECDC]/55 pt-8 pb-12 md:pt-10 md:pb-14">
         <div className="container-page max-w-2xl">
           <h2 className="mb-6 text-2xl text-foreground md:text-3xl">{condition.signsHeading}</h2>
           <ul className="space-y-3 text-[15px] leading-relaxed text-muted-foreground">

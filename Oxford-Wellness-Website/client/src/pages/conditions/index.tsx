@@ -76,7 +76,14 @@ export default function ConditionsDirectory() {
       .filter((section) => section.cards.length > 0);
   }, [activeGroup, filtered]);
 
-  const jumpConditions = getJumpConditions();
+  const jumpConditions = useMemo(() => {
+    const visibleSlugs = new Set(
+      filtered
+        .filter((c) => activeGroup === "all" || c.group === activeGroup)
+        .map((c) => c.slug),
+    );
+    return getJumpConditions().filter((c) => visibleSlugs.has(c.slug));
+  }, [filtered, activeGroup]);
 
   return (
     <div className="min-h-screen bg-background pt-28">
