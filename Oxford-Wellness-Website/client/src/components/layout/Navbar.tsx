@@ -14,7 +14,7 @@ const wellnessCentreLinks = [
   { name: "Menopause", href: "/menopause-clinic-oxford" },
   { name: "About Dr Inga", href: "/about" },
   { name: "Prices & booking", href: "/pricing" },
-  { name: "Gift vouchers", href: "/gift-vouchers" },
+  { name: "Shop", href: "/gift-vouchers" },
   { name: "Journal", href: "/blog" },
 ];
 
