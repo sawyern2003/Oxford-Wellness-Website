@@ -1,14 +1,42 @@
-const suppliers = ["InMode", "Neauvia", "Profhilo", "Obagi"];
+type SupplierLogo = {
+  name: string;
+  src: string;
+  width: number;
+  height: number;
+};
+
+/** Order and accessible names as approved for the homepage marquee. */
+const suppliers: SupplierLogo[] = [
+  { name: "InMode", src: "/brand/inmode.png", width: 585, height: 240 },
+  { name: "Neauvia", src: "/brand/neauvia.png", width: 720, height: 113 },
+  { name: "Obagi Medical", src: "/brand/obagi.png", width: 562, height: 240 },
+  {
+    name: "Royal College of Surgeons of England",
+    src: "/brand/rcs-england.png",
+    width: 618,
+    height: 240,
+  },
+  { name: "Cosmetic Insure", src: "/brand/cosmetic-insure.png", width: 720, height: 230 },
+];
 
 function LogoRow({ hidden }: { hidden?: boolean }) {
   const row = [...suppliers, ...suppliers, ...suppliers];
   return (
     <ul className="flex shrink-0 items-center">
-      {row.map((name, index) => (
-        <li key={`${hidden ? "copy" : "live"}-${name}-${index}`} className="px-10 md:px-14">
-          <span className="whitespace-nowrap font-sans text-lg font-medium tracking-normal text-primary/70">
-            {name}
-          </span>
+      {row.map((logo, index) => (
+        <li
+          key={`${hidden ? "copy" : "live"}-${logo.name}-${index}`}
+          className="px-12 md:px-16 lg:px-20"
+        >
+          <img
+            src={logo.src}
+            alt=""
+            width={logo.width}
+            height={logo.height}
+            className="h-8 w-auto max-w-[9.5rem] object-contain md:h-9"
+            loading="lazy"
+            decoding="async"
+          />
         </li>
       ))}
     </ul>
@@ -19,12 +47,12 @@ export default function SupplierLogos() {
   return (
     <section aria-label="Suppliers used in treatment" className="border-y border-border bg-muted/40">
       <ul className="sr-only">
-        {suppliers.map((name) => (
-          <li key={name}>{name}</li>
+        {suppliers.map((logo) => (
+          <li key={logo.name}>{logo.name}</li>
         ))}
       </ul>
       <div
-        className="overflow-hidden py-7"
+        className="overflow-hidden py-8 md:py-9"
         style={{
           maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
           WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
