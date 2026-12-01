@@ -133,7 +133,7 @@ const data: TreatmentPageData = {
     description: "Comprehensive perimenopause assessment with Dr Inga Taganova, GP with a background in obstetrics and gynaecology, in Oxford. Expert symptom evaluation, treatment planning, and holistic support for women in their 40s.",
   },
   relatedLinks: [
-    { label: "Symptoms & Treatment Guide", href: "/symptoms-and-treatments" },
+    { label: "Conditions guide", href: "/conditions" },
     { label: "Menopause Clinic", href: "/menopause-clinic-oxford" },
     { label: "Intimate Health Treatment (Neauvia N Rose)", href: "/treatments/neauvia-n-rose-intimate-rejuvenation-oxford" },
     { label: "Profhilo Skin Treatment", href: "/treatments/profhilo-oxford" },
