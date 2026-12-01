@@ -178,7 +178,12 @@ export default function GiftVouchers() {
               {description}
             </p>
 
-            <div className="mb-2">
+            <div
+              className={cn(
+                "mb-2",
+                option.kind !== "custom" && !consultationPending && "mb-6",
+              )}
+            >
               <label
                 htmlFor={amountSelectId}
                 className="block text-sm font-medium text-foreground mb-3"
@@ -222,76 +227,74 @@ export default function GiftVouchers() {
               </div>
             </div>
 
-            {/* Fixed-height slot so choosing Custom never shifts the Buy button. */}
-            <div className="mt-4 mb-6 h-[7.5rem]">
-              {option.kind === "custom" ? (
-                <div>
-                  <label
-                    htmlFor={customInputId}
-                    className="block text-sm font-medium text-foreground mb-2"
+            {/* Custom field only when needed — no reserved empty height for fixed amounts. */}
+            {option.kind === "custom" ? (
+              <div className="mt-4 mb-6 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200 motion-reduce:animate-none">
+                <label
+                  htmlFor={customInputId}
+                  className="block text-sm font-medium text-foreground mb-2"
+                >
+                  Amount in pounds
+                </label>
+                <div className="relative max-w-[12rem]">
+                  <span
+                    className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground"
+                    aria-hidden
                   >
-                    Amount in pounds
-                  </label>
-                  <div className="relative max-w-[12rem]">
-                    <span
-                      className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground"
-                      aria-hidden
-                    >
-                      £
-                    </span>
-                    <input
-                      id={customInputId}
-                      type="text"
-                      inputMode="numeric"
-                      autoComplete="off"
-                      value={customRaw}
-                      onChange={(e) => {
-                        const next = e.target.value;
-                        // Keep raw text so decimals like "50.5" stay visible and fail validation
-                        // instead of stripping the dot into "505".
-                        if (next === "" || /^\d*$/.test(next)) {
-                          setCustomRaw(next);
-                          setBuyError(null);
-                          return;
-                        }
+                    £
+                  </span>
+                  <input
+                    id={customInputId}
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="off"
+                    value={customRaw}
+                    onChange={(e) => {
+                      const next = e.target.value;
+                      // Keep raw text so decimals like "50.5" stay visible and fail validation
+                      // instead of stripping the dot into "505".
+                      if (next === "" || /^\d*$/.test(next)) {
                         setCustomRaw(next);
-                        setCustomTouched(true);
-                        setBuyError(
-                          `Enter a whole-pound amount between ${formatGbp(CUSTOM_AMOUNT_MIN_GBP)} and ${formatGbp(CUSTOM_AMOUNT_MAX_GBP)}.`,
-                        );
-                      }}
-                      onBlur={() => setCustomTouched(true)}
-                      aria-invalid={customInvalid || Boolean(buyError && option.kind === "custom")}
-                      aria-describedby={`${customInputId}-hint`}
-                      className={cn(
-                        "w-full h-11 rounded-full border bg-background pl-7 pr-4 text-sm text-foreground",
-                        "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                        customInvalid || (buyError && option.kind === "custom")
-                          ? "border-destructive"
-                          : "border-border",
-                      )}
-                      placeholder={`${CUSTOM_AMOUNT_MIN_GBP}`}
-                    />
-                  </div>
-                  <p
-                    id={`${customInputId}-hint`}
+                        setBuyError(null);
+                        return;
+                      }
+                      setCustomRaw(next);
+                      setCustomTouched(true);
+                      setBuyError(
+                        `Enter a whole-pound amount between ${formatGbp(CUSTOM_AMOUNT_MIN_GBP)} and ${formatGbp(CUSTOM_AMOUNT_MAX_GBP)}.`,
+                      );
+                    }}
+                    onBlur={() => setCustomTouched(true)}
+                    aria-invalid={customInvalid || Boolean(buyError && option.kind === "custom")}
+                    aria-describedby={`${customInputId}-hint`}
                     className={cn(
-                      "mt-2 text-xs leading-relaxed",
+                      "w-full h-11 rounded-full border bg-background pl-7 pr-4 text-sm text-foreground",
+                      "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                       customInvalid || (buyError && option.kind === "custom")
-                        ? "text-destructive"
-                        : "text-muted-foreground",
+                        ? "border-destructive"
+                        : "border-border",
                     )}
-                  >
-                    Whole pounds from {formatGbp(CUSTOM_AMOUNT_MIN_GBP)} to{" "}
-                    {formatGbp(CUSTOM_AMOUNT_MAX_GBP)}.
-                  </p>
+                    placeholder={`${CUSTOM_AMOUNT_MIN_GBP}`}
+                  />
                 </div>
-              ) : consultationPending ? (
-                <p className="text-sm font-medium text-muted-foreground pt-1">
-                  Price to be confirmed
+                <p
+                  id={`${customInputId}-hint`}
+                  className={cn(
+                    "mt-2 text-xs leading-relaxed",
+                    customInvalid || (buyError && option.kind === "custom")
+                      ? "text-destructive"
+                      : "text-muted-foreground",
+                  )}
+                >
+                  Whole pounds from {formatGbp(CUSTOM_AMOUNT_MIN_GBP)} to{" "}
+                  {formatGbp(CUSTOM_AMOUNT_MAX_GBP)}.
                 </p>
-              ) : null}
-            </div>
+              </div>
+            ) : consultationPending ? (
+              <p className="mt-4 mb-6 text-sm font-medium text-muted-foreground">
+                Price to be confirmed
+              </p>
+            ) : null}
 
             {buyError ? (
               <p className="text-sm text-destructive mb-4" role="alert">
