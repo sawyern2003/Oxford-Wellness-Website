@@ -78,9 +78,16 @@ export default function Footer() {
       <div className="container-page py-14">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-12">
           <div className="col-span-2 md:col-span-1">
-            <p className="font-sans font-semibold text-primary mb-3">
-              The Oxford Wellness Doctor
-            </p>
+            <Link href="/" className="mb-3 inline-block" aria-label="The Oxford Wellness Doctor">
+              <img
+                src="/brand/lockup.svg"
+                alt="The Oxford Wellness Doctor"
+                width={223}
+                height={48}
+                className="h-12 w-[223px]"
+                decoding="async"
+              />
+            </Link>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-[16rem]">
               Private midlife care with Dr Inga Taganova, skin, body confidence and intimate wellness in Oxford.
             </p>

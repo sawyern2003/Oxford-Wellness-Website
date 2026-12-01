@@ -6,12 +6,9 @@ import journeyBotanical320Avif from "@/assets/optimized/journey-botanical-320.av
 import journeyBotanical320Webp from "@/assets/optimized/journey-botanical-320.webp";
 import journeyBotanical480Avif from "@/assets/optimized/journey-botanical-480.avif";
 import journeyBotanical480Webp from "@/assets/optimized/journey-botanical-480.webp";
+import { Button } from "@/components/ui/button";
+import { whatsappHref, CONSULTATION_WHATSAPP_MESSAGE } from "@/lib/whatsapp";
 
-/** Easy-to-edit hero copy — keep phrasing changes here. */
-const HERO_HEADLINE = "Nothing in\u00a0isolation.";
-const HERO_SUBLINE =
-  "Skin, intimate and women's health, considered together by one\u00a0doctor.";
-const HERO_CAPTION = "Dr Inga Taganova, GP";
 const HERO_CARE_PREFIX = "Doctor-led care for";
 const heroPhrases = [
   "skin changes",
@@ -22,106 +19,96 @@ const heroPhrases = [
   "symptoms of menopause",
 ];
 
+const WHATSAPP_HREF = whatsappHref(CONSULTATION_WHATSAPP_MESSAGE);
+
 /**
- * Editorial split hero (Nicholas-approved mockup #1).
- * Photo first on mobile; text left / photo right on desktop.
- * WhatsApp is the floating button only — nothing in the hero.
- * Cream branch: mix-blend-multiply blends the alpha watercolour into cream.
+ * Editorial split hero: cream copy panel left, current portrait right.
+ * Care line below stays as the next homepage section.
  */
 export default function Hero() {
   return (
     <>
-      {/*
-        Mobile: no min-height — care sprig sits ~64–80px under the CTA.
-        Desktop: content-height hero (no 100svh) so CTA→sprig stays ~120–160px.
-      */}
-      <section className="bg-background pt-20 md:pt-24 pb-0 md:pb-10 overflow-hidden">
-        {/*
-          Desktop/tablet: ~1100px centred band so text+portrait sit as one
-          balanced pair (not hugging the left of container-wide).
-        */}
-        <div className="mx-auto w-full max-w-[1100px] px-5 md:px-8 lg:px-10">
-          {/*
-            No framer-motion entrance: opacity/y initial states collapsed
-            hero regions on hydrate and drove CLS. Prerender must match
-            the final layout size.
-          */}
-          <div className="grid lg:grid-cols-12 gap-5 lg:gap-8 lg:items-center">
-            <div className="lg:col-span-6 order-1 lg:order-2">
-              <figure>
-                <div className="relative h-[42vh] max-h-[360px] sm:h-[46vh] sm:max-h-[420px] lg:h-[68vh] lg:max-h-[640px] overflow-hidden bg-background">
-                  <picture>
-                    <source
-                      type="image/avif"
-                      srcSet={heroImage.avifSrcSet}
-                      sizes={heroImage.sizes}
-                    />
-                    <source
-                      type="image/webp"
-                      srcSet={heroImage.webpSrcSet}
-                      sizes={heroImage.sizes}
-                    />
-                    <img
-                      src={heroImage.src}
-                      alt={heroImage.alt}
-                      width={heroImage.width}
-                      height={heroImage.height}
-                      className="absolute inset-0 h-full w-full mix-blend-multiply"
-                      style={{
-                        objectFit: heroImage.objectFit,
-                        objectPosition: heroImage.objectPosition,
-                      }}
-                      fetchPriority="high"
-                      loading="eager"
-                      decoding="async"
-                    />
-                  </picture>
-                </div>
-                <figcaption className="mt-2 text-sm text-muted-foreground lg:hidden">
-                  {HERO_CAPTION}
-                </figcaption>
-              </figure>
-            </div>
+      <section className="relative bg-background pt-20 md:pt-24 overflow-hidden">
+        <div className="grid lg:grid-cols-2 lg:min-h-[min(88vh,820px)] lg:items-stretch">
+          {/* Copy panel — first on mobile so eyebrow/H1/CTAs sit above the fold */}
+          <div className="order-1 lg:order-1 flex flex-col justify-center px-6 sm:px-10 lg:px-14 xl:px-20 py-10 lg:py-16">
+            <div className="max-w-xl">
+              <p className="flex items-center gap-3 text-[13px] text-muted-foreground mb-6 md:mb-8">
+                <span
+                  className="block h-px w-8 shrink-0 bg-primary/40"
+                  aria-hidden="true"
+                />
+                <span>Private GP clinic for women</span>
+              </p>
 
-            <div className="lg:col-span-6 order-2 lg:order-1 flex flex-col justify-center text-left">
-              <div className="max-w-md lg:max-w-[30rem]">
-                <h1 className="text-primary tracking-tight text-balance text-[2.35rem] sm:text-[2.75rem] lg:text-[4.75rem] leading-[1.08] mb-4 lg:mb-6">
-                  {HERO_HEADLINE}
-                </h1>
-                <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed text-pretty mb-3 lg:mb-5 max-w-sm">
-                  {HERO_SUBLINE}
-                </p>
-                <p className="hidden lg:block text-sm text-muted-foreground mb-8">
-                  {HERO_CAPTION}
-                </p>
-                <div className="mt-4 lg:mt-0 pb-2">
-                  <Link
-                    href="/book"
-                    data-testid="hero-book-consultation-btn"
-                    className="js-book-cta hero-book-link inline-flex items-center gap-2 min-h-11 text-sm font-medium text-[#293c56] rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              <h1 className="text-primary tracking-tight text-balance text-[2.35rem] sm:text-[2.85rem] lg:text-[3.65rem] xl:text-[4.25rem] leading-[1.12] mb-5 lg:mb-7">
+                Unhurried medicine for women in{" "}
+                <em className="italic font-normal">North Oxford</em>
+              </h1>
+
+              <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed text-pretty mb-8 lg:mb-10 max-w-md">
+                Appointments with Dr Inga Taganova, GP, for the menopause, intimate health, skin and
+                long-term health. Belsyre Court, 57 Woodstock Road.
+              </p>
+
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
+                <Link href="/book" data-testid="hero-book-consultation-btn" className="js-book-cta">
+                  <Button className="w-full sm:w-auto h-11 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+                    Book a consultation
+                  </Button>
+                </Link>
+                <a
+                  href={WHATSAPP_HREF}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="js-whatsapp-cta"
+                >
+                  <Button
+                    variant="outline"
+                    className="w-full sm:w-auto h-11 rounded-full border-primary/30 bg-transparent px-7 text-sm font-medium text-primary hover:bg-primary/5"
                   >
-                    <span className="hero-book-link__label">Book a consultation</span>
-                    <svg
-                      className="hero-book-link__arrow"
-                      width="14"
-                      height="14"
-                      viewBox="0 0 14 14"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      aria-hidden="true"
-                      focusable="false"
-                    >
-                      <path
-                        d="M2.5 7h9M8 3.5 11.5 7 8 10.5"
-                        stroke="currentColor"
-                        strokeWidth="1.15"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        opacity="0.55"
-                      />
-                    </svg>
-                  </Link>
-                </div>
+                    Message us on WhatsApp
+                  </Button>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Portrait — below copy on mobile */}
+          <div className="order-2 lg:order-2 relative bg-background">
+            <div className="relative h-[48vh] max-h-[420px] sm:h-[52vh] sm:max-h-[480px] lg:h-full lg:max-h-none lg:min-h-[min(88vh,820px)] overflow-hidden">
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet={heroImage.avifSrcSet}
+                  sizes={heroImage.sizes}
+                />
+                <source
+                  type="image/webp"
+                  srcSet={heroImage.webpSrcSet}
+                  sizes={heroImage.sizes}
+                />
+                <img
+                  src={heroImage.src}
+                  alt={heroImage.alt}
+                  width={heroImage.width}
+                  height={heroImage.height}
+                  className="absolute inset-0 h-full w-full mix-blend-multiply"
+                  style={{
+                    objectFit: heroImage.objectFit,
+                    objectPosition: heroImage.objectPosition,
+                  }}
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
+                />
+              </picture>
+
+              <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 z-10 max-w-[14rem] rounded-sm bg-white px-4 py-3 shadow-sm">
+                <p className="text-sm font-medium text-primary leading-snug">Belsyre Court</p>
+                <p className="text-xs text-muted-foreground mt-0.5 leading-snug">
+                  57 Woodstock Road, Oxford
+                </p>
               </div>
             </div>
           </div>
@@ -130,9 +117,7 @@ export default function Hero() {
 
       {/*
         Care line: flourish → sprig → centred Cormorant typewriter.
-        Hairline dropped — redundant under the flourish.
-        Mobile: prefix on line 1, cycling phrase on line 2 (both centred).
-        Height reserved for the longest phrase — CLS stays 0.
+        Unchanged from the previous homepage rhythm.
       */}
       <section
         className="bg-background pt-16 md:pt-20 pb-20 md:pb-28"
@@ -141,7 +126,6 @@ export default function Hero() {
         <div className="container-wide flex flex-col items-center text-center">
           <div className="flex flex-col items-center mb-7 md:mb-9" aria-hidden="true">
             <Flourish />
-            {/* Flourish → sprig: ~48px mobile / ~72px desktop */}
             <picture className="mt-12 md:mt-[4.5rem]">
               <source
                 type="image/avif"
@@ -165,10 +149,6 @@ export default function Hero() {
             </picture>
           </div>
 
-          {/*
-            Prefix on its own line; cycling phrase always one line (nowrap).
-            Font clamp sized so "symptoms of menopause" fits at 360px+.
-          */}
           <p
             className="text-primary w-[min(100%,95vw)] max-w-none leading-[1.15] tracking-tight flex flex-col items-center gap-1"
             style={{

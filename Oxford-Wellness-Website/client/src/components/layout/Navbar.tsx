@@ -1,13 +1,18 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { isPainRoute, PAIN_BOOK_HREF, PAIN_CONTACT_HREF } from "@/lib/brand";
 import { TreatmentMenuMobile, TreatmentMenuPanel } from "@/components/layout/TreatmentMenu";
 
-const wellnessNavLinks = [
-  { name: "About", href: "/about" },
+/**
+ * Editorial centre nav — live routes only on this branch.
+ * Concerns arrives with the treatments/concerns PR; omit until then.
+ */
+const wellnessCentreLinks = [
+  { name: "Treatments", href: "/treatments", mega: "treatments" as const },
+  { name: "Menopause", href: "/menopause-clinic-oxford" },
+  { name: "About Dr Inga", href: "/about" },
   { name: "Prices & booking", href: "/pricing" },
   { name: "Gift vouchers", href: "/gift-vouchers" },
   { name: "Journal", href: "/blog" },
@@ -21,6 +26,15 @@ const painNavLinks = [
   { name: "Wellness", href: "/" },
 ];
 
+/** Compact lockup aspect ≈ 2000×453 → ~4.415:1 */
+const LOGO_DESKTOP = { w: 212, h: 48 };
+
+const navyFocus =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#293C56]";
+
+const creamFocus =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5ECDC]";
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
@@ -29,20 +43,29 @@ export default function Navbar() {
   const headerRef = useRef<HTMLElement>(null);
   const helpCloseTimer = useRef<number | null>(null);
   const pain = isPainRoute(location);
-  const navLinks = pain ? painNavLinks : wellnessNavLinks;
-  const helpActive =
+  const treatmentsActive =
     !pain &&
     (location.startsWith("/treatments") ||
       location.startsWith("/personalised-treatment-plans") ||
       location.startsWith("/womens-health") ||
       location.startsWith("/menopause-clinic") ||
-      location.startsWith("/perimenopause"));
+      location.startsWith("/perimenopause") ||
+      location.startsWith("/sexual-wellness") ||
+      location.startsWith("/longevity-medicine") ||
+      location.startsWith("/postpartum-recovery") ||
+      location.startsWith("/skin-clinic") ||
+      location.startsWith("/menopause-skin"));
   const homeHref = pain ? "/oxford-pain-doctor" : "/";
   const brand = pain ? "The Oxford Pain Doctor" : "The Oxford Wellness Doctor";
+  const bookHref = pain ? PAIN_BOOK_HREF : "/book";
+
+  // Header stays navy site-wide; only the open mobile menu uses cream chrome.
+  const menuChrome = isOpen;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -50,6 +73,15 @@ export default function Navbar() {
     setIsOpen(false);
     setHelpOpen(false);
   }, [location]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [isOpen]);
 
   const clearHelpClose = () => {
     if (helpCloseTimer.current !== null) {
@@ -101,149 +133,207 @@ export default function Navbar() {
     return location.startsWith(href);
   };
 
+  const navLinkClass = (active: boolean) =>
+    cn(
+      "text-sm whitespace-nowrap shrink-0 border-b border-transparent transition-colors",
+      navyFocus,
+      active
+        ? "text-[#F5ECDC] font-medium border-[#7EA4CD]"
+        : "text-[#F5ECDC]/90 hover:text-[#F5ECDC] hover:border-[#7EA4CD]",
+    );
+
+  // Single focusable pill link (no nested <button>).
+  const bookPillClass = cn(
+    "inline-flex items-center justify-center rounded-full h-9 font-medium whitespace-nowrap transition-colors",
+    menuChrome
+      ? cn("bg-[#293C56] text-[#F5ECDC] hover:bg-[#293C56]/90", creamFocus)
+      : cn("bg-[#F5ECDC] text-[#293C56] hover:bg-[#F5ECDC]/90", navyFocus),
+  );
+
   return (
     <header
       ref={headerRef}
       className={cn(
-        "fixed top-0 w-full z-50 transition-all duration-300",
-        scrolled || helpOpen ? "bg-white/95 backdrop-blur-md border-b border-border/80 py-3" : "bg-white/80 py-4"
+        // Constant py-4 — matches hero inset, no padding jump on scroll.
+        "fixed top-0 w-full z-50 py-4 transition-shadow duration-300 motion-reduce:transition-none",
+        menuChrome
+          ? "bg-[#F5ECDC] text-[#293C56] border-b border-border/80"
+          : cn("bg-[#293C56] text-[#F5ECDC]", scrolled && "shadow-sm"),
       )}
     >
-      <div className="container-page flex items-center justify-between gap-4">
+      {/* Full-bleed row: same horizontal padding as homepage hero copy. */}
+      <div className="flex w-full items-center px-6 sm:px-10 lg:px-14 xl:px-20">
         <Link
           href={homeHref}
-          className="font-sans font-semibold text-[15px] md:text-base text-primary tracking-tight flex-shrink-0"
+          className={cn(
+            "relative z-[60] shrink-0 rounded-sm",
+            menuChrome ? creamFocus : navyFocus,
+          )}
+          aria-label={brand}
         >
-          {brand}
-        </Link>
-
-        <nav className="hidden lg:flex items-center gap-6 [&>button]:flex-shrink-0">
-          {navLinks
-            .filter((link) => !pain && link.href === "/about")
-            .map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "text-sm whitespace-nowrap transition-colors",
-                  isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground hover:text-primary"
-                )}
-              >
-                {link.name}
-              </Link>
-            ))}
-          {!pain ? (
-            <div
-              onMouseEnter={openHelp}
-              onMouseLeave={scheduleHelpClose}
-              onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget as Node)) setHelpOpen(false);
-              }}
-            >
-              <button
-                type="button"
-                aria-expanded={helpOpen}
-                aria-haspopup="true"
-                aria-controls="how-can-we-help"
-                onClick={() => setHelpOpen(true)}
-                onFocus={openHelp}
-                className={cn(
-                  "text-sm whitespace-nowrap transition-colors",
-                  helpOpen || helpActive ? "text-primary font-medium" : "text-muted-foreground hover:text-primary"
-                )}
-              >
-                Treatments
-              </button>
-              {helpOpen ? <TreatmentMenuPanel onNavigate={closeMenus} /> : null}
-            </div>
-          ) : null}
-          {navLinks.filter((link) => pain || link.href !== "/about").map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
+          {pain ? (
+            <span
               className={cn(
-                "text-sm whitespace-nowrap transition-colors",
-                isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground hover:text-primary"
+                "whitespace-nowrap font-sans text-[15px] font-semibold tracking-tight",
+                menuChrome ? "text-[#293C56]" : "text-[#F5ECDC]",
               )}
             >
-              {link.name}
-            </Link>
-          ))}
-          {pain ? (
-            <Link href={PAIN_BOOK_HREF}>
-              <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-5 h-9 text-sm font-medium">
-                Book
-              </Button>
-            </Link>
+              {brand}
+            </span>
           ) : (
-            <Link href="/book">
-              <Button
-                className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-5 h-9 text-sm font-medium"
-              >
-                Book
-              </Button>
-            </Link>
+            <img
+              src={
+                menuChrome
+                  ? "/brand/lockup-compact.svg"
+                  : "/brand/lockup-compact-cream.svg"
+              }
+              alt="The Oxford Wellness Doctor"
+              width={LOGO_DESKTOP.w}
+              height={LOGO_DESKTOP.h}
+              className="h-10 w-[177px] lg:h-12 lg:w-[212px]"
+              decoding="async"
+            />
           )}
-        </nav>
+        </Link>
 
-        <button
-          className="lg:hidden text-primary"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label="Toggle menu"
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
-
-      {isOpen && (
-        <div className="lg:hidden absolute top-full left-0 w-full bg-white border-b border-border px-5 py-4 flex flex-col gap-1 max-h-[calc(100vh-4.5rem)] overflow-y-auto">
-          {!pain
-            ? navLinks
-                .filter((link) => link.href === "/about")
-                .map((link) => (
+        {/* Desktop: nav + Book sit toward the right with generous gaps. */}
+        <div className="relative z-[60] ml-8 hidden min-w-0 flex-1 items-center justify-end gap-6 xl:ml-12 xl:gap-8 2xl:gap-10 lg:flex">
+          {!pain ? (
+            <nav className="flex shrink-0 items-center gap-6 xl:gap-8 2xl:gap-10">
+              {wellnessCentreLinks.map((link) =>
+                "mega" in link && link.mega === "treatments" ? (
+                  <div
+                    key={link.href}
+                    className="shrink-0"
+                    onMouseEnter={openHelp}
+                    onMouseLeave={scheduleHelpClose}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+                        setHelpOpen(false);
+                      }
+                    }}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={helpOpen}
+                      aria-haspopup="true"
+                      aria-controls="how-can-we-help"
+                      onClick={() => setHelpOpen(true)}
+                      onFocus={openHelp}
+                      className={navLinkClass(helpOpen || treatmentsActive)}
+                    >
+                      {link.name}
+                    </button>
+                    {helpOpen ? <TreatmentMenuPanel onNavigate={closeMenus} /> : null}
+                  </div>
+                ) : (
                   <Link
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      "py-3 text-base border-b border-border/50",
-                      isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground"
+                      navLinkClass(isActive(link.href)),
+                      // Journal stays in the footer below 1536px so the logo never overflows.
+                      link.href === "/blog" && "hidden 2xl:inline",
                     )}
                   >
                     {link.name}
                   </Link>
-                ))
-            : null}
-          {!pain ? <TreatmentMenuMobile onNavigate={closeMenus} /> : null}
-          {navLinks.filter((link) => pain || link.href !== "/about").map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={cn(
-                "py-3 text-base border-b border-border/50",
-                isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground"
+                ),
               )}
-            >
-              {link.name}
-            </Link>
-          ))}
-          {pain ? (
-            <Link href={PAIN_BOOK_HREF}>
-              <Button className="w-full mt-4 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90">
-                Book a consultation
-              </Button>
-            </Link>
+            </nav>
           ) : (
-            <Link href="/book">
-              <Button
-                className="w-full mt-4 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90"
-                onClick={() => setIsOpen(false)}
-              >
-                Book consultation
-              </Button>
-            </Link>
+            <nav className="flex shrink-0 items-center gap-6 xl:gap-8 2xl:gap-10">
+              {painNavLinks.map((link) => (
+                <Link key={link.href} href={link.href} className={navLinkClass(isActive(link.href))}>
+                  {link.name}
+                </Link>
+              ))}
+            </nav>
           )}
+          <Link
+            href={bookHref}
+            className={cn(bookPillClass, "shrink-0 px-4 xl:px-5 text-sm")}
+          >
+            Book a consultation
+          </Link>
         </div>
-      )}
+
+        <div className="relative z-[60] ml-auto flex shrink-0 items-center gap-2 sm:gap-3 lg:hidden">
+          <Link href={bookHref} className={cn(bookPillClass, "px-3.5 text-xs")}>
+            Book
+          </Link>
+          <button
+            type="button"
+            className={cn(
+              "rounded-sm p-1",
+              menuChrome ? cn("text-[#293C56]", creamFocus) : cn("text-[#F5ECDC]", navyFocus),
+            )}
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+          >
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </div>
+
+      {isOpen ? (
+        <div
+          className="lg:hidden fixed inset-0 z-40 flex flex-col bg-background pt-[4.75rem]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+        >
+          <div className="flex-1 overflow-y-auto overscroll-contain px-6 sm:px-10 pb-10 pt-2">
+            {!pain ? (
+              <>
+                <TreatmentMenuMobile onNavigate={closeMenus} />
+                {wellnessCentreLinks
+                  .filter((link) => !("mega" in link && link.mega === "treatments"))
+                  .map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={cn(
+                        "block py-3 text-base border-b border-border/50",
+                        creamFocus,
+                        isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground",
+                      )}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {link.name}
+                    </Link>
+                  ))}
+              </>
+            ) : (
+              painNavLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={cn(
+                    "block py-3 text-base border-b border-border/50",
+                    creamFocus,
+                    isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground",
+                  )}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {link.name}
+                </Link>
+              ))
+            )}
+            <Link
+              href={bookHref}
+              className={cn(
+                "mt-6 inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90",
+                creamFocus,
+              )}
+              onClick={() => setIsOpen(false)}
+            >
+              Book a consultation
+            </Link>
+          </div>
+        </div>
+      ) : null}
     </header>
   );
 }
