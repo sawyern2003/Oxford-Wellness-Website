@@ -69,6 +69,8 @@ export const ThankYou = createLazyRoute(() => import("@/pages/thank-you"));
 export const CallPage = createLazyRoute(() => import("@/pages/call"));
 export const Book = createLazyRoute(() => import("@/pages/book"));
 export const GiftVouchers = createLazyRoute(() => import("@/pages/gift-vouchers"));
+export const ShopGiftVoucher = createLazyRoute(() => import("@/pages/shop-gift-voucher"));
+export const ShopBasket = createLazyRoute(() => import("@/pages/shop-basket"));
 export const NotFound = createLazyRoute(() => import("@/pages/not-found"));
 export const OxfordPainDoctorHome = createLazyRoute(() => import("@/pages/pain/home"));
 export const PainBook = createLazyRoute(() => import("@/pages/pain/book"));
@@ -147,6 +149,8 @@ const EXACT_PAGES: Record<string, LazyPage> = {
   "/oxford-pain-doctor/book": PainBook,
   "/contact": Contact,
   "/gift-vouchers": GiftVouchers,
+  "/gift-vouchers/gift-voucher": ShopGiftVoucher,
+  "/gift-vouchers/basket": ShopBasket,
   "/recommended-skincare": RecommendedSkincare,
   "/shop": Shop,
   "/privacy-policy": PrivacyPolicy,
