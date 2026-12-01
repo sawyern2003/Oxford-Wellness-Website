@@ -182,7 +182,7 @@ export default function GiftVouchers() {
                   height={48}
                   className="block h-12 w-[212px] mb-7"
                 />
-                <p className="m-0 text-[2rem] min-[900px]:text-[2.5rem] leading-[1.15] tracking-tight text-[#F5ECDC]">
+                <p className="m-0 font-serif text-[2rem] min-[900px]:text-[2.5rem] leading-[1.15] tracking-tight text-[#F5ECDC]">
                   Gift voucher
                 </p>
               </div>
