@@ -1,0 +1,98 @@
+import { useRef } from "react";
+import { Link } from "wouter";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import type { CatalogCard } from "@/data/treatmentCategories";
+import { cn } from "@/lib/utils";
+
+type PortraitCarouselProps = {
+  title: string;
+  cards: CatalogCard[];
+  className?: string;
+};
+
+export default function PortraitCarousel({ title, cards, className }: PortraitCarouselProps) {
+  const scrollerRef = useRef<HTMLDivElement>(null);
+
+  const scrollBy = (direction: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const amount = Math.min(320, el.clientWidth * 0.7);
+    el.scrollBy({ left: direction * amount, behavior: "smooth" });
+  };
+
+  if (!cards.length) return null;
+
+  return (
+    <section className={cn("py-10 md:py-14", className)}>
+      <div className="container-page">
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <h2 className="text-2xl text-foreground md:text-3xl">{title}</h2>
+          <div className="flex shrink-0 gap-2">
+            <button
+              type="button"
+              aria-label={`Scroll ${title} left`}
+              onClick={() => scrollBy(-1)}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-border/60 text-primary transition-colors hover:bg-card/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            >
+              <ChevronLeft size={18} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label={`Scroll ${title} right`}
+              onClick={() => scrollBy(1)}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-border/60 text-primary transition-colors hover:bg-card/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            >
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div
+          ref={scrollerRef}
+          className="flex gap-6 overflow-x-auto pb-4 scroll-smooth snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          role="list"
+          aria-label={title}
+        >
+          {cards.map((card) => (
+            <Link
+              key={card.href + card.name}
+              href={card.href}
+              role="listitem"
+              className="group w-[min(72vw,240px)] shrink-0 snap-start sm:w-[260px]"
+            >
+              <div
+                className="relative w-full overflow-hidden bg-[#F5ECDC]"
+                style={{ aspectRatio: "3 / 4", minHeight: 280 }}
+              >
+                {card.image ? (
+                  <img
+                    src={card.image}
+                    alt={card.imageAlt}
+                    width={card.imageWidth}
+                    height={card.imageHeight}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="h-full w-full bg-[#F5ECDC]" aria-hidden="true" />
+                )}
+              </div>
+              <div className="mt-4 space-y-1.5">
+                <h3 className="text-lg text-foreground transition-colors group-hover:text-primary">
+                  {card.name}
+                </h3>
+                <p className="text-sm leading-relaxed text-muted-foreground line-clamp-2">
+                  {card.description}
+                </p>
+                {card.fromPrice ? (
+                  <p className="text-sm text-muted-foreground/80">{card.fromPrice}</p>
+                ) : null}
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

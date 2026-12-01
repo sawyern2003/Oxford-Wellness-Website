@@ -17,13 +17,16 @@ import { cn } from "@/lib/utils";
 import Home from "@/pages/home";
 import {
   Services,
+  TreatmentCategory,
+  ConditionsDirectory,
+  ConditionGroup,
+  ConditionDetail,
   About,
   Contact,
   AIPreConsult,
   Shop,
   RecommendedSkincare,
   HowWeHelp,
-  SymptomsAndTreatments,
   ProgrammeFinder,
   SkinHealthProgramme,
   IntimateWellnessProgramme,
@@ -107,10 +110,21 @@ function Router() {
       <Switch>
         <Route path="/about" component={About} />
         <Route path="/how-we-help" component={HowWeHelp} />
-        <Route path="/symptoms-and-treatments" component={SymptomsAndTreatments} />
+        <Route path="/symptoms-and-treatments">
+          <Redirect to="/conditions" />
+        </Route>
+        <Route path="/concerns">
+          <Redirect to="/conditions" />
+        </Route>
+        <Route path="/concerns/:slug">
+          <Redirect to="/conditions" />
+        </Route>
         <Route path="/programme-finder" component={ProgrammeFinder} />
         <Route path="/programmes/skin-health-regeneration" component={SkinHealthProgramme} />
         <Route path="/programmes/intimate-wellness" component={IntimateWellnessProgramme} />
+        <Route path="/conditions" component={ConditionsDirectory} />
+        <Route path="/conditions/:group/:slug" component={ConditionDetail} />
+        <Route path="/conditions/:group" component={ConditionGroup} />
         <Route path="/treatments" component={Services} />
         <Route path="/treatments/anti-wrinkle-injections-oxford" component={AntiWrinkle} />
         <Route path="/treatments/dermal-fillers-oxford" component={DermalFillers} />
@@ -130,6 +144,7 @@ function Router() {
         <Route path="/treatments/lumecca-ipl-oxford" component={LumeccaIPL} />
         <Route path="/treatments/filler-dissolving-oxford" component={FillerDissolving} />
         <Route path="/treatments/jaw-slimming-teeth-grinding-oxford" component={JawSlimming} />
+        <Route path="/treatments/:slug" component={TreatmentCategory} />
         <Route path="/menopause-clinic-oxford" component={MenopauseClinic} />
         <Route path="/perimenopause-oxford" component={PerimenopauseOxford} />
         <Route path="/womens-health-oxford" component={WomensHealthOxford} />
