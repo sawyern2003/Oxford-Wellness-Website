@@ -3,14 +3,18 @@ import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { isPainRoute, PAIN_BOOK_HREF, PAIN_CONTACT_HREF } from "@/lib/brand";
-import { TreatmentMenuMobile, TreatmentMenuPanel } from "@/components/layout/TreatmentMenu";
+import {
+  TreatmentsMenuPanel,
+  ConditionsMenuPanel,
+  ConditionsTreatmentsMobile,
+} from "@/components/layout/ConditionsTreatmentsMenus";
 import { BasketNavLink } from "@/components/shop/BasketNavLink";
 
 /**
- * Editorial centre nav — live routes only on this branch.
- * Concerns arrives with the treatments/concerns PR; omit until then.
+ * Editorial centre nav — navy header with Conditions + Treatments mega menus.
  */
 const wellnessCentreLinks = [
+  { name: "Conditions", href: "/conditions", mega: "conditions" as const },
   { name: "Treatments", href: "/treatments", mega: "treatments" as const },
   { name: "Menopause", href: "/menopause-clinic-oxford" },
   { name: "About Dr Inga", href: "/about" },
@@ -36,13 +40,15 @@ const navyFocus =
 const creamFocus =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5ECDC]";
 
+type MegaKey = "conditions" | "treatments" | null;
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [helpOpen, setHelpOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState<MegaKey>(null);
   const [scrolled, setScrolled] = useState(false);
   const [location] = useLocation();
   const headerRef = useRef<HTMLElement>(null);
-  const helpCloseTimer = useRef<number | null>(null);
+  const megaCloseTimer = useRef<number | null>(null);
   const pain = isPainRoute(location);
   const treatmentsActive =
     !pain &&
@@ -56,6 +62,7 @@ export default function Navbar() {
       location.startsWith("/postpartum-recovery") ||
       location.startsWith("/skin-clinic") ||
       location.startsWith("/menopause-skin"));
+  const conditionsActive = !pain && location.startsWith("/conditions");
   const homeHref = pain ? "/oxford-pain-doctor" : "/";
   const brand = pain ? "The Oxford Pain Doctor" : "The Oxford Wellness Doctor";
   const bookHref = pain ? PAIN_BOOK_HREF : "/book";
@@ -72,7 +79,7 @@ export default function Navbar() {
 
   useEffect(() => {
     setIsOpen(false);
-    setHelpOpen(false);
+    setMegaOpen(null);
   }, [location]);
 
   useEffect(() => {
@@ -84,32 +91,32 @@ export default function Navbar() {
     };
   }, [isOpen]);
 
-  const clearHelpClose = () => {
-    if (helpCloseTimer.current !== null) {
-      window.clearTimeout(helpCloseTimer.current);
-      helpCloseTimer.current = null;
+  const clearMegaClose = () => {
+    if (megaCloseTimer.current !== null) {
+      window.clearTimeout(megaCloseTimer.current);
+      megaCloseTimer.current = null;
     }
   };
 
-  const openHelp = () => {
-    clearHelpClose();
-    setHelpOpen(true);
+  const openMega = (key: MegaKey) => {
+    clearMegaClose();
+    setMegaOpen(key);
   };
 
-  const scheduleHelpClose = () => {
-    clearHelpClose();
-    helpCloseTimer.current = window.setTimeout(() => setHelpOpen(false), 220);
+  const scheduleMegaClose = () => {
+    clearMegaClose();
+    megaCloseTimer.current = window.setTimeout(() => setMegaOpen(null), 220);
   };
 
-  useEffect(() => () => clearHelpClose(), []);
+  useEffect(() => () => clearMegaClose(), []);
 
   useEffect(() => {
-    if (!helpOpen) return;
+    if (!megaOpen) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setHelpOpen(false);
+      if (event.key === "Escape") setMegaOpen(null);
     };
     const onPointer = (event: MouseEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) setHelpOpen(false);
+      if (!headerRef.current?.contains(event.target as Node)) setMegaOpen(null);
     };
     document.addEventListener("keydown", onKey);
     document.addEventListener("mousedown", onPointer);
@@ -117,16 +124,11 @@ export default function Navbar() {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("mousedown", onPointer);
     };
-  }, [helpOpen]);
+  }, [megaOpen]);
 
-  const closeMenus = (href?: string) => {
-    setHelpOpen(false);
+  const closeMenus = (_href?: string) => {
+    setMegaOpen(null);
     setIsOpen(false);
-    const hash = href?.split("#")[1];
-    if (!hash || window.location.pathname !== "/treatments") return;
-    window.setTimeout(() => {
-      document.getElementById(hash)?.scrollIntoView();
-    }, 0);
   };
 
   const isActive = (href: string) => {
@@ -150,6 +152,48 @@ export default function Navbar() {
       ? cn("bg-[#293C56] text-[#F5ECDC] hover:bg-[#293C56]/90", creamFocus)
       : cn("bg-[#F5ECDC] text-[#293C56] hover:bg-[#F5ECDC]/90", navyFocus),
   );
+
+  const renderMegaButton = (link: (typeof wellnessCentreLinks)[number]) => {
+    if (!("mega" in link) || !link.mega) return null;
+    const key = link.mega;
+    const open = megaOpen === key;
+    const active =
+      open || (key === "treatments" ? treatmentsActive : conditionsActive);
+    const panelId = key === "treatments" ? "treatments-mega-menu" : "conditions-mega-menu";
+
+    return (
+      <div
+        key={link.href}
+        className="shrink-0"
+        onMouseEnter={() => openMega(key)}
+        onMouseLeave={scheduleMegaClose}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+            setMegaOpen(null);
+          }
+        }}
+      >
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-haspopup="true"
+          aria-controls={panelId}
+          onClick={() => openMega(key)}
+          onFocus={() => openMega(key)}
+          className={navLinkClass(active)}
+        >
+          {link.name}
+        </button>
+        {open ? (
+          key === "treatments" ? (
+            <TreatmentsMenuPanel onNavigate={closeMenus} />
+          ) : (
+            <ConditionsMenuPanel onNavigate={closeMenus} />
+          )
+        ) : null}
+      </div>
+    );
+  };
 
   return (
     <header
@@ -202,31 +246,8 @@ export default function Navbar() {
           {!pain ? (
             <nav className="flex shrink-0 items-center gap-6 xl:gap-8 2xl:gap-10">
               {wellnessCentreLinks.map((link) =>
-                "mega" in link && link.mega === "treatments" ? (
-                  <div
-                    key={link.href}
-                    className="shrink-0"
-                    onMouseEnter={openHelp}
-                    onMouseLeave={scheduleHelpClose}
-                    onBlur={(event) => {
-                      if (!event.currentTarget.contains(event.relatedTarget as Node)) {
-                        setHelpOpen(false);
-                      }
-                    }}
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={helpOpen}
-                      aria-haspopup="true"
-                      aria-controls="how-can-we-help"
-                      onClick={() => setHelpOpen(true)}
-                      onFocus={openHelp}
-                      className={navLinkClass(helpOpen || treatmentsActive)}
-                    >
-                      {link.name}
-                    </button>
-                    {helpOpen ? <TreatmentMenuPanel onNavigate={closeMenus} /> : null}
-                  </div>
+                "mega" in link && link.mega ? (
+                  renderMegaButton(link)
                 ) : (
                   <Link
                     key={link.href}
@@ -306,9 +327,9 @@ export default function Navbar() {
           <div className="flex-1 overflow-y-auto overscroll-contain px-6 sm:px-10 pb-10 pt-2">
             {!pain ? (
               <>
-                <TreatmentMenuMobile onNavigate={closeMenus} />
+                <ConditionsTreatmentsMobile onNavigate={closeMenus} />
                 {wellnessCentreLinks
-                  .filter((link) => !("mega" in link && link.mega === "treatments"))
+                  .filter((link) => !("mega" in link && link.mega))
                   .map((link) => (
                     <Link
                       key={link.href}

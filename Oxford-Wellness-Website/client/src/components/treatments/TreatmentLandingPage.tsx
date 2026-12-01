@@ -5,6 +5,7 @@ import { useCookieBannerOpen } from "@/hooks/useCookieBannerOpen";
 import { useSEO } from "@/hooks/useSEO";
 import { treatmentWhatsAppMessage, whatsappHref } from "@/lib/whatsapp";
 import RelatedTreatments from "./RelatedTreatments";
+import ConcernsThisMayHelp from "./ConcernsThisMayHelp";
 import doctorPortraitJpg from "@assets/dr-inga-taganova-portrait.jpg";
 import doctorPortrait160Avif from "@/assets/optimized/dr-inga-portrait-160.avif";
 import doctorPortrait160Webp from "@/assets/optimized/dr-inga-portrait-160.webp";
@@ -452,6 +453,10 @@ export default function TreatmentLandingPage({ data }: { data: TreatmentLandingP
           </div>
         </section>
       </div>
+
+      <ConcernsThisMayHelp
+        path={data.canonical.replace("https://www.theoxfordwellnessdoctor.com", "")}
+      />
 
       <RelatedTreatments currentSlug={data.slug} />
 

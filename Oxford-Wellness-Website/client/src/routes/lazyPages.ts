@@ -1,7 +1,11 @@
 import { createLazyRoute, type LazyPage } from "@/lib/lazyRoute";
 
 /** Exact-path lazy pages (homepage stays eager in App.tsx). */
-export const Services = createLazyRoute(() => import("@/pages/services"));
+export const Services = createLazyRoute(() => import("@/pages/treatments/directory"));
+export const TreatmentCategory = createLazyRoute(() => import("@/pages/treatments/category"));
+export const ConditionsDirectory = createLazyRoute(() => import("@/pages/conditions/index"));
+export const ConditionGroup = createLazyRoute(() => import("@/pages/conditions/group"));
+export const ConditionDetail = createLazyRoute(() => import("@/pages/conditions/condition"));
 export const About = createLazyRoute(() => import("@/pages/about"));
 export const Contact = createLazyRoute(() => import("@/pages/contact"));
 export const AIPreConsult = createLazyRoute(() => import("@/pages/ai-pre-consult"));
@@ -83,11 +87,16 @@ export const PainLibraryArticle = createLazyRoute(() => import("@/pages/pain/lib
 const EXACT_PAGES: Record<string, LazyPage> = {
   "/about": About,
   "/how-we-help": HowWeHelp,
-  "/symptoms-and-treatments": SymptomsAndTreatments,
   "/programme-finder": ProgrammeFinder,
   "/programmes/skin-health-regeneration": SkinHealthProgramme,
   "/programmes/intimate-wellness": IntimateWellnessProgramme,
+  "/conditions": ConditionsDirectory,
   "/treatments": Services,
+  "/treatments/womens-health": TreatmentCategory,
+  "/treatments/intimate-health": TreatmentCategory,
+  "/treatments/skin": TreatmentCategory,
+  "/treatments/body": TreatmentCategory,
+  "/treatments/longevity": TreatmentCategory,
   "/treatments/anti-wrinkle-injections-oxford": AntiWrinkle,
   "/treatments/dermal-fillers-oxford": DermalFillers,
   "/treatments/lip-fillers-oxford": LipFillers,
@@ -164,6 +173,9 @@ function pageForPath(pathname: string): LazyPage | null {
   if (path === "/") return null;
   if (EXACT_PAGES[path]) return EXACT_PAGES[path];
   if (path.startsWith("/oxford-pain-doctor/library/")) return PainLibraryArticle;
+  if (/^\/conditions\/[^/]+\/[^/]+$/.test(path)) return ConditionDetail;
+  if (/^\/conditions\/[^/]+$/.test(path)) return ConditionGroup;
+  if (/^\/treatments\/[^/]+$/.test(path) && !EXACT_PAGES[path]) return TreatmentCategory;
   return NotFound;
 }
 
