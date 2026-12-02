@@ -5,7 +5,7 @@ const CUSTOM_AMOUNT_MIN_GBP = 50;
 const CUSTOM_AMOUNT_MAX_GBP = 2000;
 const SUMUP_CHECKOUTS_URL = "https://api.sumup.com/v0.1/checkouts";
 const PRODUCTION_REDIRECT =
-  "https://www.theoxfordwellnessdoctor.com/gift-vouchers?paid=1";
+  "https://www.theoxfordwellnessdoctor.com/gift-vouchers/basket?paid=1";
 
 function parseAmount(value: unknown): number | null {
   if (typeof value === "number" && Number.isInteger(value)) {
@@ -45,7 +45,7 @@ function safeRedirectUrl(): string {
   if (vercelUrl) {
     const host = vercelUrl.replace(/^https?:\/\//i, "").split("/")[0].toLowerCase();
     if (host.endsWith(".vercel.app")) {
-      return `https://${host}/gift-vouchers?paid=1`;
+      return `https://${host}/gift-vouchers/basket?paid=1`;
     }
   }
   return PRODUCTION_REDIRECT;

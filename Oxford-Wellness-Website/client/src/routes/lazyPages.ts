@@ -1,7 +1,11 @@
 import { createLazyRoute, type LazyPage } from "@/lib/lazyRoute";
 
 /** Exact-path lazy pages (homepage stays eager in App.tsx). */
-export const Services = createLazyRoute(() => import("@/pages/services"));
+export const Services = createLazyRoute(() => import("@/pages/treatments/directory"));
+export const TreatmentCategory = createLazyRoute(() => import("@/pages/treatments/category"));
+export const ConditionsDirectory = createLazyRoute(() => import("@/pages/conditions/index"));
+export const ConditionGroup = createLazyRoute(() => import("@/pages/conditions/group"));
+export const ConditionDetail = createLazyRoute(() => import("@/pages/conditions/condition"));
 export const About = createLazyRoute(() => import("@/pages/about"));
 export const Contact = createLazyRoute(() => import("@/pages/contact"));
 export const AIPreConsult = createLazyRoute(() => import("@/pages/ai-pre-consult"));
@@ -69,6 +73,9 @@ export const ThankYou = createLazyRoute(() => import("@/pages/thank-you"));
 export const CallPage = createLazyRoute(() => import("@/pages/call"));
 export const Book = createLazyRoute(() => import("@/pages/book"));
 export const GiftVouchers = createLazyRoute(() => import("@/pages/gift-vouchers"));
+export const ShopGiftVoucher = createLazyRoute(() => import("@/pages/shop-gift-voucher"));
+export const ShopProduct = createLazyRoute(() => import("@/pages/shop-product"));
+export const ShopBasket = createLazyRoute(() => import("@/pages/shop-basket"));
 export const NotFound = createLazyRoute(() => import("@/pages/not-found"));
 export const OxfordPainDoctorHome = createLazyRoute(() => import("@/pages/pain/home"));
 export const PainBook = createLazyRoute(() => import("@/pages/pain/book"));
@@ -81,11 +88,16 @@ export const PainLibraryArticle = createLazyRoute(() => import("@/pages/pain/lib
 const EXACT_PAGES: Record<string, LazyPage> = {
   "/about": About,
   "/how-we-help": HowWeHelp,
-  "/symptoms-and-treatments": SymptomsAndTreatments,
   "/programme-finder": ProgrammeFinder,
   "/programmes/skin-health-regeneration": SkinHealthProgramme,
   "/programmes/intimate-wellness": IntimateWellnessProgramme,
+  "/conditions": ConditionsDirectory,
   "/treatments": Services,
+  "/treatments/womens-health": TreatmentCategory,
+  "/treatments/intimate-health": TreatmentCategory,
+  "/treatments/skin": TreatmentCategory,
+  "/treatments/body": TreatmentCategory,
+  "/treatments/longevity": TreatmentCategory,
   "/treatments/anti-wrinkle-injections-oxford": AntiWrinkle,
   "/treatments/dermal-fillers-oxford": DermalFillers,
   "/treatments/lip-fillers-oxford": LipFillers,
@@ -147,6 +159,15 @@ const EXACT_PAGES: Record<string, LazyPage> = {
   "/oxford-pain-doctor/book": PainBook,
   "/contact": Contact,
   "/gift-vouchers": GiftVouchers,
+  "/gift-vouchers/gift-voucher": ShopGiftVoucher,
+  "/gift-vouchers/skinade-30-day-supply": ShopProduct,
+  "/gift-vouchers/obagi-hydrate-48g": ShopProduct,
+  "/gift-vouchers/obagi-daily-hydro-drops-30ml": ShopProduct,
+  "/gift-vouchers/obagi-rebalance-barrier-48g": ShopProduct,
+  "/gift-vouchers/obagi-professional-c-15-30ml": ShopProduct,
+  "/gift-vouchers/obagi-elastiderm-eye-15g": ShopProduct,
+  "/gift-vouchers/obagi-sun-shield-mineral-spf50-85g": ShopProduct,
+  "/gift-vouchers/basket": ShopBasket,
   "/recommended-skincare": RecommendedSkincare,
   "/shop": Shop,
   "/privacy-policy": PrivacyPolicy,
@@ -160,6 +181,9 @@ function pageForPath(pathname: string): LazyPage | null {
   if (path === "/") return null;
   if (EXACT_PAGES[path]) return EXACT_PAGES[path];
   if (path.startsWith("/oxford-pain-doctor/library/")) return PainLibraryArticle;
+  if (/^\/conditions\/[^/]+\/[^/]+$/.test(path)) return ConditionDetail;
+  if (/^\/conditions\/[^/]+$/.test(path)) return ConditionGroup;
+  if (/^\/treatments\/[^/]+$/.test(path) && !EXACT_PAGES[path]) return TreatmentCategory;
   return NotFound;
 }
 
