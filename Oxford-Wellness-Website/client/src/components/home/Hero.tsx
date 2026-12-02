@@ -75,7 +75,7 @@ export default function Hero() {
 
           {/* Portrait — below copy on mobile */}
           <div className="order-2 lg:order-2 relative bg-background">
-            <div className="relative h-[48vh] max-h-[420px] sm:h-[52vh] sm:max-h-[480px] lg:h-full lg:max-h-none lg:min-h-[min(88vh,820px)] overflow-hidden">
+            <div className="media-rounded relative h-[48vh] max-h-[420px] sm:h-[52vh] sm:max-h-[480px] lg:h-full lg:max-h-none lg:min-h-[min(88vh,820px)]">
               <picture>
                 <source
                   type="image/avif"

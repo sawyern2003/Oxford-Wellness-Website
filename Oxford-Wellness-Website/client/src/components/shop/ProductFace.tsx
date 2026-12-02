@@ -17,7 +17,7 @@ export function ProductFace({ visual, className, compact }: ProductFaceProps) {
     return (
       <div
         className={cn(
-          "overflow-hidden bg-[#FAF7F1]",
+          "media-rounded bg-[#FAF7F1]",
           compact ? "aspect-square" : "aspect-[4/5]",
           className,
         )}
@@ -38,7 +38,7 @@ export function ProductFace({ visual, className, compact }: ProductFaceProps) {
     return (
       <div
         className={cn(
-          "relative overflow-hidden bg-[#F5ECDC]",
+          "media-rounded relative bg-[#F5ECDC]",
           "flex flex-col items-center justify-center text-center px-5 py-6",
           compact ? "aspect-square" : "aspect-[4/5] min-h-64 min-[900px]:min-h-[22rem]",
           className,
@@ -60,7 +60,7 @@ export function ProductFace({ visual, className, compact }: ProductFaceProps) {
     return (
       <div
         className={cn(
-          "flex flex-col items-center justify-center text-center bg-[#293C56] text-[#F5ECDC] aspect-square px-5 py-6",
+          "media-rounded flex flex-col items-center justify-center text-center bg-[#293C56] text-[#F5ECDC] aspect-square px-5 py-6",
           className,
         )}
         aria-hidden="true"
@@ -78,7 +78,7 @@ export function ProductFace({ visual, className, compact }: ProductFaceProps) {
   return (
     <div
       className={cn(
-        "flex flex-col items-start justify-center bg-[#293C56] text-[#F5ECDC]",
+        "media-rounded flex flex-col items-start justify-center bg-[#293C56] text-[#F5ECDC]",
         "min-h-64 px-8 py-9 min-[900px]:min-h-[22rem] min-[900px]:px-10 min-[900px]:py-11",
         className,
       )}

@@ -269,7 +269,7 @@ function ReasonMedia({
 }) {
   if (reason.media.kind === "photo") {
     return (
-      <div className="overflow-hidden bg-[#F5ECDC]">
+      <div className="media-rounded bg-[#F5ECDC]">
         <img
           src={reason.media.src}
           alt={reason.media.alt}
@@ -286,7 +286,7 @@ function ReasonMedia({
 
   return (
     <div
-      className="flex aspect-[4/3] items-center justify-center bg-[#293C56] text-[#F5ECDC]"
+      className="media-rounded flex aspect-[4/3] items-center justify-center bg-[#293C56] text-[#F5ECDC]"
       aria-hidden="true"
     >
       <span className="font-[family-name:var(--listicle-display)] text-7xl font-semibold tabular-nums md:text-8xl">
@@ -612,7 +612,7 @@ export default function WomensHealthAssessment() {
       {/* 6. About Dr Inga */}
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16" aria-labelledby="about-heading">
         <div className="grid items-center gap-8 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12">
-          <div className="overflow-hidden bg-[#F5ECDC]">
+          <div className="media-rounded bg-[#F5ECDC]">
             <img
               src={leadPortrait}
               alt="Dr Inga Taganova, GP"

@@ -88,6 +88,21 @@
   color: #7ea4cd;
 }
 
+/*
+  Soft corners for content photos and media cards (listicle / Grüns-style).
+  Do not apply to logos, icons, or the supplier marquee.
+*/
+.media-rounded {
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+@media (min-width: 768px) {
+  .media-rounded {
+    border-radius: 18px;
+  }
+}
+
 :root {
   /*
     Site cream theme.

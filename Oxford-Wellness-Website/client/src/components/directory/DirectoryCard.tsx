@@ -23,7 +23,7 @@ export default function DirectoryCard({ card, className }: DirectoryCardProps) {
   return (
     <Link href={card.href} className={cn("group block", className)}>
       <div
-        className="relative w-full overflow-hidden bg-[#F5ECDC]"
+        className="media-rounded relative w-full bg-[#F5ECDC]"
         style={{ aspectRatio: "3 / 4", minHeight: 220 }}
       >
         {card.image ? (

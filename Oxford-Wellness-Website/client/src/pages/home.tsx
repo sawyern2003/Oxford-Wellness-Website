@@ -85,7 +85,7 @@ export default function Home() {
         <div className="container-wide">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <FadeIn className="lg:col-span-5">
-              <div className="group aspect-[3/4] rounded-3xl max-w-sm lg:max-w-none bg-white overflow-hidden">
+              <div className="media-rounded group aspect-[3/4] max-w-sm lg:max-w-none bg-white">
                 <img
                   src={leadPractitioner}
                   alt="Dr Inga Taganova"
@@ -145,7 +145,7 @@ export default function Home() {
               const treatmentLinks = i === 0 ? featuredTreatments.womensHealth : i === 1 ? featuredTreatments.skin : featuredTreatments.body;
               return (
                 <FadeIn key={area.href} delay={i * 0.07}>
-                  <div className="bg-card rounded-3xl overflow-hidden h-full flex flex-col">
+                  <div className="media-rounded bg-card h-full flex flex-col">
                     <Link
                       href={area.href}
                       className="hover-card group block"
