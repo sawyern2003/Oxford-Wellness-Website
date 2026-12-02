@@ -89,6 +89,7 @@ import {
   Book,
   GiftVouchers,
   ShopGiftVoucher,
+  ShopProduct,
   ShopBasket,
   NotFound,
   OxfordPainDoctorHome,
@@ -212,6 +213,7 @@ function Router() {
         <Route path="/contact" component={Contact} />
         <Route path="/gift-vouchers/basket" component={ShopBasket} />
         <Route path="/gift-vouchers/gift-voucher" component={ShopGiftVoucher} />
+        <Route path="/gift-vouchers/:slug" component={ShopProduct} />
         <Route path="/gift-vouchers" component={GiftVouchers} />
         <Route path="/recommended-skincare" component={RecommendedSkincare} />
         <Route path="/shop" component={Shop} />

@@ -2,20 +2,25 @@
  * Shop catalogue for /gift-vouchers.
  *
  * Obagi prices are Skin Station everyday prices (not Healthxchange RRP).
- * Pack photos: none are in the repo yet. Cards use a cream/navy placeholder
- * until Nicholas supplies compressed official pack shots (do not hotlink).
+ * Skinade 30 Day Supply is listed at Skinade's own UK price (£129.99).
+ * Pack photos: none are in the repo yet. Cards use a cream typographic
+ * placeholder until Nicholas supplies compressed official pack shots
+ * (do not hotlink or scrape).
  */
 
 import { formatGbp } from "@/data/giftVouchers";
 
 export type ShopProductId =
   | "gift-voucher"
+  | "skinade-30-day-supply"
   | "obagi-hydrate-48g"
   | "obagi-daily-hydro-drops-30ml"
   | "obagi-rebalance-barrier-48g"
   | "obagi-professional-c-15-30ml"
   | "obagi-elastiderm-eye-15g"
   | "obagi-sun-shield-mineral-spf50-85g";
+
+export type ShopBrandGroup = "Gift voucher" | "Obagi" | "Skinade";
 
 export type ShopProductFace = {
   kind: "navy-lockup";
@@ -30,7 +35,7 @@ export type ShopProductPhoto = {
   height: number;
 };
 
-/** Cream/navy card art when no pack shot has been supplied yet. */
+/** Cream typographic tile when no pack shot has been supplied yet. */
 export type ShopProductPlaceholder = {
   kind: "placeholder";
   brand: string;
@@ -45,8 +50,16 @@ export interface ShopProduct {
   id: ShopProductId;
   slug: string;
   name: string;
-  /** One short line under the name on the catalogue card. */
+  /** Brand / group label for filters and the small line above the name. */
+  brandGroup: ShopBrandGroup;
+  /** One short line under the name on the product page. */
   shortLine: string;
+  /** Size / pack line on the product page (e.g. "30 x 150ml bottles"). */
+  sizeLine: string | null;
+  /** Longer factual description for the product page. */
+  description: string;
+  /** Optional how-to-use copy when we have real data. */
+  howToUse: string | null;
   /** Catalogue price line. */
   priceLabel: string;
   href: string;
@@ -60,10 +73,10 @@ export interface ShopProduct {
   requiresAmountChoice: boolean;
 }
 
-function obagiPlaceholder(title: string): ShopProductPlaceholder {
+function placeholder(brand: string, title: string): ShopProductPlaceholder {
   return {
     kind: "placeholder",
-    brand: "Obagi",
+    brand,
     title,
   };
 }
@@ -80,7 +93,12 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "gift-voucher",
     slug: "gift-voucher",
     name: "Gift voucher",
+    brandGroup: "Gift voucher",
     shortLine: "Credit towards consultations and treatments at The Oxford Wellness Doctor.",
+    sizeLine: null,
+    description:
+      "Credit towards consultations and treatments at The Oxford Wellness Doctor. Choose an amount on the next step.",
+    howToUse: null,
     priceLabel: `From ${formatGbp(100)}`,
     href: "/gift-vouchers/gift-voucher",
     visual: {
@@ -93,13 +111,35 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     requiresAmountChoice: true,
   },
   {
+    id: "skinade-30-day-supply",
+    slug: "skinade-30-day-supply",
+    name: "Skinade 30 Day Supply",
+    brandGroup: "Skinade",
+    shortLine: "Peach and mangosteen flavoured collagen drink.",
+    sizeLine: "30 x 150ml bottles",
+    description:
+      "A peach and mangosteen flavoured collagen drink. Each bottle provides 7000mg hydrolysed marine collagen with vitamin C and B vitamins. One bottle a day. Suitable for pescatarians.",
+    howToUse: "Drink one 150ml bottle a day. Best taken chilled.",
+    priceLabel: formatShopPrice(129.99),
+    href: "/gift-vouchers/skinade-30-day-supply",
+    visual: placeholder("Skinade", "30 Day Supply"),
+    kind: "fixed",
+    priceGbp: 129.99,
+    sku: null,
+    requiresAmountChoice: false,
+  },
+  {
     id: "obagi-hydrate-48g",
     slug: "obagi-hydrate-48g",
     name: "Obagi Hydrate 48g",
+    brandGroup: "Obagi",
     shortLine: "A light moisturiser for everyday comfort.",
+    sizeLine: "48g",
+    description: "A light moisturiser for everyday comfort.",
+    howToUse: "Apply a small amount to clean skin as needed.",
     priceLabel: formatShopPrice(59.8),
-    href: "/gift-vouchers#obagi-hydrate-48g",
-    visual: obagiPlaceholder("Hydrate 48g"),
+    href: "/gift-vouchers/obagi-hydrate-48g",
+    visual: placeholder("Obagi", "Hydrate 48g"),
     kind: "fixed",
     priceGbp: 59.8,
     sku: "HYD048OBA01",
@@ -109,10 +149,14 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "obagi-daily-hydro-drops-30ml",
     slug: "obagi-daily-hydro-drops-30ml",
     name: "Obagi Daily Hydro-Drops Facial Serum 30ml",
+    brandGroup: "Obagi",
     shortLine: "A hydrating serum for morning or evening.",
+    sizeLine: "30ml",
+    description: "A hydrating serum for morning or evening.",
+    howToUse: "Apply a few drops to clean skin morning or evening.",
     priceLabel: formatShopPrice(92),
-    href: "/gift-vouchers#obagi-daily-hydro-drops-30ml",
-    visual: obagiPlaceholder("Hydro-Drops 30ml"),
+    href: "/gift-vouchers/obagi-daily-hydro-drops-30ml",
+    visual: placeholder("Obagi", "Hydro-Drops 30ml"),
     kind: "fixed",
     priceGbp: 92,
     sku: "HYDROPOBA04",
@@ -122,10 +166,14 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "obagi-rebalance-barrier-48g",
     slug: "obagi-rebalance-barrier-48g",
     name: "Obagi Rebalance Skin Barrier Cream 48g",
+    brandGroup: "Obagi",
     shortLine: "A cream for comfort when skin feels unsettled.",
+    sizeLine: "48g",
+    description: "A cream for comfort when skin feels unsettled.",
+    howToUse: "Apply a small amount to clean skin as needed.",
     priceLabel: formatShopPrice(92),
-    href: "/gift-vouchers#obagi-rebalance-barrier-48g",
-    visual: obagiPlaceholder("Rebalance 48g"),
+    href: "/gift-vouchers/obagi-rebalance-barrier-48g",
+    visual: placeholder("Obagi", "Rebalance 48g"),
     kind: "fixed",
     priceGbp: 92,
     sku: "REBOBA02",
@@ -135,10 +183,14 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "obagi-professional-c-15-30ml",
     slug: "obagi-professional-c-15-30ml",
     name: "Obagi Professional-C Serum 15% 30ml",
+    brandGroup: "Obagi",
     shortLine: "A vitamin C serum for daytime use.",
+    sizeLine: "30ml",
+    description: "A vitamin C serum for daytime use.",
+    howToUse: "Apply a few drops to clean skin in the morning, then sunscreen.",
     priceLabel: formatShopPrice(133.4),
-    href: "/gift-vouchers#obagi-professional-c-15-30ml",
-    visual: obagiPlaceholder("Professional-C 15%"),
+    href: "/gift-vouchers/obagi-professional-c-15-30ml",
+    visual: placeholder("Obagi", "Professional-C 15%"),
     kind: "fixed",
     priceGbp: 133.4,
     sku: "PRO015OBA03",
@@ -148,10 +200,14 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "obagi-elastiderm-eye-15g",
     slug: "obagi-elastiderm-eye-15g",
     name: "Obagi ELASTIderm Eye Cream 15g",
+    brandGroup: "Obagi",
     shortLine: "An eye cream for the delicate eye area.",
+    sizeLine: "15g",
+    description: "An eye cream for the delicate eye area.",
+    howToUse: "Pat a small amount around the eye area morning and evening.",
     priceLabel: formatShopPrice(115),
-    href: "/gift-vouchers#obagi-elastiderm-eye-15g",
-    visual: obagiPlaceholder("ELASTIderm Eye 15g"),
+    href: "/gift-vouchers/obagi-elastiderm-eye-15g",
+    visual: placeholder("Obagi", "ELASTIderm Eye 15g"),
     kind: "fixed",
     priceGbp: 115,
     sku: "EYE015OBA02",
@@ -161,10 +217,14 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "obagi-sun-shield-mineral-spf50-85g",
     slug: "obagi-sun-shield-mineral-spf50-85g",
     name: "Obagi Sun Shield Mineral SPF50 85g",
+    brandGroup: "Obagi",
     shortLine: "A mineral sunscreen for everyday wear.",
+    sizeLine: "85g",
+    description: "A mineral sunscreen for everyday wear.",
+    howToUse: "Apply generously to exposed skin before sun exposure. Reapply as needed.",
     priceLabel: formatShopPrice(69),
-    href: "/gift-vouchers#obagi-sun-shield-mineral-spf50-85g",
-    visual: obagiPlaceholder("Sun Shield SPF50"),
+    href: "/gift-vouchers/obagi-sun-shield-mineral-spf50-85g",
+    visual: placeholder("Obagi", "Sun Shield SPF50"),
     kind: "fixed",
     priceGbp: 69,
     sku: "SUNMINOBA02",
@@ -172,12 +232,26 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   },
 ];
 
+export const SHOP_BRAND_FILTERS: Array<"All" | ShopBrandGroup> = [
+  "All",
+  "Gift voucher",
+  "Obagi",
+  "Skinade",
+];
+
+export const SHOP_DELIVERY_COPY =
+  "Collection from Belsyre Court, 57 Woodstock Road, Oxford OX2 6HJ, or delivery by arrangement with the clinic after checkout.";
+
 export function getShopProduct(id: ShopProductId): ShopProduct | undefined {
   return SHOP_PRODUCTS.find((p) => p.id === id);
 }
 
 export function getShopProductBySlug(slug: string): ShopProduct | undefined {
   return SHOP_PRODUCTS.find((p) => p.slug === slug);
+}
+
+export function shopProductPaths(): string[] {
+  return SHOP_PRODUCTS.map((p) => p.href);
 }
 
 export function formatShopGbp(amount: number): string {
@@ -188,4 +262,15 @@ export function formatShopGbp(amount: number): string {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
+}
+
+/** Sort key for Featured: gift voucher first, then catalogue order. */
+export function featuredSortIndex(product: ShopProduct): number {
+  return SHOP_PRODUCTS.findIndex((p) => p.id === product.id);
+}
+
+/** Price used for sorting; gift voucher sorts as its From amount (100). */
+export function sortPriceGbp(product: ShopProduct): number {
+  if (product.priceGbp != null) return product.priceGbp;
+  return 100;
 }

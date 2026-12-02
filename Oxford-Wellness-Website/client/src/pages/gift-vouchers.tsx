@@ -1,134 +1,158 @@
-import { useState } from "react";
-import { Link, useLocation } from "wouter";
+import { useMemo, useState } from "react";
+import { Link } from "wouter";
 import FadeIn from "@/components/animations/FadeIn";
 import { ProductFace } from "@/components/shop/ProductFace";
-import { SHOP_PRODUCTS, type ShopProduct } from "@/data/shopProducts";
+import {
+  featuredSortIndex,
+  SHOP_BRAND_FILTERS,
+  SHOP_PRODUCTS,
+  sortPriceGbp,
+  type ShopBrandGroup,
+  type ShopProduct,
+} from "@/data/shopProducts";
 import { useBreadcrumbSchema } from "@/hooks/useBreadcrumbSchema";
 import { useSEO } from "@/hooks/useSEO";
-import { useBasket } from "@/lib/basket";
 import { cn } from "@/lib/utils";
 
-function CatalogueCard({ product }: { product: ShopProduct }) {
-  const { addFixedProduct } = useBasket();
-  const [, setLocation] = useLocation();
-  const [pending, setPending] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const isVoucher = product.requiresAmountChoice;
+type SortKey = "featured" | "price-asc" | "price-desc" | "name-asc";
 
-  function handleAdd(e: React.MouseEvent) {
-    e.preventDefault();
-    e.stopPropagation();
-    setError(null);
-    setPending(true);
-    const result = addFixedProduct(product.id);
-    setPending(false);
-    if (!result.ok) {
-      setError(result.error);
-      return;
-    }
-    setLocation("/gift-vouchers/basket");
-  }
+function CatalogueCard({ product }: { product: ShopProduct }) {
+  const brandLine =
+    product.visual.kind === "placeholder"
+      ? product.visual.brand
+      : product.brandGroup === "Gift voucher"
+        ? "The Oxford Wellness Doctor"
+        : product.brandGroup;
 
   return (
-    <li id={product.slug} className="min-w-0 scroll-mt-28">
-      <article className="group flex h-full flex-col">
-        {isVoucher ? (
-          <Link
-            href={product.href}
-            className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 rounded-2xl"
-          >
-            <ProductFace visual={product.visual} compact />
-          </Link>
-        ) : (
-          <div className="rounded-2xl">
-            <ProductFace visual={product.visual} compact />
-          </div>
+    <li className="min-w-0">
+      <Link
+        href={product.href}
+        className={cn(
+          "group block focus-visible:outline-none",
+          "focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-4",
         )}
-
-        <div className="mt-3 flex flex-1 flex-col min-w-0">
-          <h2 className="text-[13px] sm:text-sm text-foreground tracking-tight leading-snug mb-1">
-            {isVoucher ? (
-              <Link href={product.href} className="hover:text-primary/90">
-                {product.name}
-              </Link>
-            ) : (
-              product.name
-            )}
+      >
+        <ProductFace visual={product.visual} compact />
+        <div className="mt-4 px-1 text-center">
+          <p className="m-0 mb-1 text-[11px] font-medium tracking-normal text-muted-foreground">
+            {brandLine}
+          </p>
+          <h2 className="m-0 text-[13px] sm:text-sm text-foreground tracking-tight leading-snug font-normal">
+            {product.name}
           </h2>
-          <p className="text-[13px] sm:text-sm text-foreground/80 mb-2">{product.priceLabel}</p>
-
-          <div className="mt-auto">
-            {isVoucher ? (
-              <Link
-                href={product.href}
-                className={cn(
-                  "inline-block text-[12px] sm:text-[13px] font-medium text-[#293C56]",
-                  "underline underline-offset-4 decoration-[#293C56]/35 hover:decoration-[#293C56]",
-                  "py-1",
-                )}
-              >
-                Choose amount
-              </Link>
-            ) : (
-              <button
-                type="button"
-                disabled={pending}
-                onClick={handleAdd}
-                className={cn(
-                  "text-left text-[12px] sm:text-[13px] font-medium text-[#293C56]",
-                  "underline underline-offset-4 decoration-[#293C56]/35 hover:decoration-[#293C56]",
-                  "py-1 disabled:opacity-60",
-                )}
-              >
-                {pending ? "Adding…" : "Add to basket"}
-              </button>
-            )}
-            {error ? (
-              <p className="mt-1 text-xs text-destructive" role="alert">
-                {error}
-              </p>
-            ) : null}
-          </div>
+          <p className="m-0 mt-1.5 text-[13px] sm:text-sm text-muted-foreground">
+            {product.priceLabel}
+          </p>
         </div>
-      </article>
+      </Link>
     </li>
   );
 }
 
+function sortProducts(products: ShopProduct[], sort: SortKey): ShopProduct[] {
+  const next = [...products];
+  switch (sort) {
+    case "price-asc":
+      return next.sort((a, b) => sortPriceGbp(a) - sortPriceGbp(b) || a.name.localeCompare(b.name));
+    case "price-desc":
+      return next.sort((a, b) => sortPriceGbp(b) - sortPriceGbp(a) || a.name.localeCompare(b.name));
+    case "name-asc":
+      return next.sort((a, b) => a.name.localeCompare(b.name));
+    case "featured":
+    default:
+      return next.sort((a, b) => featuredSortIndex(a) - featuredSortIndex(b));
+  }
+}
+
 export default function GiftVouchers() {
+  const [sort, setSort] = useState<SortKey>("featured");
+  const [brand, setBrand] = useState<"All" | ShopBrandGroup>("All");
+
   useBreadcrumbSchema([{ name: "Shop", path: "/gift-vouchers" }]);
   useSEO({
     title: "Shop | The Oxford Wellness Doctor",
     description:
-      "Shop from The Oxford Wellness Doctor. Gift vouchers and Obagi skincare, for you or to give.",
+      "Shop from The Oxford Wellness Doctor. Gift vouchers, Skinade, and Obagi skincare.",
     canonical: "https://www.theoxfordwellnessdoctor.com/gift-vouchers",
   });
 
+  const visible = useMemo(() => {
+    const filtered =
+      brand === "All"
+        ? SHOP_PRODUCTS
+        : SHOP_PRODUCTS.filter((product) => product.brandGroup === brand);
+    return sortProducts(filtered, sort);
+  }, [brand, sort]);
+
+  const countLabel = `${visible.length} product${visible.length === 1 ? "" : "s"}`;
+
   return (
     <div className="pt-28 min-h-screen bg-background">
-      <div className="container-page pb-16 md:pb-20">
-        <FadeIn className="max-w-xl pt-8 md:pt-10 pb-6 md:pb-8">
-          <h1 className="text-3xl md:text-4xl text-foreground tracking-tight mb-2 leading-[1.18]">
+      <div className="container-page pb-20 md:pb-24">
+        <FadeIn className="max-w-xl pt-10 md:pt-12 pb-8 md:pb-10">
+          <h1 className="text-3xl md:text-4xl text-foreground tracking-tight leading-[1.18]">
             Shop
           </h1>
-          <p className="text-[14px] md:text-[15px] text-muted-foreground leading-relaxed">
-            Gift vouchers and Obagi skincare from The Oxford Wellness Doctor.
-          </p>
         </FadeIn>
 
-        {/*
-          Collection grid: 2 cols phone/tablet, 4 cols desktop.
-          Even tiles; add further products in SHOP_PRODUCTS only.
-        */}
         <FadeIn>
-          <ul
-            className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-x-5 sm:gap-y-10 lg:gap-x-6 lg:gap-y-12"
-            aria-label="Shop products"
-          >
-            {SHOP_PRODUCTS.map((product) => (
-              <CatalogueCard key={product.id} product={product} />
-            ))}
-          </ul>
+          <div className="mb-10 md:mb-12 flex flex-col gap-4 border-y border-border/60 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <p className="text-sm text-muted-foreground tabular-nums">{countLabel}</p>
+              <label className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+                <span className="sr-only">Filter by brand</span>
+                <select
+                  value={brand}
+                  onChange={(e) => setBrand(e.target.value as "All" | ShopBrandGroup)}
+                  className={cn(
+                    "h-9 appearance-none rounded-none border-0 bg-transparent pr-6 text-sm text-foreground",
+                    "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2",
+                  )}
+                  aria-label="Filter by brand"
+                >
+                  {SHOP_BRAND_FILTERS.map((option) => (
+                    <option key={option} value={option}>
+                      {option === "All" ? "All brands" : option}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <label className="inline-flex items-center gap-2 text-sm text-muted-foreground sm:justify-end">
+              <span>Sort</span>
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value as SortKey)}
+                className={cn(
+                  "h-9 appearance-none rounded-none border-0 bg-transparent pr-6 text-sm text-foreground",
+                  "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2",
+                )}
+                aria-label="Sort products"
+              >
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price, low to high</option>
+                <option value="price-desc">Price, high to low</option>
+                <option value="name-asc">A to Z</option>
+              </select>
+            </label>
+          </div>
+        </FadeIn>
+
+        <FadeIn>
+          {visible.length === 0 ? (
+            <p className="text-sm text-muted-foreground">No products in this filter.</p>
+          ) : (
+            <ul
+              className="grid grid-cols-2 gap-x-5 gap-y-12 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-4 lg:gap-x-10 lg:gap-y-16"
+              aria-label="Shop products"
+            >
+              {visible.map((product) => (
+                <CatalogueCard key={product.id} product={product} />
+              ))}
+            </ul>
+          )}
         </FadeIn>
       </div>
     </div>
