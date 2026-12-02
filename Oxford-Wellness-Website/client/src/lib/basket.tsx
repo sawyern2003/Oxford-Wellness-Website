@@ -51,7 +51,10 @@ type BasketContextValue = {
     amountOptionId: GiftAmountOptionId;
     customAmountGbp?: number | null;
   }) => { ok: true } | { ok: false; error: string };
-  addFixedProduct: (productId: ShopProductId) => { ok: true } | { ok: false; error: string };
+  addFixedProduct: (
+    productId: ShopProductId,
+    quantity?: number,
+  ) => { ok: true } | { ok: false; error: string };
   setQuantity: (lineKey: string, quantity: number) => void;
   removeLine: (lineKey: string) => void;
   clear: () => void;
@@ -200,29 +203,39 @@ export function BasketProvider({ children }: { children: ReactNode }) {
   );
 
   const addFixedProduct = useCallback(
-    (productId: ShopProductId): { ok: true } | { ok: false; error: string } => {
+    (
+      productId: ShopProductId,
+      quantity = 1,
+    ): { ok: true } | { ok: false; error: string } => {
       const product = getShopProduct(productId);
       if (!product || product.kind !== "fixed" || product.priceGbp == null) {
         return { ok: false, error: "Product not found." };
       }
 
+      const qty = Math.min(20, Math.max(1, Math.floor(quantity)));
       const lineKey = `fixed:${product.id}`;
       const nextLine: BasketLine = {
         lineKey,
         productId: product.id,
         productName: product.name,
-        variantLabel: product.sku ? `SKU ${product.sku}` : product.priceLabel,
+        variantLabel: product.sizeLine
+          ? product.sizeLine
+          : product.sku
+            ? `SKU ${product.sku}`
+            : product.priceLabel,
         sku: product.sku,
         amountOptionId: null,
         amountGbp: product.priceGbp,
-        quantity: 1,
+        quantity: qty,
       };
 
       commitLines((prev) => {
         const existing = prev.find((l) => l.lineKey === lineKey);
         if (existing) {
           return prev.map((l) =>
-            l.lineKey === lineKey ? { ...l, quantity: l.quantity + 1 } : l,
+            l.lineKey === lineKey
+              ? { ...l, quantity: Math.min(20, l.quantity + qty) }
+              : l,
           );
         }
         return [...prev, nextLine];

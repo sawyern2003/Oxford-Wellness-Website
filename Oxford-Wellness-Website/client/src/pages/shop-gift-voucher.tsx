@@ -115,12 +115,16 @@ export default function ShopGiftVoucher() {
             <ProductFace visual={product.visual} />
 
             <div className="min-w-0">
+              <p className="mb-2 text-[11px] font-medium tracking-normal text-muted-foreground">
+                The Oxford Wellness Doctor
+              </p>
               <h1
                 id="gift-voucher-name"
-                className="text-4xl md:text-[2.75rem] text-foreground tracking-tight mb-3 leading-[1.15]"
+                className="text-3xl md:text-4xl text-foreground tracking-tight mb-3 leading-[1.15]"
               >
                 Gift voucher
               </h1>
+              <p className="text-lg text-foreground mb-7">{product.priceLabel}</p>
               <p className="text-[15px] text-muted-foreground leading-relaxed mb-7 max-w-md">
                 {description}
               </p>
@@ -247,7 +251,7 @@ export default function ShopGiftVoucher() {
               <Button
                 type="button"
                 onClick={handleAddToBasket}
-                className="w-full max-w-sm rounded-full bg-[#293C56] text-white hover:bg-[#293C56]/90 h-11 text-sm font-medium"
+                className="w-full max-w-sm rounded-none bg-[#293C56] text-white hover:bg-[#293C56]/90 h-12 text-sm font-medium"
               >
                 Add to basket
               </Button>

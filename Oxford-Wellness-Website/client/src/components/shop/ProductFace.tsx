@@ -5,8 +5,8 @@ type ProductFaceProps = {
   visual: ShopProductVisual;
   className?: string;
   /**
-   * Catalogue tile: fixed 4:5 frame matching every other tile.
-   * Product page: taller navy presentation for the voucher only.
+   * Catalogue tile: square frame on a soft cream ground.
+   * Product page: taller presentation for the gift voucher navy face.
    */
   compact?: boolean;
 };
@@ -15,7 +15,13 @@ type ProductFaceProps = {
 export function ProductFace({ visual, className, compact }: ProductFaceProps) {
   if (visual.kind === "photo") {
     return (
-      <div className={cn("overflow-hidden rounded-2xl bg-muted aspect-[4/5]", className)}>
+      <div
+        className={cn(
+          "overflow-hidden bg-[#FAF7F1]",
+          compact ? "aspect-square" : "aspect-[4/5]",
+          className,
+        )}
+      >
         <img
           src={visual.src}
           alt={visual.alt}
@@ -32,16 +38,17 @@ export function ProductFace({ visual, className, compact }: ProductFaceProps) {
     return (
       <div
         className={cn(
-          "relative overflow-hidden rounded-2xl bg-[#F5ECDC] border border-[#293C56]/12 aspect-[4/5]",
-          "flex flex-col items-center justify-center text-center px-4 py-5",
+          "relative overflow-hidden bg-[#F5ECDC]",
+          "flex flex-col items-center justify-center text-center px-5 py-6",
+          compact ? "aspect-square" : "aspect-[4/5] min-h-64 min-[900px]:min-h-[22rem]",
           className,
         )}
         aria-hidden="true"
       >
-        <p className="m-0 text-[11px] font-medium tracking-normal text-[#293C56]/60 mb-2">
+        <p className="m-0 text-[11px] font-medium tracking-normal text-[#293C56]/55 mb-2.5">
           {visual.brand}
         </p>
-        <p className="m-0 font-serif text-[1.05rem] sm:text-lg leading-snug tracking-tight text-[#293C56] max-w-[11rem]">
+        <p className="m-0 font-serif text-[1.05rem] sm:text-lg leading-snug tracking-tight text-[#293C56] max-w-[12rem]">
           {visual.title}
         </p>
       </div>
@@ -53,15 +60,15 @@ export function ProductFace({ visual, className, compact }: ProductFaceProps) {
     return (
       <div
         className={cn(
-          "flex flex-col items-center justify-center text-center rounded-2xl bg-[#293C56] text-[#F5ECDC] aspect-[4/5] px-4 py-5",
+          "flex flex-col items-center justify-center text-center bg-[#293C56] text-[#F5ECDC] aspect-square px-5 py-6",
           className,
         )}
         aria-hidden="true"
       >
-        <p className="m-0 text-[11px] font-medium tracking-normal text-[#F5ECDC]/75 mb-2">
+        <p className="m-0 text-[11px] font-medium tracking-normal text-[#F5ECDC]/75 mb-2.5">
           The Oxford Wellness Doctor
         </p>
-        <p className="m-0 font-serif text-[1.05rem] sm:text-lg leading-snug tracking-tight text-[#F5ECDC] max-w-[11rem]">
+        <p className="m-0 font-serif text-[1.05rem] sm:text-lg leading-snug tracking-tight text-[#F5ECDC] max-w-[12rem]">
           {visual.title}
         </p>
       </div>
@@ -71,7 +78,7 @@ export function ProductFace({ visual, className, compact }: ProductFaceProps) {
   return (
     <div
       className={cn(
-        "flex flex-col items-start justify-center rounded-3xl bg-[#293C56] text-[#F5ECDC]",
+        "flex flex-col items-start justify-center bg-[#293C56] text-[#F5ECDC]",
         "min-h-64 px-8 py-9 min-[900px]:min-h-[22rem] min-[900px]:px-10 min-[900px]:py-11",
         className,
       )}

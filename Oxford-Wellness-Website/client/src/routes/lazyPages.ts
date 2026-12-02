@@ -70,6 +70,7 @@ export const CallPage = createLazyRoute(() => import("@/pages/call"));
 export const Book = createLazyRoute(() => import("@/pages/book"));
 export const GiftVouchers = createLazyRoute(() => import("@/pages/gift-vouchers"));
 export const ShopGiftVoucher = createLazyRoute(() => import("@/pages/shop-gift-voucher"));
+export const ShopProduct = createLazyRoute(() => import("@/pages/shop-product"));
 export const ShopBasket = createLazyRoute(() => import("@/pages/shop-basket"));
 export const NotFound = createLazyRoute(() => import("@/pages/not-found"));
 export const OxfordPainDoctorHome = createLazyRoute(() => import("@/pages/pain/home"));
@@ -150,6 +151,13 @@ const EXACT_PAGES: Record<string, LazyPage> = {
   "/contact": Contact,
   "/gift-vouchers": GiftVouchers,
   "/gift-vouchers/gift-voucher": ShopGiftVoucher,
+  "/gift-vouchers/skinade-30-day-supply": ShopProduct,
+  "/gift-vouchers/obagi-hydrate-48g": ShopProduct,
+  "/gift-vouchers/obagi-daily-hydro-drops-30ml": ShopProduct,
+  "/gift-vouchers/obagi-rebalance-barrier-48g": ShopProduct,
+  "/gift-vouchers/obagi-professional-c-15-30ml": ShopProduct,
+  "/gift-vouchers/obagi-elastiderm-eye-15g": ShopProduct,
+  "/gift-vouchers/obagi-sun-shield-mineral-spf50-85g": ShopProduct,
   "/gift-vouchers/basket": ShopBasket,
   "/recommended-skincare": RecommendedSkincare,
   "/shop": Shop,
