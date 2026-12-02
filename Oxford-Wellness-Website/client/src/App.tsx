@@ -12,6 +12,7 @@ import CookieConsent from "@/components/analytics/CookieConsent";
 import CustomCursor from "@/components/ui/CustomCursor";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import { cn } from "@/lib/utils";
+import { BasketProvider } from "@/lib/basket";
 // Eager homepage: avoids Suspense fallback={null} blanking prerendered
 // content during hydrate (major CLS). Other routes stay lazy + preloaded in main.tsx.
 import Home from "@/pages/home";
@@ -84,6 +85,9 @@ import {
   CallPage,
   Book,
   GiftVouchers,
+  ShopGiftVoucher,
+  ShopProduct,
+  ShopBasket,
   NotFound,
   OxfordPainDoctorHome,
   PainBook,
@@ -192,6 +196,9 @@ function Router() {
           {SHOW_PAIN_DOCTOR ? <NotFound /> : <Redirect to="/" />}
         </Route>
         <Route path="/contact" component={Contact} />
+        <Route path="/gift-vouchers/basket" component={ShopBasket} />
+        <Route path="/gift-vouchers/gift-voucher" component={ShopGiftVoucher} />
+        <Route path="/gift-vouchers/:slug" component={ShopProduct} />
         <Route path="/gift-vouchers" component={GiftVouchers} />
         <Route path="/recommended-skincare" component={RecommendedSkincare} />
         <Route path="/shop" component={Shop} />
@@ -219,25 +226,27 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SmoothScroll>
-      <div
-        className={cn(
-          "min-h-screen flex flex-col bg-background font-sans text-foreground selection:bg-primary/15 selection:text-foreground",
-          pain && "theme-pain"
-        )}
-      >
-        {!isCallPage ? <Navbar /> : null}
-        <main className="flex-grow">
-          <Router />
-        </main>
-        {SHOW_PAIN_DOCTOR && !isCallPage && !pain && !isBookPage ? <PainDoctorBanner /> : null}
-        {!isCallPage ? <Footer /> : null}
-        {!isCallPage && !isBookPage ? <FloatingButtons /> : null}
-        <CookieConsent />
-        <Toaster />
-        <CustomCursor />
-      </div>
-      </SmoothScroll>
+      <BasketProvider>
+        <SmoothScroll>
+          <div
+            className={cn(
+              "min-h-screen flex flex-col bg-background font-sans text-foreground selection:bg-primary/15 selection:text-foreground",
+              pain && "theme-pain",
+            )}
+          >
+            {!isCallPage ? <Navbar /> : null}
+            <main className="flex-grow">
+              <Router />
+            </main>
+            {SHOW_PAIN_DOCTOR && !isCallPage && !pain && !isBookPage ? <PainDoctorBanner /> : null}
+            {!isCallPage ? <Footer /> : null}
+            {!isCallPage && !isBookPage ? <FloatingButtons /> : null}
+            <CookieConsent />
+            <Toaster />
+            <CustomCursor />
+          </div>
+        </SmoothScroll>
+      </BasketProvider>
     </QueryClientProvider>
   );
 }

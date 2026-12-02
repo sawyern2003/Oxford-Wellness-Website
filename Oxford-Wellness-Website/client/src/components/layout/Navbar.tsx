@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { isPainRoute, PAIN_BOOK_HREF, PAIN_CONTACT_HREF } from "@/lib/brand";
 import { TreatmentMenuMobile, TreatmentMenuPanel } from "@/components/layout/TreatmentMenu";
+import { BasketNavLink } from "@/components/shop/BasketNavLink";
 
 /**
  * Editorial centre nav — live routes only on this branch.
@@ -14,7 +15,7 @@ const wellnessCentreLinks = [
   { name: "Menopause", href: "/menopause-clinic-oxford" },
   { name: "About Dr Inga", href: "/about" },
   { name: "Prices & booking", href: "/pricing" },
-  { name: "Gift vouchers", href: "/gift-vouchers" },
+  { name: "Shop", href: "/gift-vouchers" },
   { name: "Journal", href: "/blog" },
 ];
 
@@ -250,6 +251,15 @@ export default function Navbar() {
               ))}
             </nav>
           )}
+          {!pain ? (
+            <BasketNavLink
+              className={cn(
+                "shrink-0 p-1",
+                menuChrome ? "text-[#293C56]" : "text-[#F5ECDC]",
+              )}
+              focusClassName={menuChrome ? creamFocus : navyFocus}
+            />
+          ) : null}
           <Link
             href={bookHref}
             className={cn(bookPillClass, "shrink-0 px-4 xl:px-5 text-sm")}
@@ -259,6 +269,15 @@ export default function Navbar() {
         </div>
 
         <div className="relative z-[60] ml-auto flex shrink-0 items-center gap-2 sm:gap-3 lg:hidden">
+          {!pain ? (
+            <BasketNavLink
+              className={cn(
+                "p-1",
+                menuChrome ? "text-[#293C56]" : "text-[#F5ECDC]",
+              )}
+              focusClassName={menuChrome ? creamFocus : navyFocus}
+            />
+          ) : null}
           <Link href={bookHref} className={cn(bookPillClass, "px-3.5 text-xs")}>
             Book
           </Link>
@@ -321,6 +340,17 @@ export default function Navbar() {
                 </Link>
               ))
             )}
+            {!pain ? (
+              <BasketNavLink
+                withLabel
+                className={cn(
+                  "mt-4 py-3 text-muted-foreground border-b border-border/50 w-full justify-start",
+                  creamFocus,
+                )}
+                focusClassName={creamFocus}
+                onNavigate={() => setIsOpen(false)}
+              />
+            ) : null}
             <Link
               href={bookHref}
               className={cn(

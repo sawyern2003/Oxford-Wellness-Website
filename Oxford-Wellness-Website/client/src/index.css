@@ -90,6 +90,21 @@
 }
 
 /*
+  Soft corners for content photos and media cards.
+  Do not apply to logos, icons, or the supplier marquee.
+*/
+.media-rounded {
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+@media (min-width: 768px) {
+  .media-rounded {
+    border-radius: 18px;
+  }
+}
+
+/*
   Sitewide headings: Cormorant Garamond (sentence case).
   !important beats Tailwind font-sans / font-semibold utilities on h1–h3
   without editing every page. Body text stays Montserrat.
