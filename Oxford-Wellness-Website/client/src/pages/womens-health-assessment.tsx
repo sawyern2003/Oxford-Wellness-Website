@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Link } from "wouter";
 import { Check, MessageCircle, Phone } from "lucide-react";
 import {
@@ -363,7 +363,7 @@ export default function WomensHealthAssessment() {
           ["--listicle-sans" as string]: "var(--font-sans)",
           ["--listicle-display" as string]: "var(--font-sans)",
           fontFamily: "var(--listicle-sans)",
-        } as React.CSSProperties
+        } as CSSProperties
       }
     >
       {/* Standalone chrome: logo + phone / WhatsApp only */}
