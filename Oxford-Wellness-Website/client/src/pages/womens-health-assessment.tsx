@@ -65,7 +65,7 @@ const REASONS: {
   {
     title: "A GP who focuses on women's health",
     paragraphs: [
-      "Your appointment is with Dr Inga Taganova, a GP with a background in gynaecology.",
+      "Your appointment is with Dr Inga Taganova.",
       "She sees every patient herself. You are not passed between practitioners.",
       "That matters when the picture is mixed and you want one clear medical opinion.",
     ],
@@ -149,17 +149,21 @@ const REASONS: {
 ];
 
 const OFFER_INCLUDES = [
-  "20 minutes with Dr Inga Taganova, GP",
-  "Time to describe your main concerns",
-  "Her initial clinical view",
-  "A clear recommended next step in plain language",
+  "A conversation about your symptoms and history with Dr Inga",
+  "A discussion of options, including hormone treatment where relevant",
+  "Advice on whether blood tests would help (arranged separately if needed)",
+  "A clear written next step in plain language",
   "In person at Belsyre Court, North Oxford",
 ];
 
 const FAQS: { q: string; a: string }[] = [
   {
     q: "Is 20 minutes enough?",
-    a: "Twenty minutes is for your main concerns and a clear next step. If you already know you have a lot to discuss, the full 60-minute consultation (£275) is the better place to start.",
+    a: "The £99 assessment is a focused 20-minute first step for your main concerns and a clear next step. It does not include a physical examination or blood tests. If you already know you have a lot to discuss, the full 60-minute menopause and women's health consultation (£275) is the better place to start.",
+  },
+  {
+    q: "What does the £99 cover?",
+    a: "Twenty minutes with Dr Inga to talk through your symptoms and history, discuss options including hormone treatment where relevant, advise whether blood tests would help (those are arranged separately if needed), and leave you with a clear written next step. An examination is not included in this appointment.",
   },
   {
     q: "Who is it for?",
@@ -560,7 +564,7 @@ export default function WomensHealthAssessment() {
           <p className="mb-5 text-[15px] text-[#3a4556]">
             20 minutes · £99 · In person
           </p>
-          <ul className="mb-6 space-y-2.5">
+          <ul className="mb-4 space-y-2.5">
             {OFFER_INCLUDES.map((item) => (
               <li key={item} className="flex gap-2.5 text-[15px] leading-snug text-[#1a2433]">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#7EA4CD]" aria-hidden="true" />
@@ -568,6 +572,10 @@ export default function WomensHealthAssessment() {
               </li>
             ))}
           </ul>
+          <p className="mb-6 text-[13px] leading-relaxed text-[#3a4556]">
+            £99 is a focused 20-minute first step. The full 60-minute menopause and women's health
+            consultation is £275 if you already know you need more time.
+          </p>
           <ConcernChips value={concern} onChange={setConcern} />
           <BookCta id="wha-book-offer" fullWidth className="mb-4" concern={concern} />
           <ul className="space-y-1.5 text-[13px] text-[#3a4556]">
@@ -632,11 +640,8 @@ export default function WomensHealthAssessment() {
               About Dr Inga
             </h2>
             <p className="mb-3 text-[16px] leading-relaxed text-[#3a4556]">
-              Dr Inga Taganova is a GP with a background in gynaecology, with more than two decades
-              of medical experience and a longstanding interest in women's health.
-            </p>
-            <p className="mb-3 text-[16px] leading-relaxed text-[#3a4556]">
-              She sees every patient herself at Belsyre Court in North Oxford.
+              Dr Inga Taganova sees every patient herself at Belsyre Court in North Oxford, with a
+              longstanding interest in women's health.
             </p>
             <p className="text-[14px] text-[#3a4556]">
               MRCGP · Trained in Obstetrics and Gynaecology · GMC No. 4727817
@@ -656,8 +661,12 @@ export default function WomensHealthAssessment() {
             Is 20 minutes enough?
           </h2>
           <p className="text-[16px] leading-relaxed text-[#3a4556]">
-            Twenty minutes is for your main concerns and a clear next step. If you have a lot to
-            discuss, the full 60-minute consultation (£275) is the better place to start.
+            The £99 assessment is a focused 20-minute first step: a conversation about your symptoms
+            and history, a discussion of options including hormone treatment where relevant, advice
+            on whether blood tests would help (arranged separately if needed), and a clear written
+            next step. It does not include an examination or blood tests in the room. If you have a
+            lot to discuss, the full 60-minute menopause and women's health consultation (£275) is
+            the better place to start.
           </p>
         </div>
       </section>
@@ -696,7 +705,7 @@ export default function WomensHealthAssessment() {
             Ready to book?
           </h2>
           <p className="mb-6 text-[15px] leading-relaxed text-[#F5ECDC]/85">
-            20 minutes. £99. With Dr Inga Taganova, a GP with a background in gynaecology.
+            20 minutes. £99. With Dr Inga Taganova, in person in North Oxford.
           </p>
           <a id="wha-book-footer" href={bookHref(concern)} target="_blank" rel="noopener noreferrer">
             <Button className="h-12 rounded-md bg-[#F5ECDC] px-7 text-[15px] font-medium text-[#293C56] hover:bg-[#F5ECDC]/90">

@@ -54,7 +54,7 @@ const REASONS: {
   {
     title: "A GP who sees every skin patient herself",
     paragraphs: [
-      "Your consultation is with Dr Inga Taganova, a GP with a background in gynaecology.",
+      "Your consultation is with Dr Inga Taganova.",
       "She assesses your skin in person and carries out treatments herself when they are suitable.",
       "You are not passed between practitioners for the medical plan.",
     ],
@@ -138,17 +138,37 @@ const REASONS: {
 ];
 
 const OFFER_INCLUDES = [
-  "45 minutes with Dr Inga Taganova, GP",
-  "Time to discuss your skin goals and concerns",
-  "Her clinical view on suitable options",
-  "A clear recommended next step in plain language",
+  "A skin assessment with Dr Inga",
+  "Time to discuss your goals and concerns",
+  "Suitability for Morpheus8, Profhilo or Forma where relevant",
+  "Plain facts on what recovery involves for each option",
+  "A written skin plan with recommended next steps and priced options",
   "In person at Belsyre Court, North Oxford",
+];
+
+const RECOVERY_AT_A_GLANCE = [
+  {
+    name: "Morpheus8",
+    detail: "Redness for a few days is common after treatment.",
+  },
+  {
+    name: "Profhilo",
+    detail: "Small bumps at injection sites can last up to a day or two.",
+  },
+  {
+    name: "Forma",
+    detail: "Little or no downtime for most people.",
+  },
 ];
 
 const FAQS: { q: string; a: string }[] = [
   {
     q: "Is 45 minutes enough?",
-    a: "Forty-five minutes is for a focused skin consultation: your goals, an examination and a clear next step. If you already know you need a longer women's health discussion, the full 60-minute menopause and women's health consultation is the better place to start.",
+    a: "Forty-five minutes is for a focused skin consultation: assessment, goals, suitability and a written plan. If you already know you need a longer women's health discussion, the full 60-minute menopause and women's health consultation is the better place to start.",
+  },
+  {
+    q: "What does the £75 cover?",
+    a: "A skin assessment, a discussion of your goals, whether Morpheus8, Profhilo or Forma may be suitable, what recovery involves for each in plain terms, and a written skin plan with recommended next steps and priced options to take home.",
   },
   {
     q: "Who is it for?",
@@ -529,6 +549,36 @@ export default function SkinConsultation() {
         </div>
       </section>
 
+      <section
+        className="border-t border-[#293C56]/10 bg-[#FAF7F1] py-12 sm:py-14"
+        aria-labelledby="skin-recovery-heading"
+      >
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <h2
+            id="skin-recovery-heading"
+            className="mb-3 text-2xl font-medium tracking-[-0.02em] text-[#1a2433] sm:text-3xl"
+            style={{ fontFamily: "var(--listicle-display)" }}
+          >
+            Recovery at a glance
+          </h2>
+          <p className="mb-8 max-w-2xl text-[15px] leading-relaxed text-[#3a4556]">
+            Plain, widely accepted notes on typical downtime. Your own plan is confirmed in
+            consultation.
+          </p>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {RECOVERY_AT_A_GLANCE.map((item) => (
+              <li
+                key={item.name}
+                className="rounded-xl border border-[#293C56]/12 bg-white p-5"
+              >
+                <p className="mb-2 font-medium text-[#1a2433]">{item.name}</p>
+                <p className="text-[14px] leading-relaxed text-[#3a4556]">{item.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/*
         TODO(reviews): add genuine patient reviews already published on this site or in the
         repo, verbatim. Current count: 0. Never invent testimonials.
@@ -581,11 +631,8 @@ export default function SkinConsultation() {
               About Dr Inga
             </h2>
             <p className="mb-3 text-[16px] leading-relaxed text-[#3a4556]">
-              Dr Inga Taganova is a GP with a background in gynaecology, with more than two decades
-              of medical experience and a longstanding interest in women's health and skin care.
-            </p>
-            <p className="mb-3 text-[16px] leading-relaxed text-[#3a4556]">
-              She sees every patient herself at Belsyre Court in North Oxford.
+              Dr Inga Taganova sees every patient herself at Belsyre Court in North Oxford, with a
+              longstanding interest in women's health and skin care.
             </p>
             <p className="text-[14px] text-[#3a4556]">
               MRCGP · Trained in Obstetrics and Gynaecology · GMC No. 4727817
@@ -645,7 +692,7 @@ export default function SkinConsultation() {
             Ready to book?
           </h2>
           <p className="mb-6 text-[15px] leading-relaxed text-[#F5ECDC]/85">
-            45 minutes. £75. With Dr Inga Taganova, a GP with a background in gynaecology.
+            45 minutes. £75. With Dr Inga Taganova, in person in North Oxford.
           </p>
           <a id="skin-book-footer" href={BOOK_HREF} target="_blank" rel="noopener noreferrer">
             <Button className="h-12 rounded-md bg-[#F5ECDC] px-7 text-[15px] font-medium text-[#293C56] hover:bg-[#F5ECDC]/90">

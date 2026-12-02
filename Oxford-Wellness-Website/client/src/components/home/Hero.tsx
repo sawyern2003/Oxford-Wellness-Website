@@ -7,7 +7,6 @@ import journeyBotanical320Webp from "@/assets/optimized/journey-botanical-320.we
 import journeyBotanical480Avif from "@/assets/optimized/journey-botanical-480.avif";
 import journeyBotanical480Webp from "@/assets/optimized/journey-botanical-480.webp";
 import { Button } from "@/components/ui/button";
-import { whatsappHref, CONSULTATION_WHATSAPP_MESSAGE } from "@/lib/whatsapp";
 
 const HERO_CARE_PREFIX = "Doctor-led care for";
 const heroPhrases = [
@@ -18,8 +17,6 @@ const heroPhrases = [
   "hormone changes",
   "symptoms of menopause",
 ];
-
-const WHATSAPP_HREF = whatsappHref(CONSULTATION_WHATSAPP_MESSAGE);
 
 /**
  * Editorial split hero: cream copy panel left, current portrait right.
@@ -50,26 +47,34 @@ export default function Hero() {
                 North Oxford.
               </p>
 
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
-                <Link href="/book" data-testid="hero-book-consultation-btn" className="js-book-cta">
-                  <Button className="w-full sm:w-auto h-11 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-                    Book a consultation
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                <Link
+                  href="/womens-health-assessment"
+                  data-testid="hero-womens-health-assessment-btn"
+                  className="js-book-cta w-full sm:w-auto"
+                >
+                  <Button className="h-11 w-full rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:w-auto">
+                    Women's health assessment, £99
                   </Button>
                 </Link>
-                <a
-                  href={WHATSAPP_HREF}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="js-whatsapp-cta"
+                <Link
+                  href="/skin-consultation"
+                  data-testid="hero-skin-consultation-btn"
+                  className="js-book-cta w-full sm:w-auto"
                 >
-                  <Button
-                    variant="outline"
-                    className="w-full sm:w-auto h-11 rounded-full border-primary/30 bg-transparent px-7 text-sm font-medium text-primary hover:bg-primary/5"
-                  >
-                    Message us on WhatsApp
+                  <Button className="h-11 w-full rounded-full border border-primary/30 bg-transparent px-6 text-sm font-medium text-primary hover:bg-primary/5 sm:w-auto">
+                    Skin consultation, £75
                   </Button>
-                </a>
+                </Link>
               </div>
+              <p className="mt-4">
+                <Link
+                  href="/treatments"
+                  className="text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+                >
+                  See all treatments
+                </Link>
+              </p>
             </div>
           </div>
 
