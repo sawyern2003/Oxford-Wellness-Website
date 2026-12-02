@@ -8,10 +8,12 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import AssessmentNextSteps from "@/components/AssessmentNextSteps";
 import { ssrJsonLdScripts, useBreadcrumbSchema } from "@/hooks/useBreadcrumbSchema";
 import { useCookieBannerOpen } from "@/hooks/useCookieBannerOpen";
 import { createFAQPageSchema } from "@/hooks/useJsonLdSchema";
 import { useSEO } from "@/hooks/useSEO";
+import { ASSESSMENT_ROUTES, type ConcernKey } from "@/data/assessmentNextSteps";
 import { CLINIKO_BOOKINGS_BASE } from "@/data/bookingUrls";
 import { whatsappHref } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
@@ -27,8 +29,16 @@ import belsyreInterior from "@/assets/belsyre-court-interior.jpg";
  * TODO(cliniko): once the £99 Women's Health Assessment appointment type exists
  * in Cliniko, swap CLINIKO_BOOKINGS_BASE for the deep-linked booking URL
  * (including the appointment_type_id query).
+ * Optional concern= is a lightweight UTM-style hint only; nothing is stored.
  */
-const BOOK_HREF = CLINIKO_BOOKINGS_BASE;
+function bookHref(concern?: ConcernKey | null): string {
+  if (!concern) return CLINIKO_BOOKINGS_BASE;
+  const url = new URL(CLINIKO_BOOKINGS_BASE);
+  url.searchParams.set("utm_content", `concern-${concern}`);
+  url.searchParams.set("concern", concern);
+  return url.toString();
+}
+
 const WHATSAPP_HREF = whatsappHref(
   "Hi, I'd like to book the £99 Women's Health Assessment",
 );
@@ -185,14 +195,22 @@ function BookCta({
   className,
   label = "Book your assessment, £99",
   fullWidth = false,
+  concern = null,
 }: {
   id: string;
   className?: string;
   label?: string;
   fullWidth?: boolean;
+  concern?: ConcernKey | null;
 }) {
   return (
-    <a id={id} href={BOOK_HREF} target="_blank" rel="noopener noreferrer" className={cn(fullWidth && "block w-full", className)}>
+    <a
+      id={id}
+      href={bookHref(concern)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(fullWidth && "block w-full", className)}
+    >
       <Button
         className={cn(
           "h-12 rounded-md bg-[#293C56] px-7 text-[15px] font-medium text-[#F5ECDC] hover:bg-[#293C56]/90",
@@ -202,6 +220,41 @@ function BookCta({
         {label}
       </Button>
     </a>
+  );
+}
+
+function ConcernChips({
+  value,
+  onChange,
+}: {
+  value: ConcernKey | null;
+  onChange: (next: ConcernKey | null) => void;
+}) {
+  return (
+    <div className="mb-5">
+      <p className="mb-2 text-[13px] font-medium text-[#3a4556]">Main concern (optional)</p>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Main concern">
+        {ASSESSMENT_ROUTES.map((route) => {
+          const selected = value === route.key;
+          return (
+            <button
+              key={route.key}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => onChange(selected ? null : route.key)}
+              className={cn(
+                "rounded-md border px-3 py-2 text-left text-[13px] font-medium leading-snug transition-colors",
+                selected
+                  ? "border-[#293C56] bg-[#293C56] text-[#F5ECDC]"
+                  : "border-[#293C56]/20 bg-white text-[#293C56] hover:border-[#293C56]/45",
+              )}
+            >
+              {route.chipLabel}
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -243,7 +296,7 @@ function ReasonMedia({
   );
 }
 
-function StickyBookBar() {
+function StickyBookBar({ concern }: { concern: ConcernKey | null }) {
   const cookieBannerOpen = useCookieBannerOpen();
   const [show, setShow] = useState(false);
 
@@ -258,12 +311,14 @@ function StickyBookBar() {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-[45] border-t border-[#293C56]/15 bg-white/95 p-3 backdrop-blur md:hidden safe-area-pb">
-      <BookCta id="wha-book-sticky" fullWidth label="Book, £99" />
+      <BookCta id="wha-book-sticky" fullWidth label="Book, £99" concern={concern} />
     </div>
   );
 }
 
 export default function WomensHealthAssessment() {
+  const [concern, setConcern] = useState<ConcernKey | null>(null);
+
   useSEO({
     title: "Women's Health Assessment £99 | The Oxford Wellness Doctor",
     description:
@@ -422,7 +477,9 @@ export default function WomensHealthAssessment() {
           </p>
         ) : null}
 
-        <BookCta id="wha-book-hero" className="mb-5" />
+        <ConcernChips value={concern} onChange={setConcern} />
+
+        <BookCta id="wha-book-hero" className="mb-5" concern={concern} />
 
         <ul className="grid gap-2 sm:grid-cols-2">
           {TRUST_ROW.map((item) => (
@@ -477,7 +534,7 @@ export default function WomensHealthAssessment() {
 
                   {index === 2 || index === 5 ? (
                     <div className="mt-10 flex justify-center md:mt-12">
-                      <BookCta id={`wha-book-after-${index + 1}`} />
+                      <BookCta id={`wha-book-after-${index + 1}`} concern={concern} />
                     </div>
                   ) : null}
                 </li>
@@ -486,6 +543,9 @@ export default function WomensHealthAssessment() {
           </ol>
         </div>
       </section>
+
+      {/* What happens after: three priced routes from catalogue.ts */}
+      <AssessmentNextSteps variant="full" highlight={concern} />
 
       {/* 4. Offer box */}
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16" aria-labelledby="offer-heading">
@@ -508,7 +568,8 @@ export default function WomensHealthAssessment() {
               </li>
             ))}
           </ul>
-          <BookCta id="wha-book-offer" fullWidth className="mb-4" />
+          <ConcernChips value={concern} onChange={setConcern} />
+          <BookCta id="wha-book-offer" fullWidth className="mb-4" concern={concern} />
           <ul className="space-y-1.5 text-[13px] text-[#3a4556]">
             <li>Secure online booking</li>
             <li>In person in Oxford</li>
@@ -638,7 +699,7 @@ export default function WomensHealthAssessment() {
           <p className="mb-6 text-[15px] leading-relaxed text-[#F5ECDC]/85">
             20 minutes. £99. With Dr Inga Taganova, a GP with a background in gynaecology.
           </p>
-          <a id="wha-book-footer" href={BOOK_HREF} target="_blank" rel="noopener noreferrer">
+          <a id="wha-book-footer" href={bookHref(concern)} target="_blank" rel="noopener noreferrer">
             <Button className="h-12 rounded-md bg-[#F5ECDC] px-7 text-[15px] font-medium text-[#293C56] hover:bg-[#F5ECDC]/90">
               Book your assessment, £99
             </Button>
@@ -664,7 +725,7 @@ export default function WomensHealthAssessment() {
         </div>
       </footer>
 
-      <StickyBookBar />
+      <StickyBookBar concern={concern} />
     </div>
   );
 }

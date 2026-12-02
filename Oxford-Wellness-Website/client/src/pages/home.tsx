@@ -1,6 +1,7 @@
 import Hero from "@/components/home/Hero";
 import ParksRoadCycle from "@/components/home/ParksRoadCycle";
 import ClinicMoveNote from "@/components/layout/ClinicMoveNote";
+import AssessmentNextSteps from "@/components/AssessmentNextSteps";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import leadPractitioner from "@assets/dr-inga-taganova-portrait.jpg";
@@ -53,10 +54,15 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <ParksRoadCycle />
 
-      {/* Modest entry to the Women's Health Assessment landing page */}
-      <section className="border-y border-border/50 bg-[#F5ECDC]/55 py-8 md:py-9">
+      {/* Compact routes after assessment: prices from catalogue.ts /pricing */}
+      <AssessmentNextSteps
+        variant="compact"
+        className="border-y border-border/50 bg-[#FAF7F1]"
+        id="home-what-happens-after"
+      />
+
+      <section className="bg-[#F5ECDC]/55 py-8 md:py-9">
         <div className="container-page">
           <FadeIn>
             <p className="max-w-3xl text-[15px] leading-relaxed text-foreground/90">
@@ -71,6 +77,8 @@ export default function Home() {
           </FadeIn>
         </div>
       </section>
+
+      <ParksRoadCycle />
 
       {/* Meet Dr Inga */}
       <RevealSection className="py-16 md:py-24 bg-muted/60">
