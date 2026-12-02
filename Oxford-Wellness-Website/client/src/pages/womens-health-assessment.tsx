@@ -573,7 +573,6 @@ export default function WomensHealthAssessment() {
           <ul className="space-y-1.5 text-[13px] text-[#3a4556]">
             <li>Secure online booking</li>
             <li>In person in Oxford</li>
-            <li>Pay at booking or at the clinic, as set in Cliniko</li>
           </ul>
         </div>
       </section>

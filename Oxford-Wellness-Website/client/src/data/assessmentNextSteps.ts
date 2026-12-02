@@ -52,7 +52,7 @@ export const ASSESSMENT_ROUTES: AssessmentRoute[] = [
     chipLabel: "Menopause and hormones",
     whoFor: "For women who want a full look at perimenopause, menopause and related changes.",
     href: "/menopause-clinic-oxford",
-    linkLabel: "Menopause clinic",
+    linkLabel: "Menopause and hormone care",
     serviceIds: ["consult-menopause", "consult-menopause-follow-up"],
   },
   {
@@ -61,7 +61,7 @@ export const ASSESSMENT_ROUTES: AssessmentRoute[] = [
     chipLabel: "Intimate health",
     whoFor: "For intimate comfort, dryness and related concerns, assessed before any treatment.",
     href: "/sexual-wellness-oxford",
-    linkLabel: "Intimate health",
+    linkLabel: "Intimate health treatments",
     serviceIds: ["consult-intimate", "forma-v", "forma-v-course", "intimate-ha"],
   },
   {
@@ -70,7 +70,7 @@ export const ASSESSMENT_ROUTES: AssessmentRoute[] = [
     chipLabel: "Skin and ageing",
     whoFor: "For skin quality, firmness and ageing concerns, starting with a skin consultation.",
     href: "/skin-clinic-oxford",
-    linkLabel: "Skin clinic",
+    linkLabel: "Skin and ageing treatments",
     serviceIds: ["consult-aesthetic", "morpheus-full-face", "forma-face", "profhilo"],
   },
 ];
