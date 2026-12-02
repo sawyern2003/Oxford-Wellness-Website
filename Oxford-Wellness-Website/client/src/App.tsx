@@ -239,6 +239,9 @@ function App() {
   const [location] = useLocation();
   const isCallPage = location === "/call";
   const isBookPage = location === "/book" || location === PAIN_BOOK_HREF;
+  // Standalone ad landing: page supplies its own logo-only chrome + minimal footer.
+  const isAssessmentLanding = location === "/womens-health-assessment";
+  const hideSiteChrome = isCallPage || isAssessmentLanding;
   const pain = isPainRoute(location);
 
   return (
@@ -251,13 +254,15 @@ function App() {
               pain && "theme-pain",
             )}
           >
-            {!isCallPage ? <Navbar /> : null}
+            {!hideSiteChrome ? <Navbar /> : null}
             <main className="flex-grow">
               <Router />
             </main>
-            {SHOW_PAIN_DOCTOR && !isCallPage && !pain && !isBookPage ? <PainDoctorBanner /> : null}
-            {!isCallPage ? <Footer /> : null}
-            {!isCallPage && !isBookPage ? <FloatingButtons /> : null}
+            {SHOW_PAIN_DOCTOR && !hideSiteChrome && !pain && !isBookPage ? (
+              <PainDoctorBanner />
+            ) : null}
+            {!hideSiteChrome ? <Footer /> : null}
+            {!hideSiteChrome && !isBookPage ? <FloatingButtons /> : null}
             <CookieConsent />
             <Toaster />
             <CustomCursor />
