@@ -63,7 +63,7 @@ export default function Home() {
       />
 
       <section className="bg-[#F5ECDC]/55 py-8 md:py-9">
-        <div className="container-page">
+        <div className="container-page space-y-3">
           <FadeIn>
             <p className="max-w-3xl text-[15px] leading-relaxed text-foreground/90">
               Not sure where to start?{" "}
@@ -72,6 +72,17 @@ export default function Home() {
                 className="font-medium text-[#293C56] underline decoration-[#293C56]/35 underline-offset-4 hover:decoration-[#293C56]"
               >
                 Book a 20-minute Women's Health Assessment with our lead clinician, £99.
+              </Link>
+            </p>
+          </FadeIn>
+          <FadeIn delay={0.04}>
+            <p className="max-w-3xl text-[15px] leading-relaxed text-foreground/90">
+              Here for your skin?{" "}
+              <Link
+                href="/skin-consultation"
+                className="font-medium text-[#293C56] underline decoration-[#293C56]/35 underline-offset-4 hover:decoration-[#293C56]"
+              >
+                Book a 45-minute Aesthetic and Skin Consultation, £75.
               </Link>
             </p>
           </FadeIn>

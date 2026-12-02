@@ -37,6 +37,7 @@ import {
   PerimenopauseOxford,
   WomensHealthOxford,
   WomensHealthAssessment,
+  SkinConsultation,
   LongevityMedicineOxford,
   SexualWellnessOxford,
   PostpartumRecoveryOxford,
@@ -154,6 +155,7 @@ function Router() {
         <Route path="/perimenopause-oxford" component={PerimenopauseOxford} />
         <Route path="/womens-health-oxford" component={WomensHealthOxford} />
         <Route path="/womens-health-assessment" component={WomensHealthAssessment} />
+        <Route path="/skin-consultation" component={SkinConsultation} />
         <Route path="/longevity-medicine-oxford" component={LongevityMedicineOxford} />
         <Route path="/sexual-wellness-oxford" component={SexualWellnessOxford} />
         <Route path="/postpartum-recovery-oxford" component={PostpartumRecoveryOxford} />
@@ -240,8 +242,9 @@ function App() {
   const isCallPage = location === "/call";
   const isBookPage = location === "/book" || location === PAIN_BOOK_HREF;
   // Standalone ad landing: page supplies its own logo-only chrome + minimal footer.
-  const isAssessmentLanding = location === "/womens-health-assessment";
-  const hideSiteChrome = isCallPage || isAssessmentLanding;
+  const isStandaloneLanding =
+    location === "/womens-health-assessment" || location === "/skin-consultation";
+  const hideSiteChrome = isCallPage || isStandaloneLanding;
   const pain = isPainRoute(location);
 
   return (

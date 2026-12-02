@@ -47,6 +47,7 @@ const ALL_SITEMAP_PAGES = [
   { path: "/perimenopause-oxford", priority: "1.0", changefreq: "monthly", lastmod: "2024-11-10" },
   { path: "/womens-health-oxford", priority: "1.0", changefreq: "monthly", lastmod: "2024-11-16" },
   { path: "/womens-health-assessment", priority: "1.0", changefreq: "monthly", lastmod: "2026-12-02" },
+  { path: "/skin-consultation", priority: "1.0", changefreq: "monthly", lastmod: "2026-12-02" },
   { path: "/sexual-wellness-oxford", priority: "1.0", changefreq: "monthly", lastmod: "2024-11-10" },
   { path: "/postpartum-recovery-oxford", priority: "1.0", changefreq: "monthly", lastmod: "2024-10-20" },
   { path: "/longevity-medicine-oxford", priority: "1.0", changefreq: "monthly", lastmod: "2024-11-16" },
