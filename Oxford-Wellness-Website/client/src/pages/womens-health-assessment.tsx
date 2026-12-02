@@ -195,7 +195,7 @@ function BookCta({
     <a id={id} href={BOOK_HREF} target="_blank" rel="noopener noreferrer" className={cn(fullWidth && "block w-full", className)}>
       <Button
         className={cn(
-          "h-12 rounded-md bg-[#293C56] px-7 text-[15px] font-semibold text-[#F5ECDC] hover:bg-[#293C56]/90",
+          "h-12 rounded-md bg-[#293C56] px-7 text-[15px] font-medium text-[#F5ECDC] hover:bg-[#293C56]/90",
           fullWidth ? "w-full" : "w-full sm:w-auto",
         )}
       >
@@ -404,7 +404,7 @@ export default function WomensHealthAssessment() {
       {/* 1. Above the fold */}
       <section className="mx-auto max-w-5xl px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12">
         <h1
-          className="mb-4 max-w-[16ch] text-[2.15rem] font-bold leading-[1.12] tracking-tight text-[#1a2433] sm:text-5xl md:text-[3.35rem]"
+          className="mb-4 max-w-[16ch] text-[2.15rem] font-medium leading-[1.1] tracking-[-0.02em] text-[#1a2433] sm:text-5xl md:text-[3.35rem]"
           style={{ fontFamily: "var(--listicle-display)" }}
         >
           6 reasons Oxford women are starting with a 20-minute GP assessment
@@ -461,7 +461,7 @@ export default function WomensHealthAssessment() {
                         {n}
                       </p>
                       <h3
-                        className="mb-4 text-2xl font-bold leading-snug tracking-tight text-[#1a2433] sm:text-3xl"
+                        className="mb-4 text-2xl font-medium leading-snug tracking-tight text-[#1a2433] sm:text-3xl"
                         style={{ fontFamily: "var(--listicle-display)" }}
                       >
                         <span className="sr-only">{n}. </span>
@@ -492,7 +492,7 @@ export default function WomensHealthAssessment() {
         <div className="rounded-xl border border-[#293C56]/15 bg-white p-6 shadow-sm sm:p-8 md:mx-auto md:max-w-xl">
           <h2
             id="offer-heading"
-            className="mb-2 text-2xl font-bold tracking-tight text-[#1a2433] sm:text-3xl"
+            className="mb-2 text-2xl font-medium tracking-tight text-[#1a2433] sm:text-3xl"
             style={{ fontFamily: "var(--listicle-display)" }}
           >
             Women's Health Assessment
@@ -528,7 +528,7 @@ export default function WomensHealthAssessment() {
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <h2
               id="reviews-heading"
-              className="mb-8 text-2xl font-bold tracking-tight text-[#1a2433]"
+              className="mb-8 text-2xl font-medium tracking-tight text-[#1a2433]"
               style={{ fontFamily: "var(--listicle-display)" }}
             >
               What patients say
@@ -566,7 +566,7 @@ export default function WomensHealthAssessment() {
           <div>
             <h2
               id="about-heading"
-              className="mb-4 text-2xl font-bold tracking-tight text-[#1a2433] sm:text-3xl"
+              className="mb-4 text-2xl font-medium tracking-tight text-[#1a2433] sm:text-3xl"
               style={{ fontFamily: "var(--listicle-display)" }}
             >
               About Dr Inga
@@ -590,7 +590,7 @@ export default function WomensHealthAssessment() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <h2
             id="enough-heading"
-            className="mb-3 text-xl font-bold tracking-tight text-[#1a2433] sm:text-2xl"
+            className="mb-3 text-xl font-medium tracking-tight text-[#1a2433] sm:text-2xl"
             style={{ fontFamily: "var(--listicle-display)" }}
           >
             Is 20 minutes enough?
@@ -606,7 +606,7 @@ export default function WomensHealthAssessment() {
       <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16" aria-labelledby="faq-heading">
         <h2
           id="faq-heading"
-          className="mb-6 text-2xl font-bold tracking-tight text-[#1a2433] sm:text-3xl"
+          className="mb-6 text-2xl font-medium tracking-tight text-[#1a2433] sm:text-3xl"
           style={{ fontFamily: "var(--listicle-display)" }}
         >
           Frequently asked questions
@@ -630,7 +630,7 @@ export default function WomensHealthAssessment() {
       <section className="border-t border-[#293C56]/10 bg-[#293C56] py-12 sm:py-14">
         <div className="mx-auto max-w-xl px-4 text-center sm:px-6">
           <h2
-            className="mb-3 text-2xl font-bold tracking-tight text-[#F5ECDC] sm:text-3xl"
+            className="mb-3 text-2xl font-medium tracking-tight text-[#F5ECDC] sm:text-3xl"
             style={{ fontFamily: "var(--listicle-display)" }}
           >
             Ready to book?
@@ -639,7 +639,7 @@ export default function WomensHealthAssessment() {
             20 minutes. £99. With Dr Inga Taganova, a GP with a background in gynaecology.
           </p>
           <a id="wha-book-footer" href={BOOK_HREF} target="_blank" rel="noopener noreferrer">
-            <Button className="h-12 rounded-md bg-[#F5ECDC] px-7 text-[15px] font-semibold text-[#293C56] hover:bg-[#F5ECDC]/90">
+            <Button className="h-12 rounded-md bg-[#F5ECDC] px-7 text-[15px] font-medium text-[#293C56] hover:bg-[#F5ECDC]/90">
               Book your assessment, £99
             </Button>
           </a>

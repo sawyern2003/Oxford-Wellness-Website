@@ -113,7 +113,7 @@ function SectionContent({ section }: { section: BlogSection }) {
       ))}
       {section.pullQuote && (
         <blockquote className="my-6 pl-6 border-l-4 border-secondary">
-          <p className="font-sans text-lg md:text-xl text-foreground italic leading-relaxed">{section.pullQuote}</p>
+          <p className="font-sans text-lg md:text-xl font-medium text-foreground leading-relaxed tracking-[-0.02em]">{section.pullQuote}</p>
         </blockquote>
       )}
       {section.bullets && (

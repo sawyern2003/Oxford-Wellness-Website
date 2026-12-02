@@ -48,7 +48,7 @@ export function ProductFace({ visual, className, compact }: ProductFaceProps) {
         <p className="m-0 text-[11px] font-medium tracking-normal text-[#293C56]/55 mb-2.5">
           {visual.brand}
         </p>
-        <p className="m-0 font-serif text-[1.05rem] sm:text-lg leading-snug tracking-tight text-[#293C56] max-w-[12rem]">
+        <p className="m-0 font-sans font-medium text-[1.05rem] sm:text-lg leading-snug tracking-tight text-[#293C56] max-w-[12rem]">
           {visual.title}
         </p>
       </div>
@@ -68,7 +68,7 @@ export function ProductFace({ visual, className, compact }: ProductFaceProps) {
         <p className="m-0 text-[11px] font-medium tracking-normal text-[#F5ECDC]/75 mb-2.5">
           The Oxford Wellness Doctor
         </p>
-        <p className="m-0 font-serif text-[1.05rem] sm:text-lg leading-snug tracking-tight text-[#F5ECDC] max-w-[12rem]">
+        <p className="m-0 font-sans font-medium text-[1.05rem] sm:text-lg leading-snug tracking-tight text-[#F5ECDC] max-w-[12rem]">
           {visual.title}
         </p>
       </div>
@@ -91,7 +91,7 @@ export function ProductFace({ visual, className, compact }: ProductFaceProps) {
         height={48}
         className="block h-12 w-[212px] mb-7"
       />
-      <p className="m-0 font-serif text-[2rem] min-[900px]:text-[2.5rem] leading-[1.15] tracking-tight text-[#F5ECDC]">
+      <p className="m-0 font-sans font-medium text-[2rem] min-[900px]:text-[2.5rem] leading-[1.15] tracking-tight text-[#F5ECDC]">
         {visual.title}
       </p>
     </div>

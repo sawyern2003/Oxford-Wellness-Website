@@ -114,10 +114,7 @@ export default function Hero() {
         </div>
       </section>
 
-      {/*
-        Care line: flourish → sprig → centred Cormorant typewriter.
-        Unchanged from the previous homepage rhythm.
-      */}
+      {/* Care line: sprig → centred Instrument Sans typewriter. */}
       <section
         className="bg-background pt-16 md:pt-20 pb-20 md:pb-28"
         aria-label="Doctor-led care"
@@ -149,11 +146,9 @@ export default function Hero() {
           </div>
 
           <p
-            className="text-primary w-[min(100%,95vw)] max-w-none leading-[1.15] tracking-tight flex flex-col items-center gap-1"
+            className="font-sans text-primary w-[min(100%,95vw)] max-w-none leading-[1.1] tracking-[-0.02em] flex flex-col items-center gap-1"
             style={{
-              fontFamily:
-                '"Cormorant Garamond", "Cormorant Garamond Fallback", Georgia, serif',
-              fontWeight: 400,
+              fontWeight: 500,
               fontSize: "clamp(1.55rem, 0.55rem + 4.4vw, 3.75rem)",
             }}
           >
