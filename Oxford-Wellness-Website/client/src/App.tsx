@@ -36,6 +36,7 @@ import {
   MenopauseClinic,
   PerimenopauseOxford,
   WomensHealthOxford,
+  WomensHealthAssessment,
   LongevityMedicineOxford,
   SexualWellnessOxford,
   PostpartumRecoveryOxford,
@@ -152,6 +153,7 @@ function Router() {
         <Route path="/menopause-clinic-oxford" component={MenopauseClinic} />
         <Route path="/perimenopause-oxford" component={PerimenopauseOxford} />
         <Route path="/womens-health-oxford" component={WomensHealthOxford} />
+        <Route path="/womens-health-assessment" component={WomensHealthAssessment} />
         <Route path="/longevity-medicine-oxford" component={LongevityMedicineOxford} />
         <Route path="/sexual-wellness-oxford" component={SexualWellnessOxford} />
         <Route path="/postpartum-recovery-oxford" component={PostpartumRecoveryOxford} />

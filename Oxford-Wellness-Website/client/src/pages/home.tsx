@@ -55,6 +55,23 @@ export default function Home() {
       <Hero />
       <ParksRoadCycle />
 
+      {/* Modest entry to the Women's Health Assessment landing page */}
+      <section className="border-y border-border/50 bg-[#F5ECDC]/55 py-8 md:py-9">
+        <div className="container-page">
+          <FadeIn>
+            <p className="max-w-3xl text-[15px] leading-relaxed text-foreground/90">
+              Not sure where to start?{" "}
+              <Link
+                href="/womens-health-assessment"
+                className="font-medium text-[#293C56] underline decoration-[#293C56]/35 underline-offset-4 hover:decoration-[#293C56]"
+              >
+                Book a 20-minute Women's Health Assessment with our lead clinician, £99.
+              </Link>
+            </p>
+          </FadeIn>
+        </div>
+      </section>
+
       {/* Meet Dr Inga */}
       <RevealSection className="py-16 md:py-24 bg-muted/60">
         <div className="container-wide">

@@ -21,6 +21,9 @@ export const PersonalisedTreatmentPlans = createLazyRoute(() => import("@/pages/
 export const MenopauseClinic = createLazyRoute(() => import("@/pages/menopause-clinic"));
 export const PerimenopauseOxford = createLazyRoute(() => import("@/pages/perimenopause-oxford"));
 export const WomensHealthOxford = createLazyRoute(() => import("@/pages/womens-health-oxford"));
+export const WomensHealthAssessment = createLazyRoute(
+  () => import("@/pages/womens-health-assessment"),
+);
 export const LongevityMedicineOxford = createLazyRoute(() => import("@/pages/longevity-medicine-oxford"));
 export const SexualWellnessOxford = createLazyRoute(() => import("@/pages/sexual-wellness-oxford"));
 export const PostpartumRecoveryOxford = createLazyRoute(() => import("@/pages/postpartum-recovery-oxford"));
@@ -119,6 +122,7 @@ const EXACT_PAGES: Record<string, LazyPage> = {
   "/menopause-clinic-oxford": MenopauseClinic,
   "/perimenopause-oxford": PerimenopauseOxford,
   "/womens-health-oxford": WomensHealthOxford,
+  "/womens-health-assessment": WomensHealthAssessment,
   "/longevity-medicine-oxford": LongevityMedicineOxford,
   "/sexual-wellness-oxford": SexualWellnessOxford,
   "/postpartum-recovery-oxford": PostpartumRecoveryOxford,
