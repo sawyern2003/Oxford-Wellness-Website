@@ -121,60 +121,6 @@ export default function Home() {
         </div>
       </RevealSection>
 
-      {/* Your journey with us */}
-      <RevealSection className="py-16 md:py-20 bg-background">
-        <div className="container-page">
-          <FadeIn className="max-w-xl mb-10 md:mb-12">
-            <h2 className="font-sans font-semibold text-3xl md:text-4xl text-foreground tracking-tight mb-3">
-              Your journey with us
-            </h2>
-            <p className="text-[15px] text-muted-foreground leading-relaxed">
-              Care that can begin with a short conversation and grow only as far as you need.
-            </p>
-          </FadeIn>
-          <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {[
-              {
-                title: "Start with a conversation",
-                body: "A 20-minute Women's Health Assessment (£99) when you want a calm first step.",
-                href: "/womens-health-assessment",
-              },
-              {
-                title: "A plan that fits you",
-                body: "A full consultation when there is more to discuss and you need a clear plan.",
-                href: "/book",
-              },
-              {
-                title: "Treatments and care when you need them",
-                body: "Doctor-led treatment only when it is appropriate for you.",
-                href: "/treatments",
-              },
-              {
-                title: "Ongoing support as things change",
-                body: "Return as your needs change, without pressure to book anything further.",
-                href: "/contact",
-              },
-            ].map((step, index) => (
-              <FadeIn key={step.title} delay={index * 0.05}>
-                <li className="h-full">
-                  <p className="mb-3 text-sm font-medium text-[#7EA4CD] tabular-nums">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="mb-2 text-lg text-foreground tracking-tight">{step.title}</h3>
-                  <p className="mb-4 text-[15px] leading-relaxed text-muted-foreground">{step.body}</p>
-                  <Link
-                    href={step.href}
-                    className="text-sm font-medium text-[#293C56] underline decoration-[#293C56]/30 underline-offset-4 hover:decoration-[#293C56]"
-                  >
-                    Find out more
-                  </Link>
-                </li>
-              </FadeIn>
-            ))}
-          </ol>
-        </div>
-      </RevealSection>
-
       <RevealSection className="py-16 md:py-24 bg-muted/60">
         <div className="container-wide">
           <FadeIn className="max-w-xl mb-12">

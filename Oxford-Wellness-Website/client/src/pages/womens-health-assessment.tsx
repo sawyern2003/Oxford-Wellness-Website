@@ -356,41 +356,26 @@ export default function WomensHealthAssessment() {
         </div>
       </section>
 
-      {/* Compact journey */}
-      <section className="border-t border-border/50 py-14 md:py-16" aria-labelledby="journey-heading">
-        <div className="container-page">
+      {/* What happens next after this assessment (not the homepage scroll journey). */}
+      <section className="border-t border-border/50 py-14 md:py-16" aria-labelledby="next-heading">
+        <div className="container-page max-w-3xl">
           <FadeIn>
-            <h2 id="journey-heading" className="mb-8 text-2xl text-foreground md:text-3xl">
-              Your journey with us
+            <h2 id="next-heading" className="mb-6 text-2xl text-foreground md:text-3xl">
+              What happens next
             </h2>
-            <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                {
-                  title: "Start with a conversation",
-                  body: "This £99 Women's Health Assessment.",
-                },
-                {
-                  title: "A plan that fits you",
-                  body: "A full consultation when you need more time.",
-                },
-                {
-                  title: "Treatments and care when you need them",
-                  body: "Only when it is appropriate for you.",
-                },
-                {
-                  title: "Ongoing support as things change",
-                  body: "Return when you need to, without obligation.",
-                },
-              ].map((step, index) => (
-                <li key={step.title}>
-                  <p className="mb-2 text-sm font-medium text-[#7EA4CD] tabular-nums">
-                    {String(index + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="mb-1 text-base text-foreground">{step.title}</h3>
-                  <p className="text-[15px] leading-relaxed text-muted-foreground">{step.body}</p>
-                </li>
-              ))}
-            </ol>
+            <ul className="space-y-4 text-[15px] leading-relaxed text-muted-foreground">
+              <li>
+                You may book a full 60-minute consultation if there is more to discuss and you want a
+                detailed plan.
+              </li>
+              <li>
+                You may book a treatment appointment if that is the clear next step from your
+                assessment.
+              </li>
+              <li>
+                Or you may return to your NHS GP, with no obligation to book anything further here.
+              </li>
+            </ul>
           </FadeIn>
         </div>
       </section>
