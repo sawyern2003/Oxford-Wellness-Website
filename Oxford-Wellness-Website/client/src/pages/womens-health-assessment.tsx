@@ -41,7 +41,7 @@ const REASONS: {
 }[] = [
   {
     title: "Time with a GP who focuses on women's health",
-    body: "Your appointment is with Dr Inga Taganova, a practising GP with a background in obstetrics and gynaecology. She sees every patient herself, so you are not passed between practitioners.",
+    body: "Your appointment is with Dr Inga Taganova, a GP with a background in gynaecology. She sees every patient herself, so you are not passed between practitioners.",
     image: consultationPhoto,
     imageAlt: "Dr Inga Taganova in consultation at The Oxford Wellness Doctor",
     width: 1200,
@@ -260,8 +260,9 @@ export default function WomensHealthAssessment() {
           <h1 className="mb-5 max-w-[18ch] text-4xl text-foreground md:text-5xl md:leading-[1.12]">
             Six reasons women in Oxford start with a Women's Health Assessment
           </h1>
-          <p className="mb-3 max-w-[42ch] text-[15px] leading-relaxed text-muted-foreground">
-            A short, doctor-led appointment when you want a clear first step.
+          <p className="mb-3 max-w-[48ch] text-[15px] leading-relaxed text-muted-foreground">
+            A short appointment with Dr Inga Taganova, a GP with a background in gynaecology, when
+            you want a clear first step.
           </p>
           <p className="mb-8 text-[15px] font-medium text-foreground">
             20 minutes. £99. With Dr Inga Taganova, GP.
@@ -355,6 +356,45 @@ export default function WomensHealthAssessment() {
         </div>
       </section>
 
+      {/* Compact journey */}
+      <section className="border-t border-border/50 py-14 md:py-16" aria-labelledby="journey-heading">
+        <div className="container-page">
+          <FadeIn>
+            <h2 id="journey-heading" className="mb-8 text-2xl text-foreground md:text-3xl">
+              Your journey with us
+            </h2>
+            <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  title: "Start with a conversation",
+                  body: "This £99 Women's Health Assessment.",
+                },
+                {
+                  title: "A plan that fits you",
+                  body: "A full consultation when you need more time.",
+                },
+                {
+                  title: "Treatments and care when you need them",
+                  body: "Only when it is appropriate for you.",
+                },
+                {
+                  title: "Ongoing support as things change",
+                  body: "Return when you need to, without obligation.",
+                },
+              ].map((step, index) => (
+                <li key={step.title}>
+                  <p className="mb-2 text-sm font-medium text-[#7EA4CD] tabular-nums">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mb-1 text-base text-foreground">{step.title}</h3>
+                  <p className="text-[15px] leading-relaxed text-muted-foreground">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </FadeIn>
+        </div>
+      </section>
+
       {/* Offer box */}
       <section className="border-y border-border/50 bg-[#293C56] py-14 md:py-16" aria-labelledby="offer-heading">
         <div className="container-page max-w-xl">
@@ -401,9 +441,8 @@ export default function WomensHealthAssessment() {
                   About Dr Inga
                 </h2>
                 <p className="mb-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
-                  Dr Inga Taganova is a practising GP with more than two decades of medical
-                  experience, a background in obstetrics and gynaecology and a longstanding
-                  interest in women's health.
+                  Dr Inga Taganova is a GP with a background in gynaecology, with more than two
+                  decades of medical experience and a longstanding interest in women's health.
                 </p>
                 <p className="mb-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
                   From skin and intimate health to menopause and longevity, she takes time to
