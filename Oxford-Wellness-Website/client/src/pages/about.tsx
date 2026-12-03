@@ -127,8 +127,8 @@ function HostedCarousel() {
 
 const prose = "text-[15px] md:text-base leading-[1.75] text-muted-foreground";
 const lead = "text-lg leading-relaxed text-foreground";
-const display = "font-sans font-semibold tracking-tight text-foreground text-balance";
-const kicker = "text-[11px] font-medium tracking-normal text-muted-foreground";
+const display = "font-sans font-medium tracking-[-0.02em] text-foreground text-balance";
+const kicker = "label-quiet";
 
 export default function About() {
  useBreadcrumbSchema([{ name: "About the practice", path: "/about" }]);
@@ -190,18 +190,15 @@ export default function About() {
 
  <div className="mt-8 max-w-[40rem] space-y-5">
  <p className={lead}>
- Dr Inga Taganova is a practising GP with more than two decades of medical experience, a background in obstetrics and gynaecology and a longstanding interest in women&apos;s health.
+ Dr Inga Taganova is a GP with a background in gynaecology, with more than two decades of medical experience and a longstanding interest in women&apos;s health.
  </p>
  <p className={prose}>
- She founded The Oxford Wellness Doctor to bring together medical expertise, aesthetic medicine and a holistic approach to wellbeing, helping patients feel their best, inside and out.
+ She founded The Oxford Wellness Doctor to bring together medical expertise, aesthetic medicine and a thoughtful approach to wellbeing, helping patients feel their best, inside and out.
  </p>
  </div>
 
  <figure className="mt-8 max-w-[36rem] text-center">
- <blockquote
- className="la-belle-aurore-regular text-[1.7rem] leading-snug text-balance md:text-[1.95rem]"
- style={{ fontFamily: '"La Belle Aurore", cursive', fontWeight: 400, fontStyle: "normal" }}
- >
+ <blockquote className="font-sans text-[1.35rem] font-medium leading-snug tracking-[-0.02em] text-balance text-primary md:text-[1.55rem]">
  &ldquo;My approach has always been to look beyond individual symptoms and understand how everything fits together.&rdquo;
  </blockquote>
  <figcaption className="mt-7 text-sm font-medium text-primary">Dr Inga Taganova</figcaption>

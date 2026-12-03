@@ -51,7 +51,7 @@ export default function ClinicSlider({ slides }: { slides: Slide[] }) {
                 height={slide.height}
                 loading="lazy"
                 draggable={false}
-                className="block aspect-[1024/682] w-full select-none object-cover"
+                className="media-rounded block aspect-[1024/682] w-full select-none object-cover"
               />
             </figure>
           ))}

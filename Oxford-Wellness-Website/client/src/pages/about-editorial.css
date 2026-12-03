@@ -21,19 +21,20 @@
 }
 
 .about-editorial__serif {
-  font-family: "Cormorant Garamond", "Cormorant Garamond Fallback", Georgia, serif;
+  font-family: var(--font-sans);
   font-weight: 500;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
+  font-style: normal;
 }
 
 .about-editorial__eyebrow {
   margin: 0;
-  color: color-mix(in srgb, var(--about-ink) 66%, white);
-  font-size: 0.6875rem;
+  color: #7ea4cd;
+  font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: normal;
   line-height: 1.4;
-  /* sentence case */
+  text-transform: none;
 }
 
 .about-editorial__intro {

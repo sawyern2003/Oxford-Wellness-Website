@@ -1,6 +1,7 @@
 import Hero from "@/components/home/Hero";
 import ParksRoadCycle from "@/components/home/ParksRoadCycle";
 import ClinicMoveNote from "@/components/layout/ClinicMoveNote";
+import AssessmentNextSteps from "@/components/AssessmentNextSteps";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import leadPractitioner from "@assets/dr-inga-taganova-portrait.jpg";
@@ -53,6 +54,43 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      {/* Compact routes after assessment: prices from catalogue.ts /pricing */}
+      <AssessmentNextSteps
+        variant="compact"
+        className="border-y border-border/50 bg-[#FAF7F1]"
+        id="home-what-happens-after"
+      />
+
+      <section className="bg-[#F5ECDC]/55 py-8 md:py-9">
+        <div className="container-page space-y-3">
+          <FadeIn>
+            <p className="max-w-3xl text-[15px] leading-relaxed text-foreground/90">
+              Not sure where to start?{" "}
+              <Link
+                href="/womens-health-assessment"
+                className="font-medium text-[#293C56] underline decoration-[#293C56]/35 underline-offset-4 hover:decoration-[#293C56]"
+              >
+                Book a 20-minute Women's Health Assessment with our lead clinician, £99.
+              </Link>{" "}
+              By video or in person in North Oxford.
+            </p>
+          </FadeIn>
+          <FadeIn delay={0.04}>
+            <p className="max-w-3xl text-[15px] leading-relaxed text-foreground/90">
+              Here for your skin?{" "}
+              <Link
+                href="/skin-consultation"
+                className="font-medium text-[#293C56] underline decoration-[#293C56]/35 underline-offset-4 hover:decoration-[#293C56]"
+              >
+                Book a 45-minute Aesthetic and Skin Consultation, £75.
+              </Link>{" "}
+              In person in North Oxford.
+            </p>
+          </FadeIn>
+        </div>
+      </section>
+
       <ParksRoadCycle />
 
       {/* Meet Dr Inga */}
@@ -60,7 +98,7 @@ export default function Home() {
         <div className="container-wide">
           <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <FadeIn className="lg:col-span-5">
-              <div className="group aspect-[3/4] rounded-3xl max-w-sm lg:max-w-none bg-white overflow-hidden">
+              <div className="media-rounded group aspect-[3/4] max-w-sm lg:max-w-none bg-white">
                 <img
                   src={leadPractitioner}
                   alt="Dr Inga Taganova"
@@ -80,13 +118,16 @@ export default function Home() {
                 Meet Dr Inga
               </h2>
               <p className="text-[15px] text-muted-foreground leading-relaxed mb-4 max-w-xl">
-                From skin and intimate health to menopause and longevity, led by Dr Inga Taganova, GP.
+                From skin and intimate health to menopause and longevity, led by Dr Inga Taganova, a
+                GP with a background in gynaecology.
               </p>
               <p className="text-[15px] text-muted-foreground leading-relaxed mb-4 max-w-xl">
-                A private GP with a background in obstetrics and gynaecology who takes time to understand what has changed, then builds a plan grounded in clinical judgement and natural-looking results.
+                She takes time to understand what has changed, then builds a plan grounded in
+                clinical judgement and natural-looking results.
               </p>
               <p className="text-[15px] text-muted-foreground leading-relaxed mb-8 max-w-xl">
-                She sees every patient herself. Consultations and treatments take place at our new clinic at Belsyre Court, in the centre of Oxford.
+                She sees every patient herself. Consultations and treatments take place at our new
+                clinic at Belsyre Court, in the centre of Oxford.
               </p>
               <Link href="/about">
                 <Button
@@ -117,7 +158,7 @@ export default function Home() {
               const treatmentLinks = i === 0 ? featuredTreatments.womensHealth : i === 1 ? featuredTreatments.skin : featuredTreatments.body;
               return (
                 <FadeIn key={area.href} delay={i * 0.07}>
-                  <div className="bg-card rounded-3xl overflow-hidden h-full flex flex-col">
+                  <div className="media-rounded bg-card h-full flex flex-col">
                     <Link
                       href={area.href}
                       className="hover-card group block"

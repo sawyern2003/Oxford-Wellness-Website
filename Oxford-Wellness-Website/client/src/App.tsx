@@ -36,6 +36,8 @@ import {
   MenopauseClinic,
   PerimenopauseOxford,
   WomensHealthOxford,
+  WomensHealthAssessment,
+  SkinConsultation,
   LongevityMedicineOxford,
   SexualWellnessOxford,
   PostpartumRecoveryOxford,
@@ -152,6 +154,8 @@ function Router() {
         <Route path="/menopause-clinic-oxford" component={MenopauseClinic} />
         <Route path="/perimenopause-oxford" component={PerimenopauseOxford} />
         <Route path="/womens-health-oxford" component={WomensHealthOxford} />
+        <Route path="/womens-health-assessment" component={WomensHealthAssessment} />
+        <Route path="/skin-consultation" component={SkinConsultation} />
         <Route path="/longevity-medicine-oxford" component={LongevityMedicineOxford} />
         <Route path="/sexual-wellness-oxford" component={SexualWellnessOxford} />
         <Route path="/postpartum-recovery-oxford" component={PostpartumRecoveryOxford} />
@@ -237,6 +241,10 @@ function App() {
   const [location] = useLocation();
   const isCallPage = location === "/call";
   const isBookPage = location === "/book" || location === PAIN_BOOK_HREF;
+  // Standalone ad landing: page supplies its own logo-only chrome + minimal footer.
+  const isStandaloneLanding =
+    location === "/womens-health-assessment" || location === "/skin-consultation";
+  const hideSiteChrome = isCallPage || isStandaloneLanding;
   const pain = isPainRoute(location);
 
   return (
@@ -249,13 +257,15 @@ function App() {
               pain && "theme-pain",
             )}
           >
-            {!isCallPage ? <Navbar /> : null}
+            {!hideSiteChrome ? <Navbar /> : null}
             <main className="flex-grow">
               <Router />
             </main>
-            {SHOW_PAIN_DOCTOR && !isCallPage && !pain && !isBookPage ? <PainDoctorBanner /> : null}
-            {!isCallPage ? <Footer /> : null}
-            {!isCallPage && !isBookPage ? <FloatingButtons /> : null}
+            {SHOW_PAIN_DOCTOR && !hideSiteChrome && !pain && !isBookPage ? (
+              <PainDoctorBanner />
+            ) : null}
+            {!hideSiteChrome ? <Footer /> : null}
+            {!hideSiteChrome && !isBookPage ? <FloatingButtons /> : null}
             <CookieConsent />
             <Toaster />
             <CustomCursor />

@@ -7,7 +7,6 @@ import journeyBotanical320Webp from "@/assets/optimized/journey-botanical-320.we
 import journeyBotanical480Avif from "@/assets/optimized/journey-botanical-480.avif";
 import journeyBotanical480Webp from "@/assets/optimized/journey-botanical-480.webp";
 import { Button } from "@/components/ui/button";
-import { whatsappHref, CONSULTATION_WHATSAPP_MESSAGE } from "@/lib/whatsapp";
 
 const HERO_CARE_PREFIX = "Doctor-led care for";
 const heroPhrases = [
@@ -18,8 +17,6 @@ const heroPhrases = [
   "hormone changes",
   "symptoms of menopause",
 ];
-
-const WHATSAPP_HREF = whatsappHref(CONSULTATION_WHATSAPP_MESSAGE);
 
 /**
  * Editorial split hero: cream copy panel left, current portrait right.
@@ -42,41 +39,48 @@ export default function Hero() {
               </p>
 
               <h1 className="text-primary tracking-tight text-balance text-[2.35rem] sm:text-[2.85rem] lg:text-[3.65rem] xl:text-[4.25rem] leading-[1.12] mb-5 lg:mb-7">
-                Unhurried medicine for women in{" "}
-                <em className="italic font-normal">North Oxford</em>
+                Feel your best, inside and out
               </h1>
 
               <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed text-pretty mb-8 lg:mb-10 max-w-md">
-                Appointments with Dr Inga Taganova, GP, for the menopause, intimate health, skin and
-                long-term health. Belsyre Court, 57 Woodstock Road.
+                Women's health with Dr Inga Taganova, a GP with a background in gynaecology, in
+                North Oxford.
               </p>
 
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4">
-                <Link href="/book" data-testid="hero-book-consultation-btn" className="js-book-cta">
-                  <Button className="w-full sm:w-auto h-11 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-                    Book a consultation
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                <Link
+                  href="/womens-health-assessment"
+                  data-testid="hero-womens-health-assessment-btn"
+                  className="js-book-cta w-full sm:w-auto"
+                >
+                  <Button className="h-11 w-full rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:w-auto">
+                    Women's health assessment, £99
                   </Button>
                 </Link>
-                <a
-                  href={WHATSAPP_HREF}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="js-whatsapp-cta"
+                <Link
+                  href="/skin-consultation"
+                  data-testid="hero-skin-consultation-btn"
+                  className="js-book-cta w-full sm:w-auto"
                 >
-                  <Button
-                    variant="outline"
-                    className="w-full sm:w-auto h-11 rounded-full border-primary/30 bg-transparent px-7 text-sm font-medium text-primary hover:bg-primary/5"
-                  >
-                    Message us on WhatsApp
+                  <Button className="h-11 w-full rounded-full border border-primary/30 bg-transparent px-6 text-sm font-medium text-primary hover:bg-primary/5 sm:w-auto">
+                    Skin consultation, £75
                   </Button>
-                </a>
+                </Link>
               </div>
+              <p className="mt-4">
+                <Link
+                  href="/treatments"
+                  className="text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+                >
+                  See all treatments
+                </Link>
+              </p>
             </div>
           </div>
 
           {/* Portrait — below copy on mobile */}
           <div className="order-2 lg:order-2 relative bg-background">
-            <div className="relative h-[48vh] max-h-[420px] sm:h-[52vh] sm:max-h-[480px] lg:h-full lg:max-h-none lg:min-h-[min(88vh,820px)] overflow-hidden">
+            <div className="media-rounded relative h-[48vh] max-h-[420px] sm:h-[52vh] sm:max-h-[480px] lg:h-full lg:max-h-none lg:min-h-[min(88vh,820px)]">
               <picture>
                 <source
                   type="image/avif"
@@ -115,10 +119,7 @@ export default function Hero() {
         </div>
       </section>
 
-      {/*
-        Care line: flourish → sprig → centred Cormorant typewriter.
-        Unchanged from the previous homepage rhythm.
-      */}
+      {/* Care line: sprig → centred Instrument Sans typewriter. */}
       <section
         className="bg-background pt-16 md:pt-20 pb-20 md:pb-28"
         aria-label="Doctor-led care"
@@ -150,11 +151,9 @@ export default function Hero() {
           </div>
 
           <p
-            className="text-primary w-[min(100%,95vw)] max-w-none leading-[1.15] tracking-tight flex flex-col items-center gap-1"
+            className="font-sans text-primary w-[min(100%,95vw)] max-w-none leading-[1.1] tracking-[-0.02em] flex flex-col items-center gap-1"
             style={{
-              fontFamily:
-                '"Cormorant Garamond", "Cormorant Garamond Fallback", Georgia, serif',
-              fontWeight: 400,
+              fontWeight: 500,
               fontSize: "clamp(1.55rem, 0.55rem + 4.4vw, 3.75rem)",
             }}
           >

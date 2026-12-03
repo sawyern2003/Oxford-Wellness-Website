@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { Link, useLocation } from "wouter";
 import FadeIn from "@/components/animations/FadeIn";
-import { ProductFace } from "@/components/shop/ProductFace";
+import { ProductMediaStack } from "@/components/shop/ProductFace";
 import { Button } from "@/components/ui/button";
 import {
   CUSTOM_AMOUNT_MAX_GBP,
@@ -112,7 +112,7 @@ export default function ShopGiftVoucher() {
             className="grid gap-8 max-[899px]:pb-16 min-[900px]:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] min-[900px]:gap-16 min-[900px]:items-center min-[900px]:pb-[5.5rem]"
             aria-labelledby="gift-voucher-name"
           >
-            <ProductFace visual={product.visual} />
+            <ProductMediaStack visual={product.visual} gallery={product.gallery} />
 
             <div className="min-w-0">
               <p className="mb-2 text-[11px] font-medium tracking-normal text-muted-foreground">

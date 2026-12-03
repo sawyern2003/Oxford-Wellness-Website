@@ -22,7 +22,7 @@ export default function ConcernsThisMayHelp({ path }: { path?: string }) {
   return (
     <section className="border-t border-border/40 bg-[#F5ECDC]/40 py-12 md:py-16">
       <div className="container-page">
-        <h2 className="mb-3 font-serif text-2xl text-foreground md:text-3xl">
+        <h2 className="mb-3 font-sans text-2xl font-medium tracking-[-0.02em] text-foreground md:text-3xl">
           Concerns this may help
         </h2>
         <p className="mb-8 max-w-[52ch] text-[15px] leading-relaxed text-muted-foreground">
