@@ -117,11 +117,11 @@ const REASONS: {
     },
   },
   {
-    title: "In person, private and unhurried, in North Oxford",
+    title: "By video or in person in North Oxford",
     paragraphs: [
-      "Appointments are face to face at Belsyre Court, 57 Woodstock Road, Oxford OX2 6HJ.",
-      "The clinic is private and quiet. You meet Dr Inga in person, not on a rushed phone call.",
-      "North Oxford is easy to reach, with time set aside just for you.",
+      "Choose a secure video call or an in-person appointment at Belsyre Court, 57 Woodstock Road, Oxford OX2 6HJ.",
+      "Either way, you get the same 20 minutes with Dr Inga: private, unhurried, and focused on your concerns.",
+      "If she feels you would benefit from being seen in person, she will tell you.",
     ],
     media: {
       kind: "photo",
@@ -153,7 +153,7 @@ const OFFER_INCLUDES = [
   "A discussion of options, including hormone treatment where relevant",
   "Advice on whether blood tests would help (arranged separately if needed)",
   "A clear written next step in plain language",
-  "In person at Belsyre Court, North Oxford",
+  "By video or in person",
 ];
 
 const FAQS: { q: string; a: string }[] = [
@@ -163,7 +163,11 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What does the £99 cover?",
-    a: "Twenty minutes with Dr Inga to talk through your symptoms and history, discuss options including hormone treatment where relevant, advise whether blood tests would help (those are arranged separately if needed), and leave you with a clear written next step. An examination is not included in this appointment.",
+    a: "Twenty minutes with Dr Inga to talk through your symptoms and history, discuss options including hormone treatment where relevant, advise whether blood tests would help (those are arranged separately if needed), and leave you with a clear written next step. An examination is not included in this appointment. Available by video or in person at the same price.",
+  },
+  {
+    q: "Can I have my assessment by video?",
+    a: "Yes. The assessment is available by secure video call or in person at Belsyre Court, at the same price. If Dr Inga feels you would benefit from being seen in person, she will tell you.",
   },
   {
     q: "Who is it for?",
@@ -183,13 +187,13 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Where are you?",
-    a: "The Oxford Wellness Doctor is at Belsyre Court, 57 Woodstock Road, Oxford OX2 6HJ.",
+    a: "The Oxford Wellness Doctor is at Belsyre Court, 57 Woodstock Road, Oxford OX2 6HJ. Video assessments use a secure video call; in-person assessments are at the clinic.",
   },
 ];
 
 const TRUST_ROW = [
   "GP with a background in gynaecology",
-  "In person in North Oxford",
+  "By video or in person in North Oxford",
   "GMC registered (No. 4727817)",
   "20 minutes, £99",
 ];
@@ -326,7 +330,7 @@ export default function WomensHealthAssessment() {
   useSEO({
     title: "Women's Health Assessment £99 | The Oxford Wellness Doctor",
     description:
-      "A 20-minute Women's Health Assessment with Dr Inga Taganova, a GP with a background in gynaecology, at Belsyre Court in Oxford. £99. Book online.",
+      "A 20-minute Women's Health Assessment with Dr Inga Taganova, a GP with a background in gynaecology. By video or in person in North Oxford. £99. Book online.",
     canonical: CANONICAL,
   });
   useBreadcrumbSchema([
@@ -356,7 +360,7 @@ export default function WomensHealthAssessment() {
         "@type": "Service",
         name: "Women's Health Assessment",
         description:
-          "A 20-minute Women's Health Assessment with Dr Inga Taganova, a GP with a background in gynaecology, at Belsyre Court in Oxford.",
+          "A 20-minute Women's Health Assessment with Dr Inga Taganova, a GP with a background in gynaecology. By video or in person in North Oxford.",
         provider: { "@id": "https://www.theoxfordwellnessdoctor.com/#business" },
         areaServed: { "@type": "City", name: "Oxford" },
         offers: {
@@ -470,8 +474,8 @@ export default function WomensHealthAssessment() {
         </h1>
         <p className="mb-5 max-w-[40ch] text-[17px] leading-relaxed text-[#3a4556] sm:text-lg">
           A calm first appointment with Dr Inga Taganova, a GP with a background in gynaecology,
-          when you want clarity on what is going on and what to do next. In person at Belsyre Court
-          in North Oxford. £99 for 20 minutes.
+          when you want clarity on what is going on and what to do next. By video or in person in
+          North Oxford. £99 for 20 minutes.
         </p>
 
         {/* Social proof only when genuine reviews exist */}
@@ -562,7 +566,7 @@ export default function WomensHealthAssessment() {
             Women's Health Assessment
           </h2>
           <p className="mb-5 text-[15px] text-[#3a4556]">
-            20 minutes · £99 · In person
+            20 minutes · £99 · By video or in person
           </p>
           <ul className="mb-4 space-y-2.5">
             {OFFER_INCLUDES.map((item) => (
@@ -580,7 +584,7 @@ export default function WomensHealthAssessment() {
           <BookCta id="wha-book-offer" fullWidth className="mb-4" concern={concern} />
           <ul className="space-y-1.5 text-[13px] text-[#3a4556]">
             <li>Secure online booking</li>
-            <li>In person in Oxford</li>
+            <li>By video or in person in North Oxford</li>
           </ul>
         </div>
       </section>
@@ -640,8 +644,8 @@ export default function WomensHealthAssessment() {
               About Dr Inga
             </h2>
             <p className="mb-3 text-[16px] leading-relaxed text-[#3a4556]">
-              Dr Inga Taganova sees every patient herself at Belsyre Court in North Oxford, with a
-              longstanding interest in women's health.
+              Dr Inga Taganova sees every patient herself, by video or in person at Belsyre Court in
+              North Oxford, with a longstanding interest in women's health.
             </p>
             <p className="text-[14px] text-[#3a4556]">
               MRCGP · Trained in Obstetrics and Gynaecology · GMC No. 4727817
@@ -705,7 +709,7 @@ export default function WomensHealthAssessment() {
             Ready to book?
           </h2>
           <p className="mb-6 text-[15px] leading-relaxed text-[#F5ECDC]/85">
-            20 minutes. £99. With Dr Inga Taganova, in person in North Oxford.
+            20 minutes. £99. With Dr Inga Taganova. By video or in person in North Oxford.
           </p>
           <a id="wha-book-footer" href={bookHref(concern)} target="_blank" rel="noopener noreferrer">
             <Button className="h-12 rounded-md bg-[#F5ECDC] px-7 text-[15px] font-medium text-[#293C56] hover:bg-[#F5ECDC]/90">

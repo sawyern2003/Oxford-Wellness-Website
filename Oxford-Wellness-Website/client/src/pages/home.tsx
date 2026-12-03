@@ -72,7 +72,8 @@ export default function Home() {
                 className="font-medium text-[#293C56] underline decoration-[#293C56]/35 underline-offset-4 hover:decoration-[#293C56]"
               >
                 Book a 20-minute Women's Health Assessment with our lead clinician, £99.
-              </Link>
+              </Link>{" "}
+              By video or in person in North Oxford.
             </p>
           </FadeIn>
           <FadeIn delay={0.04}>
@@ -83,7 +84,8 @@ export default function Home() {
                 className="font-medium text-[#293C56] underline decoration-[#293C56]/35 underline-offset-4 hover:decoration-[#293C56]"
               >
                 Book a 45-minute Aesthetic and Skin Consultation, £75.
-              </Link>
+              </Link>{" "}
+              In person in North Oxford.
             </p>
           </FadeIn>
         </div>

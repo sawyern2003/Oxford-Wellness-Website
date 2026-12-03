@@ -532,7 +532,9 @@ export default function SkinConsultation() {
           >
             Aesthetic and Skin Consultation
           </h2>
-          <p className="mb-5 text-[15px] text-[#3a4556]">45 minutes · £75 · In person</p>
+          <p className="mb-5 text-[15px] text-[#3a4556]">
+            45 minutes · £75 · In person in North Oxford
+          </p>
           <ul className="mb-6 space-y-2.5">
             {OFFER_INCLUDES.map((item) => (
               <li key={item} className="flex gap-2.5 text-[15px] leading-snug text-[#1a2433]">
@@ -544,7 +546,7 @@ export default function SkinConsultation() {
           <BookCta id="skin-book-offer" fullWidth className="mb-4" />
           <ul className="space-y-1.5 text-[13px] text-[#3a4556]">
             <li>Secure online booking</li>
-            <li>In person in Oxford</li>
+            <li>In person in North Oxford</li>
           </ul>
         </div>
       </section>

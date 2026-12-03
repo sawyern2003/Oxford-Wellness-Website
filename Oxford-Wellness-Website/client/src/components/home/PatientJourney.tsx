@@ -41,7 +41,7 @@ const steps: Array<{
 }> = [
   {
     title: "Choose where to begin",
-    body: "Start with a £99 Women's Health Assessment if you are unsure, explore treatments and concerns, or book if you already know what you need.",
+    body: "Start with a £99 Women's Health Assessment by video or in person if you are unsure, explore treatments and concerns, or book if you already know what you need.",
     image: {
       avifSrcSet: `${journeyNotebook320Avif} 320w, ${journeyNotebook480Avif} 480w`,
       webpSrcSet: `${journeyNotebook320Webp} 320w, ${journeyNotebook480Webp} 480w`,
