@@ -14,7 +14,10 @@ import { useCookieBannerOpen } from "@/hooks/useCookieBannerOpen";
 import { createFAQPageSchema } from "@/hooks/useJsonLdSchema";
 import { useSEO } from "@/hooks/useSEO";
 import { ASSESSMENT_ROUTES, type ConcernKey } from "@/data/assessmentNextSteps";
-import { CLINIKO_BOOKINGS_BASE } from "@/data/bookingUrls";
+import {
+  CLINIKO_APPOINTMENT_TYPES,
+  clinikoBookingsUrl,
+} from "@/data/bookingUrls";
 import { whatsappHref } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
@@ -25,17 +28,21 @@ import deskPhoto from "@/assets/dr-inga-taganova-desk.jpg";
 import belsyreExterior from "@/assets/belsyre-court-exterior.jpg";
 import belsyreInterior from "@/assets/belsyre-court-interior.jpg";
 
-/**
- * TODO(cliniko): once the £99 Women's Health Assessment appointment type exists
- * in Cliniko, swap CLINIKO_BOOKINGS_BASE for the deep-linked booking URL
- * (including the appointment_type_id query).
- * Optional concern= is a lightweight UTM-style hint only; nothing is stored.
- */
-function bookHref(concern?: ConcernKey | null): string {
-  if (!concern) return CLINIKO_BOOKINGS_BASE;
-  const url = new URL(CLINIKO_BOOKINGS_BASE);
-  url.searchParams.set("utm_content", `concern-${concern}`);
-  url.searchParams.set("concern", concern);
+type AssessmentMode = "in-person" | "video";
+
+/** Optional concern= is a lightweight UTM-style hint only; nothing is stored. */
+function bookHref(mode: AssessmentMode = "in-person", concern?: ConcernKey | null): string {
+  const appointmentTypeId =
+    mode === "video"
+      ? CLINIKO_APPOINTMENT_TYPES.womensHealthAssessmentVideo
+      : CLINIKO_APPOINTMENT_TYPES.womensHealthAssessmentInPerson;
+  const url = new URL(
+    clinikoBookingsUrl({ appointmentTypeIds: appointmentTypeId }),
+  );
+  if (concern) {
+    url.searchParams.set("utm_content", `concern-${concern}`);
+    url.searchParams.set("concern", concern);
+  }
   return url.toString();
 }
 
@@ -201,33 +208,51 @@ const TRUST_ROW = [
 function BookCta({
   id,
   className,
-  label = "Book your assessment, £99",
+  label = "Book in person, £99",
   fullWidth = false,
   concern = null,
+  showVideoLink = true,
 }: {
   id: string;
   className?: string;
   label?: string;
   fullWidth?: boolean;
   concern?: ConcernKey | null;
+  showVideoLink?: boolean;
 }) {
   return (
-    <a
-      id={id}
-      href={bookHref(concern)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(fullWidth && "block w-full", className)}
-    >
-      <Button
-        className={cn(
-          "h-12 rounded-md bg-[#293C56] px-7 text-[15px] font-medium text-[#F5ECDC] hover:bg-[#293C56]/90",
-          fullWidth ? "w-full" : "w-full sm:w-auto",
-        )}
+    <div className={cn(fullWidth && "w-full", className)}>
+      <a
+        id={id}
+        href={bookHref("in-person", concern)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cn(fullWidth && "block w-full")}
       >
-        {label}
-      </Button>
-    </a>
+        <Button
+          className={cn(
+            "h-12 rounded-md bg-[#293C56] px-7 text-[15px] font-medium text-[#F5ECDC] hover:bg-[#293C56]/90",
+            fullWidth ? "w-full" : "w-full sm:w-auto",
+          )}
+        >
+          {label}
+        </Button>
+      </a>
+      {showVideoLink ? (
+        <p className={cn("mt-2 text-[13px] text-[#3a4556]", fullWidth && "text-center")}>
+          Prefer video?{" "}
+          <a
+            id={`${id}-video`}
+            href={bookHref("video", concern)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-[#293C56] underline underline-offset-4"
+          >
+            Book by video, £99
+          </a>
+        </p>
+      ) : null}
+    </div>
   );
 }
 
@@ -319,7 +344,7 @@ function StickyBookBar({ concern }: { concern: ConcernKey | null }) {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-[45] border-t border-[#293C56]/15 bg-white/95 p-3 backdrop-blur md:hidden safe-area-pb">
-      <BookCta id="wha-book-sticky" fullWidth label="Book, £99" concern={concern} />
+      <BookCta id="wha-book-sticky" fullWidth label="Book in person, £99" concern={concern} />
     </div>
   );
 }
@@ -711,11 +736,28 @@ export default function WomensHealthAssessment() {
           <p className="mb-6 text-[15px] leading-relaxed text-[#F5ECDC]/85">
             20 minutes. £99. With Dr Inga Taganova. By video or in person in North Oxford.
           </p>
-          <a id="wha-book-footer" href={bookHref(concern)} target="_blank" rel="noopener noreferrer">
+          <a
+            id="wha-book-footer"
+            href={bookHref("in-person", concern)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <Button className="h-12 rounded-md bg-[#F5ECDC] px-7 text-[15px] font-medium text-[#293C56] hover:bg-[#F5ECDC]/90">
-              Book your assessment, £99
+              Book in person, £99
             </Button>
           </a>
+          <p className="mt-3 text-[13px] text-[#F5ECDC]/85">
+            Prefer video?{" "}
+            <a
+              id="wha-book-footer-video"
+              href={bookHref("video", concern)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#F5ECDC] underline underline-offset-4"
+            >
+              Book by video, £99
+            </a>
+          </p>
         </div>
       </section>
 

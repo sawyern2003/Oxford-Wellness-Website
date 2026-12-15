@@ -53,6 +53,8 @@ export const CLINIKO_APPOINTMENT_TYPES = {
   menopauseFollowUp: "2090666612158901058",
   perimenopauseConsult: "2090666594131782465",
   postBirthConsult: "2090666643062532932",
+  womensHealthAssessmentInPerson: "2105848624826034277",
+  womensHealthAssessmentVideo: "2105848836437059686",
 } as const;
 
 export type ClinikoBookingOptions = {
