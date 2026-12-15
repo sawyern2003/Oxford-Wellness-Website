@@ -15,7 +15,19 @@ export type CatalogueCategory =
   | "womens"
   | "other";
 
-export type ConsultationKey = "aesthetic-skin" | "menopause" | "follow-up" | "plan";
+export type ConsultationKey =
+  | "aesthetic-skin"
+  | "menopause"
+  | "intimate"
+  | "longevity"
+  | "postpartum"
+  | "womens-health"
+  | "follow-up"
+  | "plan";
+
+export type CatalogueBooking =
+  | ConsultationKey
+  | { treatment: string };
 
 export interface CatalogueItem {
   id: string;
@@ -57,13 +69,29 @@ export const CATEGORY_ORDER: CatalogueCategory[] = [
 ];
 
 const book = (consultation: ConsultationKey) => `/book?consultation=${consultation}`;
+const bookTreatment = (slug: string) => `/book?treatment=${slug}`;
+
+function bookingHref(booking: CatalogueBooking): string {
+  return typeof booking === "string" ? book(booking) : bookTreatment(booking.treatment);
+}
+
+/** Category-level Book on /pricing. Women's health opens the full list, not menopause-only. */
+export const CATEGORY_BOOKING_HREF: Partial<Record<CatalogueCategory, string>> = {
+  womens: book("womens-health"),
+  "anti-wrinkle": bookTreatment("anti-wrinkle-injections-oxford"),
+  fillers: book("aesthetic-skin"),
+  skin: book("aesthetic-skin"),
+  body: book("aesthetic-skin"),
+  consultations: book("aesthetic-skin"),
+  other: book("follow-up"),
+};
 
 function fee(entry: {
   id: string;
   name: string;
   category: CatalogueCategory;
   amount: string | null;
-  booking: ConsultationKey;
+  booking: CatalogueBooking;
   detailUrl: string | null;
   description?: string;
   consultationRequired?: boolean;
@@ -79,7 +107,7 @@ function fee(entry: {
     qualifier: null,
     duration: null,
     areaOrVolume: null,
-    bookingUrl: book(entry.booking),
+    bookingUrl: bookingHref(entry.booking),
     detailUrl: entry.detailUrl,
     active: true,
     consultationRequired: entry.consultationRequired ?? entry.category !== "consultations",
@@ -130,7 +158,7 @@ export const catalogue: CatalogueItem[] = [
     category: "consultations",
     description: "Assessment of intimate health concerns before any treatment is considered.",
     amount: "£150",
-    booking: "menopause",
+    booking: "intimate",
     detailUrl: "/sexual-wellness-oxford",
     consultationRequired: false,
   }),
@@ -140,7 +168,7 @@ export const catalogue: CatalogueItem[] = [
     category: "consultations",
     description: "Consultation for longevity and midlife health planning.",
     amount: "£295",
-    booking: "menopause",
+    booking: "longevity",
     detailUrl: "/longevity-medicine-oxford",
     consultationRequired: false,
   }),
@@ -150,7 +178,7 @@ export const catalogue: CatalogueItem[] = [
     category: "consultations",
     description: "Consultation after childbirth for recovery and related concerns.",
     amount: "£195",
-    booking: "menopause",
+    booking: "postpartum",
     detailUrl: "/postpartum-recovery-oxford",
     consultationRequired: false,
   }),
@@ -170,7 +198,7 @@ export const catalogue: CatalogueItem[] = [
     category: "anti-wrinkle",
     description: "For example, forehead lines.",
     amount: "£230",
-    booking: "aesthetic-skin",
+    booking: { treatment: "anti-wrinkle-injections-oxford" },
     detailUrl: "/treatments/anti-wrinkle-injections-oxford",
     featured: true,
   }),
@@ -180,7 +208,7 @@ export const catalogue: CatalogueItem[] = [
     category: "anti-wrinkle",
     description: "For example, forehead and frown lines.",
     amount: "£295",
-    booking: "aesthetic-skin",
+    booking: { treatment: "anti-wrinkle-injections-oxford" },
     detailUrl: "/treatments/anti-wrinkle-injections-oxford",
   }),
   fee({
@@ -189,7 +217,7 @@ export const catalogue: CatalogueItem[] = [
     category: "anti-wrinkle",
     description: "For example, forehead, frown and crow's feet.",
     amount: "£350",
-    booking: "aesthetic-skin",
+    booking: { treatment: "anti-wrinkle-injections-oxford" },
     detailUrl: "/treatments/anti-wrinkle-injections-oxford",
   }),
   fee({
@@ -197,7 +225,7 @@ export const catalogue: CatalogueItem[] = [
     name: "Dimpled chin, standalone",
     category: "anti-wrinkle",
     amount: "£150",
-    booking: "aesthetic-skin",
+    booking: { treatment: "anti-wrinkle-injections-oxford" },
     detailUrl: "/treatments/anti-wrinkle-injections-oxford",
   }),
   fee({
@@ -229,7 +257,7 @@ export const catalogue: CatalogueItem[] = [
     name: "Masseter / jaw treatment",
     category: "anti-wrinkle",
     amount: "£295",
-    booking: "aesthetic-skin",
+    booking: { treatment: "jaw-slimming-teeth-grinding-oxford" },
     detailUrl: "/treatments/jaw-slimming-teeth-grinding-oxford",
   }),
   fee({
@@ -237,7 +265,7 @@ export const catalogue: CatalogueItem[] = [
     name: "Excessive sweating treatment",
     category: "anti-wrinkle",
     amount: "£450",
-    booking: "aesthetic-skin",
+    booking: { treatment: "excessive-sweating-treatment-oxford" },
     detailUrl: "/treatments/excessive-sweating-treatment-oxford",
   }),
   fee({
@@ -295,7 +323,7 @@ export const catalogue: CatalogueItem[] = [
     name: "Polynucleotides, single session",
     category: "fillers",
     amount: "£350",
-    booking: "aesthetic-skin",
+    booking: { treatment: "skin-boosters-oxford" },
     detailUrl: "/treatments/skin-boosters-oxford",
   }),
   fee({
@@ -303,7 +331,7 @@ export const catalogue: CatalogueItem[] = [
     name: "Polynucleotides, course of 3",
     category: "fillers",
     amount: "£900",
-    booking: "aesthetic-skin",
+    booking: { treatment: "skin-boosters-oxford" },
     detailUrl: "/treatments/skin-boosters-oxford",
   }),
   fee({
@@ -311,7 +339,7 @@ export const catalogue: CatalogueItem[] = [
     name: "Profhilo, single session",
     category: "fillers",
     amount: "£350",
-    booking: "aesthetic-skin",
+    booking: { treatment: "profhilo-oxford" },
     detailUrl: "/treatments/profhilo-oxford",
   }),
   fee({
@@ -319,7 +347,7 @@ export const catalogue: CatalogueItem[] = [
     name: "Profhilo, course of 2",
     category: "fillers",
     amount: "£650",
-    booking: "aesthetic-skin",
+    booking: { treatment: "profhilo-oxford" },
     detailUrl: "/treatments/profhilo-oxford",
   }),
   fee({
@@ -432,7 +460,7 @@ export const catalogue: CatalogueItem[] = [
     name: "Forma, face, single session",
     category: "skin",
     amount: "£195",
-    booking: "aesthetic-skin",
+    booking: { treatment: "forma-facelift-oxford" },
     detailUrl: "/treatments/forma-facelift-oxford",
   }),
   fee({
@@ -440,7 +468,7 @@ export const catalogue: CatalogueItem[] = [
     name: "Forma, face, course of 6",
     category: "skin",
     amount: "£995",
-    booking: "aesthetic-skin",
+    booking: { treatment: "forma-facelift-oxford" },
     detailUrl: "/treatments/forma-facelift-oxford",
   }),
   fee({
@@ -465,7 +493,7 @@ export const catalogue: CatalogueItem[] = [
     name: "Forma Plus, single session",
     category: "body",
     amount: "£250",
-    booking: "aesthetic-skin",
+    booking: { treatment: "forma-plus-body-contouring-oxford" },
     detailUrl: "/treatments/forma-plus-body-contouring-oxford",
   }),
   fee({
@@ -473,7 +501,7 @@ export const catalogue: CatalogueItem[] = [
     name: "Forma Plus, course of 6",
     category: "body",
     amount: "£1,250",
-    booking: "aesthetic-skin",
+    booking: { treatment: "forma-plus-body-contouring-oxford" },
     detailUrl: "/treatments/forma-plus-body-contouring-oxford",
   }),
   fee({
@@ -481,7 +509,7 @@ export const catalogue: CatalogueItem[] = [
     name: "InMode FX, single session",
     category: "body",
     amount: "£195",
-    booking: "aesthetic-skin",
+    booking: { treatment: "inmode-fx-skin-tightening-oxford" },
     detailUrl: "/treatments/inmode-fx-skin-tightening-oxford",
   }),
   fee({
@@ -489,7 +517,7 @@ export const catalogue: CatalogueItem[] = [
     name: "InMode FX, course of 6",
     category: "body",
     amount: "£995",
-    booking: "aesthetic-skin",
+    booking: { treatment: "inmode-fx-skin-tightening-oxford" },
     detailUrl: "/treatments/inmode-fx-skin-tightening-oxford",
   }),
   fee({
@@ -498,7 +526,7 @@ export const catalogue: CatalogueItem[] = [
     category: "womens",
     description: "Intimate treatment. Suitability is decided in consultation.",
     amount: "£450",
-    booking: "menopause",
+    booking: { treatment: "votiva-forma-v-oxford" },
     detailUrl: "/treatments/votiva-forma-v-oxford",
   }),
   fee({
@@ -507,7 +535,7 @@ export const catalogue: CatalogueItem[] = [
     category: "womens",
     description: "Intimate treatment. Suitability is decided in consultation.",
     amount: "£1,200",
-    booking: "menopause",
+    booking: { treatment: "votiva-forma-v-oxford" },
     detailUrl: "/treatments/votiva-forma-v-oxford",
   }),
   fee({
@@ -516,7 +544,7 @@ export const catalogue: CatalogueItem[] = [
     category: "womens",
     description: "Suitability is decided in consultation.",
     amount: null,
-    booking: "menopause",
+    booking: "intimate",
     detailUrl: "/treatments/neauvia-n-rose-intimate-rejuvenation-oxford",
   }),
   fee({
@@ -524,7 +552,7 @@ export const catalogue: CatalogueItem[] = [
     name: "Vitamin B12 injection",
     category: "other",
     amount: "£45",
-    booking: "follow-up",
+    booking: { treatment: "vitamin-b12-injection-oxford" },
     detailUrl: "/treatments/vitamin-b12-injection-oxford",
     pricePaths: ["/longevity-medicine-oxford"],
   }),
@@ -534,7 +562,7 @@ export const catalogue: CatalogueItem[] = [
     category: "other",
     description: "Quoted separately if an examination is needed.",
     amount: "£75",
-    booking: "follow-up",
+    booking: { treatment: "medical-form-completion-oxford" },
     detailUrl: "/treatments/medical-form-completion-oxford",
     consultationRequired: false,
   }),
