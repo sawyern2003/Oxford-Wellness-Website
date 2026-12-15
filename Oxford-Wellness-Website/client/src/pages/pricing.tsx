@@ -3,7 +3,13 @@ import { Button } from "@/components/ui/button";
 import FadeIn from "@/components/animations/FadeIn";
 import { useSEO } from "@/hooks/useSEO";
 import { useBreadcrumbSchema } from "@/hooks/useBreadcrumbSchema";
-import { CATEGORY_LABELS, CATEGORY_ORDER, itemsInCategory, publicPrice } from "@/data/catalogue";
+import {
+  CATEGORY_BOOKING_HREF,
+  CATEGORY_LABELS,
+  CATEGORY_ORDER,
+  itemsInCategory,
+  publicPrice,
+} from "@/data/catalogue";
 
 export default function Pricing() {
   useBreadcrumbSchema([{ name: "Prices & Booking", path: "/pricing" }]);
@@ -43,7 +49,7 @@ export default function Pricing() {
                   <h2 className="font-sans font-semibold text-xl text-foreground tracking-tight">
                     {CATEGORY_LABELS[category]}
                   </h2>
-                  <Link href={items[0].bookingUrl}>
+                  <Link href={CATEGORY_BOOKING_HREF[category] ?? items[0].bookingUrl}>
                     <Button className="bg-secondary text-white hover:bg-secondary/90 rounded-full px-5 h-9 text-sm font-medium">
                       Book
                     </Button>
