@@ -2,7 +2,11 @@ import {
   CLINIKO_EMBED_GENERAL,
   CLINIKO_GENERAL,
   CLINIKO_PAIN_BOOKING,
+  CLINIKO_PAIN_COMPREHENSIVE_BOOKING,
+  CLINIKO_PAIN_COMPREHENSIVE_EMBED,
   CLINIKO_PAIN_EMBED,
+  CLINIKO_PAIN_FOLLOW_UP_BOOKING,
+  CLINIKO_PAIN_FOLLOW_UP_EMBED,
   getBookingUrl,
   getConsultationBookingUrl,
   BOOKING_URLS,
@@ -13,6 +17,10 @@ export const BOOKING_HREF = "/book";
 export const CONSULTATION_LABELS: Record<string, string> = {
   "aesthetic-skin": "Aesthetic & Skin Consultation (45 min)",
   menopause: "Menopause & Women's Health Consultation",
+  intimate: "Intimate Health Consultation",
+  longevity: "Longevity Consultation",
+  postpartum: "Post-Birth Recovery Consultation",
+  "womens-health": "Women's and intimate health",
   "follow-up": "Medical Follow-up (general)",
   plan: "Discuss a treatment plan",
 };
@@ -29,6 +37,38 @@ export const CLINIKO_BOOKING_URL = CLINIKO_GENERAL;
 
 export const PAIN_CLINIKO_URL = CLINIKO_PAIN_BOOKING;
 export const PAIN_CLINIKO_EMBED_URL = CLINIKO_PAIN_EMBED;
+export const PAIN_COMPREHENSIVE_CLINIKO_URL = CLINIKO_PAIN_COMPREHENSIVE_BOOKING;
+export const PAIN_COMPREHENSIVE_CLINIKO_EMBED_URL = CLINIKO_PAIN_COMPREHENSIVE_EMBED;
+export const PAIN_FOLLOW_UP_CLINIKO_URL = CLINIKO_PAIN_FOLLOW_UP_BOOKING;
+export const PAIN_FOLLOW_UP_CLINIKO_EMBED_URL = CLINIKO_PAIN_FOLLOW_UP_EMBED;
+
+export type PainBookingKind = "consultation" | "comprehensive" | "follow-up";
+
+export function resolvePainBooking(kind: PainBookingKind = "consultation"): {
+  bookingUrl: string;
+  embedUrl: string;
+  heading: string;
+} {
+  if (kind === "comprehensive") {
+    return {
+      bookingUrl: PAIN_COMPREHENSIVE_CLINIKO_URL,
+      embedUrl: PAIN_COMPREHENSIVE_CLINIKO_EMBED_URL,
+      heading: "Comprehensive assessment and care plan",
+    };
+  }
+  if (kind === "follow-up") {
+    return {
+      bookingUrl: PAIN_FOLLOW_UP_CLINIKO_URL,
+      embedUrl: PAIN_FOLLOW_UP_CLINIKO_EMBED_URL,
+      heading: "Chronic Pain Follow-up",
+    };
+  }
+  return {
+    bookingUrl: PAIN_CLINIKO_URL,
+    embedUrl: PAIN_CLINIKO_EMBED_URL,
+    heading: "Chronic Pain Consultation",
+  };
+}
 
 /** Human labels for ?treatment=<slug> booking pages. */
 export const TREATMENT_BOOKING_LABELS: Record<string, string> = {
@@ -53,6 +93,8 @@ export const TREATMENT_BOOKING_LABELS: Record<string, string> = {
   "excessive-sweating-treatment-oxford": "Excessive sweating treatment",
   "vitamin-b12-injection-oxford": "Vitamin B12 injection",
   "medical-form-completion-oxford": "Medical form completion",
+  "longevity-medicine-oxford": "Longevity Consultation",
+  "postpartum-recovery-oxford": "Post-Birth Recovery Consultation",
 };
 
 export type ResolvedBooking = {
