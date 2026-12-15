@@ -21,6 +21,10 @@ export const PersonalisedTreatmentPlans = createLazyRoute(() => import("@/pages/
 export const MenopauseClinic = createLazyRoute(() => import("@/pages/menopause-clinic"));
 export const PerimenopauseOxford = createLazyRoute(() => import("@/pages/perimenopause-oxford"));
 export const WomensHealthOxford = createLazyRoute(() => import("@/pages/womens-health-oxford"));
+export const WomensHealthAssessment = createLazyRoute(
+  () => import("@/pages/womens-health-assessment"),
+);
+export const SkinConsultation = createLazyRoute(() => import("@/pages/skin-consultation"));
 export const LongevityMedicineOxford = createLazyRoute(() => import("@/pages/longevity-medicine-oxford"));
 export const SexualWellnessOxford = createLazyRoute(() => import("@/pages/sexual-wellness-oxford"));
 export const PostpartumRecoveryOxford = createLazyRoute(() => import("@/pages/postpartum-recovery-oxford"));
@@ -66,6 +70,7 @@ export const InModeFX = createLazyRoute(() => import("@/pages/treatments/inmode-
 export const LumeccaIPL = createLazyRoute(() => import("@/pages/treatments/lumecca-ipl"));
 export const FillerDissolving = createLazyRoute(() => import("@/pages/treatments/filler-dissolving"));
 export const JawSlimming = createLazyRoute(() => import("@/pages/treatments/jaw-slimming"));
+export const WeightLossConsultation = createLazyRoute(() => import("@/pages/treatments/weight-loss-consultation"));
 export const PrivacyPolicy = createLazyRoute(() => import("@/pages/privacy-policy"));
 export const CookiePolicy = createLazyRoute(() => import("@/pages/cookie-policy"));
 export const TermsAndConditions = createLazyRoute(() => import("@/pages/terms-and-conditions"));
@@ -116,9 +121,12 @@ const EXACT_PAGES: Record<string, LazyPage> = {
   "/treatments/lumecca-ipl-oxford": LumeccaIPL,
   "/treatments/filler-dissolving-oxford": FillerDissolving,
   "/treatments/jaw-slimming-teeth-grinding-oxford": JawSlimming,
+  "/treatments/weight-loss-consultation-oxford": WeightLossConsultation,
   "/menopause-clinic-oxford": MenopauseClinic,
   "/perimenopause-oxford": PerimenopauseOxford,
   "/womens-health-oxford": WomensHealthOxford,
+  "/womens-health-assessment": WomensHealthAssessment,
+  "/skin-consultation": SkinConsultation,
   "/longevity-medicine-oxford": LongevityMedicineOxford,
   "/sexual-wellness-oxford": SexualWellnessOxford,
   "/postpartum-recovery-oxford": PostpartumRecoveryOxford,

@@ -77,7 +77,7 @@ function RailMegaPanel({
           {active ? (
             <>
               <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
-                <h3 className="font-serif text-xl text-[#293C56] md:text-2xl">{active.title}</h3>
+                <h3 className="font-sans text-xl font-medium tracking-[-0.02em] text-[#293C56] md:text-2xl">{active.title}</h3>
                 <Link
                   href={active.href}
                   role="menuitem"

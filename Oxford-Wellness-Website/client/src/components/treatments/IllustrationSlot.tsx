@@ -21,7 +21,7 @@ export function IllustrationSlot({
 
  return (
  <figure className="m-0 min-w-0" data-illustration={id} data-file={asset.file}>
- <div className={`relative overflow-hidden border border-border bg-white ${asset.src ? "" : aspectClass[aspect]}`}>
+ <div className={`media-rounded relative border border-border bg-white ${asset.src ? "" : aspectClass[aspect]}`}>
  {asset.src ? (
  <img src={asset.src} alt="" className="block h-auto w-full" />
  ) : null}

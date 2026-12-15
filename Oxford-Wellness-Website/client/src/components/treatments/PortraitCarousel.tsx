@@ -61,7 +61,7 @@ export default function PortraitCarousel({ title, cards, className }: PortraitCa
               className="group w-[min(72vw,240px)] shrink-0 snap-start sm:w-[260px]"
             >
               <div
-                className="relative w-full overflow-hidden bg-[#F5ECDC]"
+                className="media-rounded relative w-full bg-[#F5ECDC]"
                 style={{ aspectRatio: "3 / 4", minHeight: 280 }}
               >
                 {card.image ? (

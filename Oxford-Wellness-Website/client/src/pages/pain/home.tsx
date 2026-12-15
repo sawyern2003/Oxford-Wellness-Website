@@ -340,7 +340,7 @@ export default function OxfordPainDoctorHome() {
                 <h3 className="font-sans font-semibold text-xl text-foreground tracking-tight mb-2">
                   Specialist consultation
                 </h3>
-                <p className="font-sans font-semibold text-3xl text-foreground mb-4">£395</p>
+                <p className="font-sans font-semibold text-3xl text-foreground mb-4">£295</p>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-8 flex-grow">
                   Assessment, diagnosis or a second opinion, with initial recommendations.
                 </p>
@@ -365,7 +365,7 @@ export default function OxfordPainDoctorHome() {
                 <p className="text-sm text-muted-foreground leading-relaxed mb-8 flex-grow">
                   A 90-minute consultant assessment and a written Pain Care Plan.
                 </p>
-                <Link href={PAIN_BOOK_HREF}>
+                <Link href={`${PAIN_BOOK_HREF}?type=comprehensive`}>
                   <Button className="rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/90 px-7 h-11 text-sm font-medium w-full sm:w-auto">
                     Book
                   </Button>
@@ -376,12 +376,18 @@ export default function OxfordPainDoctorHome() {
 
           <div className="grid sm:grid-cols-2 gap-5 md:gap-6">
             <FadeIn>
-              <div className="bg-muted/60 rounded-3xl p-6 md:p-7 h-full flex items-center justify-between gap-4">
+              <div className="bg-muted/60 rounded-3xl p-6 md:p-7 h-full flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <h3 className="font-sans font-semibold text-base text-foreground tracking-tight mb-1">
                     Follow-up
                   </h3>
-                  <p className="text-sm text-muted-foreground">Review and adjust your plan.</p>
+                  <p className="text-sm text-muted-foreground mb-3 sm:mb-0">Review and adjust your plan.</p>
+                  <Link
+                    href={`${PAIN_BOOK_HREF}?type=follow-up`}
+                    className="text-sm font-medium text-primary underline underline-offset-4"
+                  >
+                    Book
+                  </Link>
                 </div>
                 <p className="font-sans font-semibold text-2xl text-foreground whitespace-nowrap">£225</p>
               </div>

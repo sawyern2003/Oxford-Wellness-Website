@@ -290,7 +290,7 @@ export default function TreatmentLandingPage({ data }: { data: TreatmentLandingP
             </div>
 
             <div
-              className="overflow-hidden bg-[#F5ECDC]"
+              className="media-rounded bg-[#F5ECDC]"
               style={{ aspectRatio: "4 / 5", minHeight: 280 }}
             >
               {catalogCard?.image ? (

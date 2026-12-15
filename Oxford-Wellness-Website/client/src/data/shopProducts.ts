@@ -3,9 +3,9 @@
  *
  * Obagi prices are Skin Station everyday prices (not Healthxchange RRP).
  * Skinade 30 Day Supply is listed at Skinade's own UK price (£129.99).
- * Pack photos: none are in the repo yet. Cards use a cream typographic
- * placeholder until Nicholas supplies compressed official pack shots
- * (do not hotlink or scrape).
+ * Gift voucher uses real product photos. Obagi / Skinade cards still use
+ * cream typographic placeholders until compressed official pack shots
+ * are supplied (do not hotlink or scrape).
  */
 
 import { formatGbp } from "@/data/giftVouchers";
@@ -29,10 +29,14 @@ export type ShopProductFace = {
 
 export type ShopProductPhoto = {
   kind: "photo";
+  /** Fallback WebP (usually the 600px file). */
   src: string;
   alt: string;
   width: number;
   height: number;
+  avifSrcSet?: string;
+  webpSrcSet?: string;
+  sizes?: string;
 };
 
 /** Cream typographic tile when no pack shot has been supplied yet. */
@@ -64,6 +68,8 @@ export interface ShopProduct {
   priceLabel: string;
   href: string;
   visual: ShopProductVisual;
+  /** Extra photos on the product page (after the main visual). */
+  gallery?: ShopProductPhoto[];
   kind: ShopProductKind;
   /** Fixed retail price in GBP. Null for gift-voucher (amount chosen on product page). */
   priceGbp: number | null;
@@ -72,6 +78,32 @@ export interface ShopProduct {
   /** When true, amount is chosen on the product page before Add to basket. */
   requiresAmountChoice: boolean;
 }
+
+const GIFT_VOUCHER_ENVELOPE: ShopProductPhoto = {
+  kind: "photo",
+  src: "/images/shop/gift-voucher-envelope-600.webp",
+  alt: "The Oxford Wellness Doctor gift voucher in a navy envelope",
+  width: 1200,
+  height: 1200,
+  avifSrcSet:
+    "/images/shop/gift-voucher-envelope-600.avif 600w, /images/shop/gift-voucher-envelope-1200.avif 1200w",
+  webpSrcSet:
+    "/images/shop/gift-voucher-envelope-600.webp 600w, /images/shop/gift-voucher-envelope-1200.webp 1200w",
+  sizes: "(min-width: 900px) 36vw, 92vw",
+};
+
+const GIFT_VOUCHER_CARD_HELD: ShopProductPhoto = {
+  kind: "photo",
+  src: "/images/shop/gift-voucher-card-held-600.webp",
+  alt: "The Oxford Wellness Doctor gift voucher card held in a navy envelope",
+  width: 1200,
+  height: 1200,
+  avifSrcSet:
+    "/images/shop/gift-voucher-card-held-600.avif 600w, /images/shop/gift-voucher-card-held-1200.avif 1200w",
+  webpSrcSet:
+    "/images/shop/gift-voucher-card-held-600.webp 600w, /images/shop/gift-voucher-card-held-1200.webp 1200w",
+  sizes: "(min-width: 900px) 36vw, 92vw",
+};
 
 function placeholder(brand: string, title: string): ShopProductPlaceholder {
   return {
@@ -101,10 +133,8 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     howToUse: null,
     priceLabel: `From ${formatGbp(100)}`,
     href: "/gift-vouchers/gift-voucher",
-    visual: {
-      kind: "navy-lockup",
-      title: "Gift voucher",
-    },
+    visual: GIFT_VOUCHER_ENVELOPE,
+    gallery: [GIFT_VOUCHER_CARD_HELD],
     kind: "gift-voucher",
     priceGbp: null,
     sku: null,
