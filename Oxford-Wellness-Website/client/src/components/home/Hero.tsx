@@ -26,7 +26,7 @@ export default function Hero() {
   return (
     <>
       <section className="relative bg-background pt-20 md:pt-24 overflow-hidden">
-        <div className="grid lg:grid-cols-2 lg:min-h-[min(88vh,820px)] lg:items-stretch">
+        <div className="grid items-center lg:grid-cols-2">
           {/* Copy panel — first on mobile so eyebrow/H1/CTAs sit above the fold */}
           <div className="order-1 lg:order-1 flex flex-col justify-center px-6 sm:px-10 lg:px-14 xl:px-20 py-10 lg:py-16">
             <div className="max-w-xl">
@@ -80,7 +80,7 @@ export default function Hero() {
 
           {/* Portrait — below copy on mobile */}
           <div className="order-2 lg:order-2 relative bg-background">
-            <div className="media-rounded relative h-[48vh] max-h-[420px] sm:h-[52vh] sm:max-h-[480px] lg:h-full lg:max-h-none lg:min-h-[min(88vh,820px)]">
+            <div className="media-rounded relative mx-auto h-[48vh] max-h-[420px] w-full sm:h-[52vh] sm:max-h-[480px] lg:h-[min(68vh,620px)] lg:max-h-[620px]">
               <picture>
                 <source
                   type="image/avif"
@@ -119,15 +119,15 @@ export default function Hero() {
         </div>
       </section>
 
-      {/* Care line: sprig → centred Instrument Sans typewriter. */}
+      {/* Care line: sprig → centred Cormorant typewriter. */}
       <section
-        className="bg-background pt-16 md:pt-20 pb-20 md:pb-28"
+        className="bg-background pt-6 md:pt-8 pb-16 md:pb-20"
         aria-label="Doctor-led care"
       >
         <div className="container-wide flex flex-col items-center text-center">
-          <div className="flex flex-col items-center mb-7 md:mb-9" aria-hidden="true">
+          <div className="flex flex-col items-center mb-4 md:mb-5" aria-hidden="true">
             <Flourish />
-            <picture className="mt-12 md:mt-[4.5rem]">
+            <picture className="mt-5 md:mt-6">
               <source
                 type="image/avif"
                 srcSet={`${journeyBotanical320Avif} 320w, ${journeyBotanical480Avif} 480w`}
@@ -151,16 +151,17 @@ export default function Hero() {
           </div>
 
           <p
-            className="font-sans text-primary w-[min(100%,95vw)] max-w-none leading-[1.1] tracking-[-0.02em] flex flex-col items-center gap-1"
+            className="text-primary w-[min(100%,95vw)] max-w-none leading-[1.15] tracking-tight flex flex-col items-center gap-1"
             style={{
-              fontWeight: 500,
+              fontFamily: '"Cormorant Garamond", Georgia, serif',
+              fontWeight: 400,
               fontSize: "clamp(1.55rem, 0.55rem + 4.4vw, 3.75rem)",
             }}
           >
             <span className="block">{HERO_CARE_PREFIX}</span>
             <TypewriterPhrase
               phrases={heroPhrases}
-              className="relative block whitespace-nowrap text-brand-accent-text"
+              className="relative block whitespace-nowrap italic text-brand-accent-text"
             />
           </p>
         </div>

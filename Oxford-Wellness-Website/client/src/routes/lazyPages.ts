@@ -70,6 +70,7 @@ export const InModeFX = createLazyRoute(() => import("@/pages/treatments/inmode-
 export const LumeccaIPL = createLazyRoute(() => import("@/pages/treatments/lumecca-ipl"));
 export const FillerDissolving = createLazyRoute(() => import("@/pages/treatments/filler-dissolving"));
 export const JawSlimming = createLazyRoute(() => import("@/pages/treatments/jaw-slimming"));
+export const WeightLossConsultation = createLazyRoute(() => import("@/pages/treatments/weight-loss-consultation"));
 export const PrivacyPolicy = createLazyRoute(() => import("@/pages/privacy-policy"));
 export const CookiePolicy = createLazyRoute(() => import("@/pages/cookie-policy"));
 export const TermsAndConditions = createLazyRoute(() => import("@/pages/terms-and-conditions"));
@@ -120,6 +121,7 @@ const EXACT_PAGES: Record<string, LazyPage> = {
   "/treatments/lumecca-ipl-oxford": LumeccaIPL,
   "/treatments/filler-dissolving-oxford": FillerDissolving,
   "/treatments/jaw-slimming-teeth-grinding-oxford": JawSlimming,
+  "/treatments/weight-loss-consultation-oxford": WeightLossConsultation,
   "/menopause-clinic-oxford": MenopauseClinic,
   "/perimenopause-oxford": PerimenopauseOxford,
   "/womens-health-oxford": WomensHealthOxford,

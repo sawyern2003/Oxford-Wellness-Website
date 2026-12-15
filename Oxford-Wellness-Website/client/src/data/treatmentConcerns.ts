@@ -128,6 +128,9 @@ export const TREATMENT_CONCERNS: Record<string, TreatmentConcernLink[]> = {
     { name: "Fatigue", href: "/conditions/midlife/fatigue" },
     { name: "Low energy", href: "/conditions/midlife/low-energy" },
   ],
+  "/treatments/weight-loss-consultation-oxford": [
+    { name: "Weight changes in midlife", href: "/conditions/midlife/weight-changes-midlife" },
+  ],
 };
 
 export function concernsForPath(pathname: string): TreatmentConcernLink[] {

@@ -83,6 +83,7 @@ import {
   LumeccaIPL,
   FillerDissolving,
   JawSlimming,
+  WeightLossConsultation,
   PrivacyPolicy,
   CookiePolicy,
   TermsAndConditions,
@@ -150,6 +151,7 @@ function Router() {
         <Route path="/treatments/lumecca-ipl-oxford" component={LumeccaIPL} />
         <Route path="/treatments/filler-dissolving-oxford" component={FillerDissolving} />
         <Route path="/treatments/jaw-slimming-teeth-grinding-oxford" component={JawSlimming} />
+        <Route path="/treatments/weight-loss-consultation-oxford" component={WeightLossConsultation} />
         <Route path="/treatments/:slug" component={TreatmentCategory} />
         <Route path="/menopause-clinic-oxford" component={MenopauseClinic} />
         <Route path="/perimenopause-oxford" component={PerimenopauseOxford} />

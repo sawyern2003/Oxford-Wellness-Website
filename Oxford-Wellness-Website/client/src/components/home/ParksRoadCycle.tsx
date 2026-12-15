@@ -271,17 +271,24 @@ export default function ParksRoadCycle() {
   const showAnimatedFrames = framesReady && !reduced;
 
   return (
-    <section ref={sceneRef} className="parks-road-scene relative bg-background" aria-hidden="true">
+    <section ref={sceneRef} className="parks-road-scene relative bg-background">
       <style>{`
         .parks-road-scene { height: ${PARKS_ROAD.scrollHeightMobile}; }
-        .parks-road-frame { height: ${PARKS_ROAD.frameHeightMobile}; }
+        .parks-road-frame {
+          height: auto;
+          min-height: ${PARKS_ROAD.frameHeightMobile};
+          padding-top: calc((${PARKS_ROAD.frameHeightMobile} - 58vh) / 2);
+        }
         .parks-road-stage {
           height: 58vh;
           --cyclist-w: ${PARKS_ROAD.cyclistWidthMobile};
         }
         @media (min-width: 768px) {
           .parks-road-scene { height: ${PARKS_ROAD.scrollHeight}; }
-          .parks-road-frame { height: ${PARKS_ROAD.frameHeight}; }
+          .parks-road-frame {
+            min-height: ${PARKS_ROAD.frameHeight};
+            padding-top: max(0px, calc((${PARKS_ROAD.frameHeight} - 100% * 724 / 2171) / 2));
+          }
           .parks-road-stage {
             height: auto;
             aspect-ratio: ${SCENE_RATIO};
@@ -290,8 +297,8 @@ export default function ParksRoadCycle() {
         }
       `}</style>
 
-      <div className="parks-road-frame sticky top-16 md:top-20 flex items-center overflow-x-clip">
-        <div ref={stageRef} className="parks-road-stage relative w-full overflow-hidden">
+      <div className="parks-road-frame sticky top-16 md:top-20 flex flex-col overflow-x-clip">
+        <div ref={stageRef} className="parks-road-stage relative w-full overflow-hidden" aria-hidden="true">
           <picture>
             <source type="image/avif" srcSet={PARKS_BG_AVIF} sizes="100vw" />
             <source type="image/webp" srcSet={PARKS_BG_WEBP} sizes="100vw" />
@@ -352,6 +359,9 @@ export default function ParksRoadCycle() {
               : null}
           </motion.div>
         </div>
+        <p className="mx-auto w-full max-w-[640px] px-6 pt-8 pb-12 text-center font-serif text-[24px] font-normal leading-tight tracking-normal text-[#293C56] normal-case md:pt-12 md:pb-[72px] md:text-[32px]">
+          Care that goes the distance.
+        </p>
       </div>
     </section>
   );

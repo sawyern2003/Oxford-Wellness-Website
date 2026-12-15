@@ -20,23 +20,23 @@ colors:
   pain-mist: "hsl(12 28% 97%)"
 typography:
   display:
-    fontFamily: "Montserrat, sans-serif"
+    fontFamily: "Cormorant Garamond, Georgia, serif"
     fontSize: "2.75rem"
-    fontWeight: 600
-    lineHeight: 1.15
-    letterSpacing: "-0.025em"
+    fontWeight: 400
+    lineHeight: 1.18
+    letterSpacing: "-0.015em"
   headline:
-    fontFamily: "Montserrat, sans-serif"
+    fontFamily: "Cormorant Garamond, Georgia, serif"
     fontSize: "2.25rem"
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "-0.025em"
+    fontWeight: 500
+    lineHeight: 1.25
+    letterSpacing: "-0.015em"
   title:
-    fontFamily: "Montserrat, sans-serif"
+    fontFamily: "Cormorant Garamond, Georgia, serif"
     fontSize: "1.25rem"
-    fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: "-0.025em"
+    fontWeight: 500
+    lineHeight: 1.25
+    letterSpacing: "-0.015em"
   body:
     fontFamily: "Montserrat, sans-serif"
     fontSize: "0.9375rem"
@@ -114,7 +114,7 @@ components:
 
 The Oxford Wellness Doctor should feel like modern private medicine expressed through understated British editorial design. The committed world is medical credibility, warmth, and understated Oxford character: generous white space, editorial composition and asymmetry, real photography, and hand-painted watercolour or gouache used only where it earns its place. The committed palette is muted Oxford blue, cream, warm stone, olive, and restrained dusty tones.
 
-The tokens in this file are the implementation baseline in `Oxford-Wellness-Website/client/src/index.css` and the current pages. They are what the interface uses today. They are not permission to extend habits the direction rejects. Cream, warm stone, olive, and watercolour are committed and not yet tokens. Cormorant Garamond is loaded in `client/index.html` and declared as `--font-serif`, and no component uses it. Live headlines, navigation, and body copy are Montserrat.
+The tokens in this file are the implementation baseline in `Oxford-Wellness-Website/client/src/index.css` and the current pages. They are what the interface uses today. They are not permission to extend habits the direction rejects. Cream, warm stone, olive, and watercolour are committed and not yet tokens. Headlines are Cormorant Garamond. Navigation, labels, buttons, and body copy are Montserrat.
 
 Where a current pattern and the direction disagree, follow the direction. Do not grow the pill buttons, the 24px white panels, or the centred closing bands into the system.
 
@@ -169,11 +169,11 @@ The Oxford Pain Doctor recolors the same roles under `.theme-pain`. Use these on
 
 ## Typography
 
-**Display Font:** Montserrat (with sans-serif)
+**Display Font:** Cormorant Garamond (with Georgia, serif)
 **Body Font:** Montserrat (with sans-serif)
-**Label Font:** Montserrat, same family, tracked uppercase
+**Label Font:** Montserrat, same family as body
 
-**Character:** The live face is a single geometric sans, set tight on headings and quiet on labels. It reads as a contemporary clinic, not yet as an editorial page. Cormorant Garamond is available in the document and unused. An editorial serif, when it is introduced, belongs to display moments, not to body copy, labels, or buttons.
+**Character:** Headlines are the original editorial serif, Cormorant Garamond, including italic on a second display line. Body, labels, buttons, and navigation stay Montserrat. The serif belongs to display moments, not to body copy, labels, or buttons.
 
 ### Hierarchy
 
@@ -183,7 +183,7 @@ The Oxford Pain Doctor recolors the same roles under `.theme-pain`. Use these on
 - **Body** (400, 15px, line-height 1.625): Prose. Hold it near 65–75 characters. Muted ink, not navy, for supporting paragraphs.
 - **Label** (500, 11px, letter-spacing 0.18em, uppercase): The eyebrow above a section. One per section. It is not a badge.
 
-**The Single Face Rule.** Until an editorial serif is actually in use, do not mix a second display family into one page. Do not set prices, buttons, or navigation in a script or serif.
+**The Single Face Rule.** Display is Cormorant Garamond. Body, prices, buttons, and navigation stay Montserrat. Do not set those in a script or a second serif.
 
 ## Layout
 

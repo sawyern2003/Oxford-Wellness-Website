@@ -332,6 +332,7 @@ export const conditions: ConditionPageData[] = [
     ],
     relatedHeading: "Related consultations",
     related: [
+      { label: "Weight management consultation", href: "/treatments/weight-loss-consultation-oxford" },
       { label: "Women's health consultation", href: "/womens-health-oxford" },
       { label: "Menopause consultation", href: "/menopause-clinic-oxford" },
       { label: "Longevity consultation", href: "/longevity-medicine-oxford" },
