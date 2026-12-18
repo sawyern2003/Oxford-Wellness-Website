@@ -375,7 +375,7 @@ export default function About() {
  </Link>
  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
  <Link href={BOOKING_HREF}>
- <Button className="h-11 w-full rounded-full bg-secondary px-8 text-sm font-medium text-secondary-foreground hover:bg-secondary/90 sm:w-auto">
+ <Button className="h-11 w-full rounded-[3px] bg-primary px-8 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:w-auto">
  Book a consultation
  </Button>
  </Link>

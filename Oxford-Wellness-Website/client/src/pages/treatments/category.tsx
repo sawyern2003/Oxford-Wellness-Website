@@ -104,7 +104,7 @@ export default function TreatmentCategoryPage({ slug: slugProp }: { slug?: strin
             Appointments with Dr Inga Taganova, GP, at Belsyre Court in Oxford.
           </p>
           <Link href="/book" className="mt-6 inline-block">
-            <Button className="h-11 rounded-full bg-secondary px-7 text-sm font-medium text-secondary-foreground hover:bg-secondary/90">
+            <Button className="h-11 rounded-[3px] bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90">
               Book a consultation
             </Button>
           </Link>

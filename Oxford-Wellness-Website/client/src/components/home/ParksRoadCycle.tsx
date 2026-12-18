@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion";
 
 /**
  * Tune the cyclist here. The background painting is not part of this config.
@@ -187,6 +187,10 @@ export default function ParksRoadCycle() {
     offset: ["start start", "end end"],
   });
 
+  // Slow background drift with scene-lag feel (lerp ≈ 0.07)
+  const bgRawY = useTransform(scrollYProgress, [0, 1], ["-3.5%", "3.5%"]);
+  const bgY = useSpring(bgRawY, { stiffness: 55, damping: 28, mass: 0.7, restDelta: 0.001 });
+
   const travel = useTransform(scrollYProgress, (progress) =>
     reducedRef.current ? REDUCED_ROAD_PROGRESS : progress,
   );
@@ -299,20 +303,25 @@ export default function ParksRoadCycle() {
 
       <div className="parks-road-frame sticky top-16 md:top-20 flex flex-col overflow-x-clip">
         <div ref={stageRef} className="parks-road-stage relative w-full overflow-hidden" aria-hidden="true">
-          <picture>
-            <source type="image/avif" srcSet={PARKS_BG_AVIF} sizes="100vw" />
-            <source type="image/webp" srcSet={PARKS_BG_WEBP} sizes="100vw" />
-            <img
-              src="/parks-road-background-1400.webp"
-              alt=""
-              width={2171}
-              height={724}
-              draggable={false}
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 h-full w-full object-cover object-[68%_center] md:object-center"
-            />
-          </picture>
+          <motion.div
+            className="absolute inset-0 h-full w-full overflow-hidden"
+            style={reduced ? undefined : { y: bgY }}
+          >
+            <picture>
+              <source type="image/avif" srcSet={PARKS_BG_AVIF} sizes="100vw" />
+              <source type="image/webp" srcSet={PARKS_BG_WEBP} sizes="100vw" />
+              <img
+                src="/parks-road-background-1400.webp"
+                alt=""
+                width={2171}
+                height={724}
+                draggable={false}
+                loading="lazy"
+                decoding="async"
+                className="absolute left-1/2 top-1/2 h-[112%] w-[112%] max-w-none -translate-x-1/2 -translate-y-1/2 object-cover object-[68%_center] md:object-center"
+              />
+            </picture>
+          </motion.div>
           <motion.div
             ref={cyclistRef}
             className="pointer-events-none absolute left-0 top-0 z-10 [width:var(--cyclist-w)]"
@@ -359,7 +368,10 @@ export default function ParksRoadCycle() {
               : null}
           </motion.div>
         </div>
-        <p className="mx-auto w-full max-w-[640px] px-6 pt-8 pb-12 text-center font-serif text-[24px] font-normal leading-tight tracking-normal text-[#293C56] normal-case md:pt-12 md:pb-[72px] md:text-[32px]">
+        <p
+          className="mx-auto w-full max-w-[640px] px-6 pt-10 pb-16 text-center font-serif font-normal tracking-tight text-[#293C56] normal-case md:pt-14 md:pb-24"
+          style={{ fontSize: "clamp(1.75rem, 2.8vw, 2.75rem)", lineHeight: 1.2 }}
+        >
           Care that goes the distance.
         </p>
       </div>

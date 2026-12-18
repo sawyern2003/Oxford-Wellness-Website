@@ -196,7 +196,7 @@ export default function ConditionPage({ condition }: ConditionPageProps) {
           </p>
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
             <Link href="/book">
-              <Button className="h-11 w-full rounded-full bg-secondary px-7 text-sm font-medium text-secondary-foreground hover:bg-secondary/90 sm:w-auto">
+              <Button className="h-11 w-full rounded-[3px] bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:w-auto">
                 Book a consultation
               </Button>
             </Link>

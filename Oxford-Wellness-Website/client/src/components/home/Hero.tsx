@@ -19,30 +19,34 @@ const heroPhrases = [
 ];
 
 /**
- * Editorial split hero: cream copy panel left, current portrait right.
- * Care line below stays as the next homepage section.
+ * Editorial opening: cream copy in generous space, unframed watercolour plate
+ * with painted edges dissolving into the cream. No address card on the image.
  */
 export default function Hero() {
   return (
     <>
       <section className="relative bg-background pt-20 md:pt-24 overflow-hidden">
-        <div className="grid items-center lg:grid-cols-2">
+        <div className="grid items-center lg:grid-cols-12 lg:gap-8 xl:gap-12">
           {/* Copy panel — first on mobile so eyebrow/H1/CTAs sit above the fold */}
-          <div className="order-1 lg:order-1 flex flex-col justify-center px-6 sm:px-10 lg:px-14 xl:px-20 py-10 lg:py-16">
+          <div className="order-1 lg:order-1 lg:col-span-6 flex flex-col justify-center px-6 sm:px-10 lg:px-14 xl:px-20 py-12 lg:py-20">
             <div className="max-w-xl">
-              <p className="flex items-center gap-3 text-[13px] text-muted-foreground mb-6 md:mb-8">
-                <span
-                  className="block h-px w-8 shrink-0 bg-primary/40"
-                  aria-hidden="true"
-                />
-                <span>Private GP clinic for women</span>
+              <p className="font-serif italic text-[15px] md:text-base text-brand-accent-text mb-6 md:mb-8">
+                Private GP clinic for women
               </p>
 
-              <h1 className="text-primary tracking-tight text-balance text-[2.35rem] sm:text-[2.85rem] lg:text-[3.65rem] xl:text-[4.25rem] leading-[1.12] mb-5 lg:mb-7">
+              <h1
+                className="text-primary text-balance mb-5 lg:mb-7"
+                style={{
+                  fontSize: "clamp(2.75rem, 5.2vw, 5rem)",
+                  lineHeight: 1.08,
+                  letterSpacing: "-0.01em",
+                  fontWeight: 400,
+                }}
+              >
                 Feel your best, inside and out
               </h1>
 
-              <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed text-pretty mb-8 lg:mb-10 max-w-md">
+              <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed text-pretty mb-8 lg:mb-10 max-w-[34rem]">
                 Women's health with Dr Inga Taganova, a GP with a background in gynaecology, in
                 North Oxford.
               </p>
@@ -53,7 +57,7 @@ export default function Hero() {
                   data-testid="hero-womens-health-assessment-btn"
                   className="js-book-cta w-full sm:w-auto"
                 >
-                  <Button className="h-11 w-full rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:w-auto">
+                  <Button className="h-11 w-full rounded-[3px] bg-primary px-6 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:w-auto">
                     Women's health assessment, £99
                   </Button>
                 </Link>
@@ -62,25 +66,25 @@ export default function Hero() {
                   data-testid="hero-skin-consultation-btn"
                   className="js-book-cta w-full sm:w-auto"
                 >
-                  <Button className="h-11 w-full rounded-full border border-primary/30 bg-transparent px-6 text-sm font-medium text-primary hover:bg-primary/5 sm:w-auto">
+                  <Button
+                    variant="outline"
+                    className="h-11 w-full rounded-[3px] border-primary/35 bg-transparent px-6 text-sm font-medium text-primary hover:bg-primary/5 sm:w-auto"
+                  >
                     Skin consultation, £75
                   </Button>
                 </Link>
               </div>
-              <p className="mt-4">
-                <Link
-                  href="/treatments"
-                  className="text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
-                >
+              <p className="mt-5">
+                <Link href="/treatments" className="editorial-link text-sm font-medium">
                   See all treatments
                 </Link>
               </p>
             </div>
           </div>
 
-          {/* Portrait — below copy on mobile */}
-          <div className="order-2 lg:order-2 relative bg-background">
-            <div className="media-rounded relative mx-auto h-[48vh] max-h-[420px] w-full sm:h-[52vh] sm:max-h-[480px] lg:h-[min(68vh,620px)] lg:max-h-[620px]">
+          {/* Watercolour plate — unframed, painted edge dissolves into cream */}
+          <div className="order-2 lg:order-2 lg:col-span-6 relative bg-background px-4 sm:px-8 lg:px-6 xl:pr-16 pb-6 lg:pb-10">
+            <div className="relative mx-auto h-[48vh] max-h-[440px] w-full sm:h-[52vh] sm:max-h-[520px] lg:h-[min(72vh,640px)] lg:max-h-[640px]">
               <picture>
                 <source
                   type="image/avif"
@@ -107,25 +111,28 @@ export default function Hero() {
                   decoding="async"
                 />
               </picture>
-
-              <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 z-10 max-w-[14rem] rounded-sm bg-white px-4 py-3 shadow-sm">
-                <p className="text-sm font-medium text-primary leading-snug">Belsyre Court</p>
-                <p className="text-xs text-muted-foreground mt-0.5 leading-snug">
-                  57 Woodstock Road, Oxford
-                </p>
-              </div>
             </div>
+            <p className="mt-3 text-center lg:text-left text-[13px] text-muted-foreground">
+              Belsyre Court, 57 Woodstock Road, Oxford
+            </p>
+          </div>
+        </div>
+
+        <div className="flex justify-center pb-6 md:pb-8" aria-hidden="true">
+          <div className="scroll-cue text-center">
+            <span className="text-[13px] text-muted-foreground">Scroll to explore</span>
+            <span className="scroll-cue__line mx-auto w-24" />
           </div>
         </div>
       </section>
 
       {/* Care line: sprig → centred Cormorant typewriter. */}
       <section
-        className="bg-background pt-6 md:pt-8 pb-16 md:pb-20"
+        className="bg-background pt-8 md:pt-12 pb-20 md:pb-28"
         aria-label="Doctor-led care"
       >
         <div className="container-wide flex flex-col items-center text-center">
-          <div className="flex flex-col items-center mb-4 md:mb-5" aria-hidden="true">
+          <div className="flex flex-col items-center mb-5 md:mb-6" aria-hidden="true">
             <Flourish />
             <picture className="mt-5 md:mt-6">
               <source

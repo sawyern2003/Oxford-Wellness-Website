@@ -7,6 +7,9 @@ import leadPractitioner from "@assets/dr-inga-taganova-portrait.jpg";
 import FadeIn from "@/components/animations/FadeIn";
 import RevealSection from "@/components/animations/RevealSection";
 import ParallaxImage from "@/components/animations/ParallaxImage";
+import InkBloom from "@/components/animations/InkBloom";
+import LineReveal from "@/components/animations/LineReveal";
+import ScrollStatement from "@/components/animations/ScrollStatement";
 import { useSEO } from "@/hooks/useSEO";
 import { useJsonLdSchema, createMedicalClinicSchema } from "@/hooks/useJsonLdSchema";
 import { programmes, archivedProgrammes } from "@/data/programmes";
@@ -56,12 +59,21 @@ export default function Home() {
 
       <ParksRoadCycle />
 
-      {/* Meet Dr Inga */}
-      <RevealSection className="py-16 md:py-24 bg-muted/60">
+      {/* Centred editorial statement */}
+      <section className="section-breath bg-background">
+        <div className="container-page">
+          <ScrollStatement>
+            Care that listens first, then considers what will help.
+          </ScrollStatement>
+        </div>
+      </section>
+
+      {/* Meet Dr Inga — asymmetric split */}
+      <RevealSection className="section-breath bg-background">
         <div className="container-wide">
-          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            <FadeIn className="lg:col-span-5">
-              <div className="media-rounded group aspect-[3/4] max-w-sm lg:max-w-none bg-white">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+            <FadeIn className="lg:col-span-5 lg:col-start-1">
+              <InkBloom className="media-rounded aspect-[3/4] max-w-sm lg:max-w-none bg-background">
                 <img
                   src={leadPractitioner}
                   alt="Dr Inga Taganova"
@@ -69,17 +81,17 @@ export default function Home() {
                   height={1024}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="h-full w-full object-cover object-center"
                 />
-              </div>
+              </InkBloom>
             </FadeIn>
-            <FadeIn delay={0.08} className="lg:col-span-7">
-              <p className="text-[11px] font-medium tracking-normal text-muted-foreground mb-4">
+            <FadeIn delay={0.1} className="lg:col-span-6 lg:col-start-7">
+              <p className="font-serif italic text-[15px] text-brand-accent-text mb-4">
                 Your doctor
               </p>
-              <h2 className="font-sans font-semibold text-3xl md:text-4xl text-foreground tracking-tight mb-5">
+              <LineReveal className="text-foreground mb-6" style={{ fontSize: "clamp(1.9rem, 2.8vw, 2.75rem)" }}>
                 Meet Dr Inga
-              </h2>
+              </LineReveal>
               <p className="text-[15px] text-muted-foreground leading-relaxed mb-4 max-w-xl">
                 From skin and intimate health to menopause and longevity, led by Dr Inga Taganova, a
                 GP with a background in gynaecology.
@@ -92,61 +104,66 @@ export default function Home() {
                 She sees every patient herself. Consultations and treatments take place at our new
                 clinic at Belsyre Court, in the centre of Oxford.
               </p>
-              <Link href="/about">
-                <Button
-                  variant="outline"
-                  className="rounded-full border-border bg-white px-7 h-11 text-sm"
-                >
-                  About Dr Inga
-                </Button>
+              <Link href="/about" className="editorial-link text-sm font-medium">
+                About Dr Inga
               </Link>
             </FadeIn>
           </div>
         </div>
       </RevealSection>
 
-      <RevealSection className="py-16 md:py-24 bg-muted/60">
+      {/* Service areas — staggered editorial plates, no cards */}
+      <RevealSection className="section-breath bg-background">
         <div className="container-wide">
-          <FadeIn className="max-w-xl mb-12">
-            <p className="text-[11px] font-medium tracking-normal text-muted-foreground mb-4">
+          <FadeIn className="max-w-2xl mb-14 md:mb-20">
+            <p className="font-serif italic text-[15px] text-brand-accent-text mb-4">
               How we can help
             </p>
-            <h2 className="font-sans font-semibold text-3xl md:text-4xl text-foreground tracking-tight">
+            <LineReveal
+              className="text-foreground"
+              style={{ fontSize: "clamp(1.9rem, 2.8vw, 2.75rem)" }}
+            >
               Start from the change you notice most
-            </h2>
+            </LineReveal>
           </FadeIn>
 
-          <div className="grid md:grid-cols-3 gap-5 md:gap-6">
+          <div className="grid md:grid-cols-3 gap-10 md:gap-8 lg:gap-12">
             {serviceAreas.map((area, i) => {
-              const treatmentLinks = i === 0 ? featuredTreatments.womensHealth : i === 1 ? featuredTreatments.skin : featuredTreatments.body;
+              const treatmentLinks =
+                i === 0
+                  ? featuredTreatments.womensHealth
+                  : i === 1
+                    ? featuredTreatments.skin
+                    : featuredTreatments.body;
               return (
-                <FadeIn key={area.href} delay={i * 0.07}>
-                  <div className="media-rounded bg-card h-full flex flex-col">
-                    <Link
-                      href={area.href}
-                      className="hover-card group block"
-                    >
-                      <ParallaxImage src={area.image} alt="" className="aspect-[4/3]" />
-                      <div className="p-7 md:p-8 pb-4">
-                        <h3 className="font-sans font-semibold text-xl text-primary mb-3 tracking-tight group-hover:text-secondary transition-colors">
-                          {area.title}
-                        </h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-                          {area.body}
-                        </p>
-                        <span className="text-sm font-medium text-primary inline-flex items-center gap-1">
-                          Learn more
-                          <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-                        </span>
-                      </div>
+                <FadeIn
+                  key={area.href}
+                  delay={i * 0.12}
+                  className={i === 1 ? "md:mt-12" : i === 2 ? "md:mt-6" : ""}
+                >
+                  <div className="flex h-full flex-col">
+                    <Link href={area.href} className="group block">
+                      <InkBloom className="media-rounded mb-6">
+                        <ParallaxImage src={area.image} alt="" className="aspect-[4/5]" />
+                      </InkBloom>
+                      <h3
+                        className="text-primary mb-3 tracking-tight"
+                        style={{ fontSize: "clamp(1.35rem, 1.5vw, 1.6rem)" }}
+                      >
+                        {area.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed mb-4 max-w-[36ch]">
+                        {area.body}
+                      </p>
+                      <span className="editorial-link text-sm font-medium">Learn more</span>
                     </Link>
-                    <div className="px-7 md:px-8 pb-7 md:pb-8 border-t border-border/50 pt-4 mt-auto">
-                      <ul className="space-y-2">
+                    <div className="hairline-y mt-6 pt-5">
+                      <ul className="space-y-2.5">
                         {treatmentLinks.map((treatment) => (
                           <li key={treatment.href}>
                             <Link
                               href={treatment.href}
-                              className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                              className="editorial-link text-sm text-muted-foreground"
                             >
                               {treatment.name}
                             </Link>
@@ -168,58 +185,60 @@ export default function Home() {
 
       <ClinicMoveNote />
 
-      {/* Gift vouchers: below hero, quiet mention */}
-      <RevealSection className="py-14 md:py-16 bg-background">
+      {/* Gift vouchers: quiet mention */}
+      <RevealSection className="section-breath bg-background">
         <div className="container-page">
           <FadeIn className="max-w-xl mx-auto text-center">
-            <p className="text-[11px] font-medium tracking-normal text-muted-foreground mb-4">
+            <p className="font-serif italic text-[15px] text-brand-accent-text mb-4">
               For someone you care for
             </p>
-            <h2 className="font-sans font-semibold text-2xl md:text-3xl text-foreground tracking-tight mb-4">
+            <LineReveal
+              className="text-foreground mb-5"
+              style={{ fontSize: "clamp(1.75rem, 2.4vw, 2.5rem)" }}
+            >
               Gift vouchers
-            </h2>
-            <p className="text-[15px] text-muted-foreground leading-relaxed mb-7">
+            </LineReveal>
+            <p className="text-[15px] text-muted-foreground leading-relaxed mb-8">
               A consultation with Dr Inga, or credit towards consultations and treatments at
               The Oxford Wellness Doctor.
             </p>
-            <Link href="/gift-vouchers">
-              <Button
-                variant="outline"
-                className="rounded-full border-border bg-white px-7 h-11 text-sm"
-              >
-                View gift vouchers
-              </Button>
+            <Link href="/gift-vouchers" className="editorial-link text-sm font-medium">
+              View gift vouchers
             </Link>
           </FadeIn>
         </div>
       </RevealSection>
 
-      {/* Final CTA */}
-      <RevealSection className="py-16 md:py-20 bg-primary text-primary-foreground">
+      {/* Final CTA — one navy invitation band */}
+      <RevealSection className="section-breath bg-primary text-primary-foreground">
         <div className="container-page text-center">
           <div className="max-w-2xl mx-auto">
-          <FadeIn>
-            <h2 className="font-sans font-semibold text-3xl md:text-4xl tracking-tight mb-4">
-              When you are ready
-            </h2>
-            <p className="text-primary-foreground/75 text-[15px] mb-8 leading-relaxed">
-              Book a consultation with Dr Inga, or look through treatments and fees first.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link href="/book">
-                <Button
-                  className="rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/90 px-8 h-11 text-sm font-medium"
-                >
-                  Book consultation
-                </Button>
-              </Link>
-              <Link href="/pricing">
-                <Button className="rounded-full bg-transparent border border-white/30 text-white hover:bg-white/10 px-8 h-11 text-sm w-full sm:w-auto">
-                  Prices &amp; booking
-                </Button>
-              </Link>
-            </div>
-          </FadeIn>
+            <FadeIn>
+              <h2
+                className="text-primary-foreground mb-5"
+                style={{ fontSize: "clamp(1.9rem, 2.8vw, 2.75rem)" }}
+              >
+                When you are ready
+              </h2>
+              <p className="text-primary-foreground/75 text-[15px] mb-10 leading-relaxed">
+                Book a consultation with Dr Inga, or look through treatments and fees first.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Link href="/book">
+                  <Button className="rounded-[3px] bg-[#F5ECDC] text-primary hover:bg-[#F5ECDC]/90 px-8 h-11 text-sm font-medium border-0">
+                    Book consultation
+                  </Button>
+                </Link>
+                <Link href="/pricing">
+                  <Button
+                    variant="outline"
+                    className="rounded-[3px] bg-transparent border border-[#F5ECDC]/40 text-[#F5ECDC] hover:bg-[#F5ECDC]/10 px-8 h-11 text-sm w-full sm:w-auto"
+                  >
+                    Prices &amp; booking
+                  </Button>
+                </Link>
+              </div>
+            </FadeIn>
           </div>
         </div>
       </RevealSection>

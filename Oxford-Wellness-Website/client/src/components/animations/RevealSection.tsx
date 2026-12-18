@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { easeReveal, MOTION } from "@/lib/motion";
 
 type RevealSectionProps = {
   children: ReactNode;
@@ -8,8 +9,8 @@ type RevealSectionProps = {
 };
 
 /**
- * Above-the-fold sections stay static (prerender-safe). Below-the-fold can
- * opacity-fade. No translateY: that was a major CLS source on hydrate.
+ * Above-the-fold sections stay static (prerender-safe). Below-the-fold fades
+ * with David Whyte timing. TranslateY only below the fold to avoid CLS.
  */
 export default function RevealSection({ children, className, delay = 0 }: RevealSectionProps) {
   const reduced = useReducedMotion();
@@ -35,10 +36,13 @@ export default function RevealSection({ children, className, delay = 0 }: Reveal
   return (
     <motion.section
       ref={ref}
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, amount: 0.14, margin: "0px 0px -80px 0px" }}
-      transition={{ duration: 0.95, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0, y: MOTION.revealY }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.14, margin: "0px 0px -8% 0px" }}
+      transition={{
+        opacity: { duration: MOTION.opacityDuration, delay, ease: "linear" },
+        y: { duration: MOTION.transformDuration, delay, ease: easeReveal },
+      }}
       className={className}
     >
       {children}

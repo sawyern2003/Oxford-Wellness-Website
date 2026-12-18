@@ -226,11 +226,11 @@ export default function TreatmentPageTemplate({ data }: { data: TreatmentPageDat
 
   return (
     <div className="min-h-screen bg-background pt-28">
-      <header className="container-page pb-12 md:pb-16">
-        <nav aria-label="Breadcrumb" className="mb-5 text-sm text-muted-foreground">
+      <header className="container-page pb-16 md:pb-24">
+        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
           <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
             <li>
-              <Link href="/treatments" className="hover:text-primary">
+              <Link href="/treatments" className="editorial-link">
                 Treatments
               </Link>
             </li>
@@ -238,7 +238,7 @@ export default function TreatmentPageTemplate({ data }: { data: TreatmentPageDat
               <>
                 <li aria-hidden="true">/</li>
                 <li>
-                  <Link href={`/treatments/${category.slug}`} className="hover:text-primary">
+                  <Link href={`/treatments/${category.slug}`} className="editorial-link">
                     {category.name}
                   </Link>
                 </li>
@@ -249,15 +249,25 @@ export default function TreatmentPageTemplate({ data }: { data: TreatmentPageDat
           </ol>
         </nav>
 
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className={catalogCard?.image ? "lg:col-span-5" : "lg:col-span-8"}>
-            <h1 className="mb-5 text-4xl text-foreground md:text-5xl">{treatmentName}</h1>
-            <p className="mb-6 max-w-[52ch] text-[15px] leading-relaxed text-muted-foreground">
+            <h1
+              className="mb-6 text-foreground"
+              style={{ fontSize: "clamp(2.35rem, 4vw, 3.75rem)", lineHeight: 1.1 }}
+            >
+              {treatmentName}
+            </h1>
+            <p className="mb-8 max-w-[52ch] text-[15px] leading-relaxed text-muted-foreground">
               {summary}
             </p>
 
-            <div className="mb-8 border-t border-border pt-5">
-              <p className="text-2xl text-primary md:text-3xl">{heroPrice}</p>
+            <div className="mb-8 hairline-y pt-5">
+              <p
+                className="text-primary"
+                style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(1.75rem, 2.4vw, 2.5rem)" }}
+              >
+                {heroPrice}
+              </p>
               {heroPriceLabel ? (
                 <p className="mt-1 text-sm text-muted-foreground">{heroPriceLabel}</p>
               ) : null}
@@ -265,13 +275,13 @@ export default function TreatmentPageTemplate({ data }: { data: TreatmentPageDat
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <Link href={bookingHref}>
-                <Button className="h-11 w-full rounded-full bg-secondary px-7 text-sm font-medium text-secondary-foreground hover:bg-secondary/90 sm:w-auto">
+                <Button className="h-11 w-full rounded-[3px] bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:w-auto">
                   Book a consultation
                 </Button>
               </Link>
               <a
                 href={whatsappUrl}
-                className="js-whatsapp-cta text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+                className="js-whatsapp-cta editorial-link text-sm font-medium"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -282,7 +292,10 @@ export default function TreatmentPageTemplate({ data }: { data: TreatmentPageDat
 
           {catalogCard?.image ? (
             <div className="lg:col-span-7">
-              <div className="overflow-hidden bg-muted" style={{ aspectRatio: "4 / 5", minHeight: 280 }}>
+              <div
+                className="media-rounded overflow-hidden bg-muted"
+                style={{ aspectRatio: "4 / 5", minHeight: 280 }}
+              >
                 <img
                   src={catalogCard.image}
                   alt={catalogCard.imageAlt || treatmentName}
@@ -471,21 +484,21 @@ export default function TreatmentPageTemplate({ data }: { data: TreatmentPageDat
         </section>
       )}
 
-      <section className="border-t border-border/60 bg-muted/40 py-14 md:py-20">
+      <section className="border-t border-border/60 bg-primary py-16 md:py-24 text-primary-foreground">
         <div className="container-page max-w-xl">
-          <h2 className="text-2xl text-foreground md:text-3xl">Book with Dr Inga</h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+          <h2 className="text-2xl text-primary-foreground md:text-3xl">Book with Dr Inga</h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-primary-foreground/75">
             Doctor-led care at Belsyre Court, 57 Woodstock Road, Oxford OX2 6HJ.
           </p>
-          <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
             <Link href={bookingHref}>
-              <Button className="h-11 w-full rounded-full bg-secondary px-7 text-sm font-medium text-secondary-foreground hover:bg-secondary/90 sm:w-auto">
+              <Button className="h-11 w-full rounded-[3px] bg-[#F5ECDC] px-7 text-sm font-medium text-primary hover:bg-[#F5ECDC]/90 sm:w-auto border-0">
                 Book a consultation
               </Button>
             </Link>
             <a
               href={whatsappUrl}
-              className="js-whatsapp-cta text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+              className="js-whatsapp-cta text-sm font-medium text-[#F5ECDC] underline decoration-[#F5ECDC]/40 underline-offset-4 hover:decoration-[#F5ECDC]"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -493,7 +506,7 @@ export default function TreatmentPageTemplate({ data }: { data: TreatmentPageDat
             </a>
             <a
               href="tel:+447739309380"
-              className="js-call-cta text-sm font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary"
+              className="js-call-cta text-sm font-medium text-[#F5ECDC] underline decoration-[#F5ECDC]/40 underline-offset-4 hover:decoration-[#F5ECDC]"
             >
               07739 309380
             </a>

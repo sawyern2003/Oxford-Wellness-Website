@@ -30,7 +30,8 @@ export default function TypewriterPhrase({ phrases, className }: TypewriterPhras
     const current = phrases[index] ?? "";
     const atFull = text === current;
 
-    const delay = atFull ? 1700 : 72;
+    // Slower, calmer cadence (David Whyte unhurried feel).
+    const delay = atFull ? 2400 : 95;
 
     const timer = window.setTimeout(() => {
       if (atFull) {

@@ -92,16 +92,21 @@
 */
 :is(h1, h2, h3) {
   font-family: var(--font-serif) !important;
-  font-weight: 500 !important;
-  letter-spacing: -0.015em;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em;
   text-transform: none;
 }
 
 :is(h1) {
+  line-height: 1.1;
+}
+
+:is(h2) {
   line-height: 1.18;
 }
 
-:is(h2, h3) {
+:is(h3) {
+  font-weight: 500 !important;
   line-height: 1.25;
 }
 
@@ -130,17 +135,157 @@
 }
 
 /*
-  Soft corners for content photos and media cards (listicle / Grüns-style).
+  Editorial plates: near-sharp corners (references use square plates).
+  Soft 4px keeps a touch of warmth without card-like rounding.
   Do not apply to logos, icons, or the supplier marquee.
 */
 .media-rounded {
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 4px;
 }
 
 @media (min-width: 768px) {
   .media-rounded {
-    border-radius: 18px;
+    border-radius: 4px;
+  }
+}
+
+/* Hairline divider — navy at ~14% opacity */
+.hairline {
+  border-color: hsl(215 35% 25% / 0.14);
+}
+
+.hairline-y {
+  border-top: 1px solid hsl(215 35% 25% / 0.14);
+}
+
+/* Editorial text link: underline draws in from the left on hover */
+.editorial-link {
+  position: relative;
+  display: inline-block;
+  color: hsl(var(--primary));
+  text-decoration: none;
+  padding-bottom: 3px;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .editorial-link:hover::after,
+  .editorial-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-link::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+}
+
+/* Watercolour ink-bloom mask (used by InkBloom) */
+.ink-bloom {
+  -webkit-mask-image: radial-gradient(
+    circle at 42% 48%,
+    #000 0%,
+    #000 6%,
+    transparent 22%
+  );
+  mask-image: radial-gradient(
+    circle at 42% 48%,
+    #000 0%,
+    #000 6%,
+    transparent 22%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  transition:
+    mask-image 2.3s ease-in-out,
+    -webkit-mask-image 2.3s ease-in-out;
+}
+
+.ink-bloom--revealed {
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    #000 0%,
+    #000 68%,
+    transparent 92%
+  );
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    #000 0%,
+    #000 68%,
+    transparent 92%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-bloom,
+  .ink-bloom--revealed {
+    -webkit-mask-image: none;
+    mask-image: none;
+    transition: none;
+  }
+}
+
+/* Optional hero "Scroll to explore" underline sweep */
+.scroll-cue__line {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: 8px;
+  background: hsl(215 35% 25% / 0.35);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-cue__line {
+    animation: scroll-cue-sweep 3s cubic-bezier(0.73, 0, 0, 1) infinite;
+  }
+}
+
+@keyframes scroll-cue-sweep {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  45% {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+  55% {
+    transform: scaleX(1);
+    transform-origin: right center;
+  }
+  100% {
+    transform: scaleX(0);
+    transform-origin: right center;
+  }
+}
+
+/* Section breathing room (editorial rhythm) */
+.section-breath {
+  padding-block: 4.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-breath {
+    padding-block: 7.5rem;
   }
 }
 
@@ -182,7 +327,8 @@
   --input: 35 18% 86%;
   --ring: 211 44% 65%;
 
-  --radius: 1rem;
+  /* Soft editorial corners (2–4px on buttons/plates), not pill-like */
+  --radius: 0.25rem;
 }
 
 /*
@@ -308,8 +454,12 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
     font-weight: 400;
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: 15.5px;
+    line-height: 1.7;
+  }
+
+  .lenis {
+    overscroll-behavior-y: none;
   }
   button,
   [role="button"] {
@@ -386,17 +536,14 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Editorial plates: almost no lift — calm, not card-like */
   .hover-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 22px 44px -22px hsl(215 35% 25% / 0.16);
-  }
-
-  .theme-pain .hover-card:hover {
-    box-shadow: 0 22px 44px -22px hsl(355 38% 26% / 0.2);
-  }
-
-  button.rounded-full:hover {
     transform: translateY(-2px);
+  }
+
+  button.rounded-\[3px\]:hover,
+  button.rounded-sm:hover {
+    transform: none;
   }
 }
 

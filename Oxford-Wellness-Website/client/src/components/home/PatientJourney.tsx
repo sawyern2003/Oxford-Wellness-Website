@@ -153,8 +153,8 @@ function JourneyStep({
             onLeft ? "@[920px]:text-right" : "@[920px]:order-2"
           )}
         >
-          <h3 className="font-sans font-semibold text-xl md:text-2xl text-foreground tracking-tight leading-snug mb-2">
-            <span className={cn("transition-colors duration-500", lit ? "text-primary" : "text-muted-foreground")}>
+          <h3 className="text-xl md:text-2xl text-foreground tracking-tight leading-snug mb-2">
+            <span className={cn("mr-2 transition-colors duration-700", lit ? "text-primary" : "text-muted-foreground")}>
               {String(index + 1).padStart(2, "0")}
             </span>
             {title}
@@ -163,7 +163,8 @@ function JourneyStep({
         </div>
         <picture
           className={cn(
-            "order-2 mt-5 shrink-0 @[920px]:mt-0",
+            "order-2 mt-5 shrink-0 ink-bloom @[920px]:mt-0",
+            lit && "ink-bloom--revealed",
             onLeft ? "" : "@[920px]:order-1",
             width,
             nudge
@@ -178,7 +179,10 @@ function JourneyStep({
             height={image.height}
             loading="lazy"
             decoding="async"
-            className="h-auto w-full max-w-full object-contain"
+            className={cn(
+              "h-auto w-full max-w-full object-contain transition-transform duration-[3.6s] ease-[cubic-bezier(0.14,1,0.34,1)]",
+              lit ? "scale-100" : "scale-[1.06]",
+            )}
           />
         </picture>
       </div>
@@ -212,19 +216,23 @@ export default function PatientJourney() {
     target: listRef,
     offset: ["start 0.78", "end 0.42"],
   });
-  const drawn = useSpring(scrollYProgress, { stiffness: 140, damping: 32, mass: 0.35, restDelta: 0.001 });
+  // Slower spring ≈ David Whyte scene lag (lerp ~0.07)
+  const drawn = useSpring(scrollYProgress, { stiffness: 55, damping: 28, mass: 0.7, restDelta: 0.001 });
   const lineClip = useTransform(drawn, (value) => `inset(0px 0px ${(1 - value) * 100}% 0px)`);
 
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="section-breath bg-background">
       <div className="container-wide">
-        <div className="max-w-xl mb-14 md:mb-28">
-          <h2 className="font-sans font-semibold text-3xl md:text-4xl text-foreground tracking-tight">
-            From first enquiry
-          </h2>
-          <p className="mt-3 text-lg md:text-xl text-muted-foreground tracking-tight">
+        <div className="max-w-xl mb-16 md:mb-32">
+          <p className="font-serif italic text-[15px] text-brand-accent-text mb-4">
             Your care, your starting point
           </p>
+          <h2
+            className="text-foreground tracking-tight"
+            style={{ fontSize: "clamp(1.9rem, 2.8vw, 2.75rem)" }}
+          >
+            From first enquiry
+          </h2>
         </div>
 
         <div className="@container">

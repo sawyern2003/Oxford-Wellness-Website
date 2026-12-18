@@ -272,7 +272,7 @@ export default function TreatmentLandingPage({ data }: { data: TreatmentLandingP
                 className="js-book-cta"
                 data-treatment={data.slug}
               >
-                <Button className="h-11 w-full rounded-full bg-secondary px-7 text-sm font-medium text-secondary-foreground hover:bg-secondary/90 sm:w-auto">
+                <Button className="h-11 w-full rounded-[3px] bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:w-auto">
                   Book a consultation
                 </Button>
               </a>
@@ -414,7 +414,7 @@ export default function TreatmentLandingPage({ data }: { data: TreatmentLandingP
               className="js-book-cta"
               data-treatment={data.slug}
             >
-              <Button className="h-11 w-full rounded-full bg-secondary px-7 text-sm font-medium text-secondary-foreground hover:bg-secondary/90 sm:w-auto">
+              <Button className="h-11 w-full rounded-[3px] bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:w-auto">
                 Book a consultation
               </Button>
             </a>

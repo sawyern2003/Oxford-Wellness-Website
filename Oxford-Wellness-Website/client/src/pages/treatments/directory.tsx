@@ -287,7 +287,7 @@ export default function TreatmentsDirectory() {
             </p>
           </div>
           <Link href="/book" className="shrink-0">
-            <Button className="h-11 rounded-full bg-secondary px-7 text-sm font-medium text-secondary-foreground hover:bg-secondary/90">
+            <Button className="h-11 rounded-[3px] bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90">
               Book a consultation
             </Button>
           </Link>

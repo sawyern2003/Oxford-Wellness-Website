@@ -28,7 +28,7 @@ export default function FloatingButtons() {
     <a
       href={bookHref}
       aria-label="Book a consultation"
-      className="js-book-cta fixed bottom-6 right-6 z-50 hidden items-center rounded-full bg-secondary px-5 py-3 text-sm font-medium text-secondary-foreground shadow-sm transition-colors hover:bg-secondary/90 md:inline-flex"
+      className="js-book-cta fixed bottom-6 right-6 z-50 hidden items-center rounded-[3px] bg-primary px-5 py-3 text-sm font-medium text-primary-foreground shadow-none transition-colors duration-500 hover:bg-primary/90 md:inline-flex"
     >
       Book
     </a>

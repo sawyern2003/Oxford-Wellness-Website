@@ -22,7 +22,7 @@ export default function PainDoctorBanner() {
                 Chronic pain care with Dr Richard Sawyer, Consultant in Anaesthesia and Pain Medicine, a separate specialist service, in the same Oxford building.
               </p>
               <Link href="/oxford-pain-doctor">
-                <Button className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 px-8 h-11 text-sm font-medium">
+                <Button className="rounded-[3px] bg-primary text-primary-foreground hover:bg-primary/90 px-8 h-11 text-sm font-medium">
                   Chronic pain clinic
                 </Button>
               </Link>

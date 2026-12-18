@@ -25,10 +25,13 @@ export default function Pricing() {
       <div className="container-page pt-28 pb-12">
         <FadeIn>
           <div className="max-w-3xl">
-            <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+            <p className="mb-4 font-serif italic text-[15px] text-brand-accent-text">
               Fees
             </p>
-            <h1 className="mb-4 text-4xl text-foreground tracking-tight md:text-5xl">
+            <h1
+              className="mb-4 text-foreground tracking-tight"
+              style={{ fontSize: "clamp(2.35rem, 4vw, 3.75rem)", lineHeight: 1.1 }}
+            >
               Prices &amp; Booking
             </h1>
             <p className="max-w-xl text-[15px] leading-relaxed text-muted-foreground">
@@ -51,7 +54,7 @@ export default function Pricing() {
                     {CATEGORY_LABELS[category]}
                   </h2>
                   <Link href={CATEGORY_BOOKING_HREF[category] ?? items[0].bookingUrl}>
-                    <Button className="h-9 rounded-full bg-secondary px-5 text-sm font-medium text-secondary-foreground hover:bg-secondary/90">
+                    <Button className="h-9 rounded-[3px] bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90">
                       Book
                     </Button>
                   </Link>
@@ -77,7 +80,10 @@ export default function Pricing() {
                           <p className="mt-0.5 text-xs text-muted-foreground">{item.areaOrVolume}</p>
                         ) : null}
                       </div>
-                      <span className="ml-4 whitespace-nowrap text-[15px] tabular-nums text-foreground">
+                      <span
+                        className="ml-4 whitespace-nowrap tabular-nums text-foreground"
+                        style={{ fontFamily: "var(--font-serif)", fontSize: "1.15rem" }}
+                      >
                         {publicPrice(item)}
                       </span>
                     </div>
@@ -95,7 +101,7 @@ export default function Pricing() {
             booking page.
           </p>
           <Link href="/book">
-            <Button className="h-11 rounded-full bg-secondary px-8 text-sm font-medium text-secondary-foreground hover:bg-secondary/90">
+            <Button className="h-11 rounded-[3px] bg-primary px-8 text-sm font-medium text-primary-foreground hover:bg-primary/90">
               Book a consultation
             </Button>
           </Link>

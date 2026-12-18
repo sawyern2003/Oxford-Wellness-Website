@@ -145,9 +145,9 @@ export default function Navbar() {
         : "text-[#F5ECDC]/90 hover:text-[#F5ECDC] hover:border-[#7EA4CD]",
     );
 
-  // Single focusable pill link (no nested <button>).
+  // Single focusable editorial rectangle (no nested <button>).
   const bookPillClass = cn(
-    "inline-flex items-center justify-center rounded-full h-9 font-medium whitespace-nowrap transition-colors",
+    "inline-flex items-center justify-center rounded-[3px] h-9 px-4 font-medium whitespace-nowrap transition-colors duration-500",
     menuChrome
       ? cn("bg-[#293C56] text-[#F5ECDC] hover:bg-[#293C56]/90", creamFocus)
       : cn("bg-[#F5ECDC] text-[#293C56] hover:bg-[#F5ECDC]/90", navyFocus),
@@ -200,10 +200,13 @@ export default function Navbar() {
       ref={headerRef}
       className={cn(
         // Constant py-4 — matches hero inset, no padding jump on scroll.
-        "fixed top-0 w-full z-50 py-4 transition-shadow duration-300 motion-reduce:transition-none",
+        "fixed top-0 w-full z-50 py-4 transition-[box-shadow,border-color] duration-500 motion-reduce:transition-none",
         menuChrome
           ? "bg-[#F5ECDC] text-[#293C56] border-b border-border/80"
-          : cn("bg-[#293C56] text-[#F5ECDC]", scrolled && "shadow-sm"),
+          : cn(
+              "bg-[#293C56] text-[#F5ECDC]",
+              scrolled && "border-b border-[#F5ECDC]/15 shadow-none",
+            ),
       )}
     >
       {/* Full-bleed row: same horizontal padding as homepage hero copy. */}
