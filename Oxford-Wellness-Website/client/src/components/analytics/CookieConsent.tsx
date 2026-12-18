@@ -11,11 +11,11 @@ import {
 import { dispatchCookieBannerChange } from "@/lib/consent";
 import { googleAdsConfigured, initGoogleAds } from "@/lib/googleAds";
 
+/**
+ * Quiet bottom-right paper card (never a heavy full-width bar over the hero).
+ */
 export default function CookieConsent() {
   const [location] = useLocation();
-  // Start closed on SSR + first client paint so hydrateRoot matches prerendered
-  // HTML (localStorage is unavailable during prerender). Open after mount when
-  // the visitor has not chosen yet.
   const [choice, setChoice] = useState<AnalyticsConsent | null>(null);
   const [open, setOpen] = useState(false);
 
@@ -35,7 +35,6 @@ export default function CookieConsent() {
     return () => window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, show);
   }, []);
 
-  // Keep sticky CTAs in sync (including first paint for first-time visitors).
   useEffect(() => {
     dispatchCookieBannerChange(open);
   }, [open]);
@@ -58,34 +57,32 @@ export default function CookieConsent() {
     <div
       role="region"
       aria-label="Cookie choices"
-      className="fixed inset-x-0 bottom-0 z-[60] border-t border-border/70 bg-background/95 backdrop-blur-sm"
+      className="fixed bottom-4 right-4 z-[60] max-w-[min(20rem,calc(100vw-2rem))] border border-[rgba(41,60,86,0.12)] bg-[#F5ECDC]/95 p-4 shadow-none backdrop-blur-md md:bottom-6 md:right-6"
     >
-      <div className="container-page flex flex-row flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2 md:flex-nowrap md:py-2.5">
-        <p className="min-w-0 flex-1 text-[11px] leading-snug text-muted-foreground md:truncate md:text-xs md:leading-none">
-          Cookies for analytics and measuring bookings stay off unless you accept them.{" "}
-          <Link
-            href="/cookie-policy"
-            className="text-primary underline decoration-primary/30 underline-offset-2 hover:text-secondary"
-          >
-            Cookie policy
-          </Link>
-        </p>
-        <div className="flex shrink-0 gap-2">
-          <button
-            type="button"
-            className="h-8 rounded-full border border-border bg-white px-3 text-[11px] font-medium text-foreground hover:text-primary md:h-8 md:px-3.5 md:text-xs"
-            onClick={() => choose("rejected")}
-          >
-            Reject
-          </button>
-          <button
-            type="button"
-            className="h-8 rounded-full bg-secondary px-3 text-[11px] font-medium text-secondary-foreground hover:bg-secondary/90 md:h-8 md:px-3.5 md:text-xs"
-            onClick={() => choose("accepted")}
-          >
-            Accept
-          </button>
-        </div>
+      <p className="mb-3 text-[11px] leading-snug text-muted-foreground md:text-xs">
+        Cookies for analytics and measuring bookings stay off unless you accept them.{" "}
+        <Link
+          href="/cookie-policy"
+          className="text-primary underline decoration-primary/30 underline-offset-2 hover:text-secondary"
+        >
+          Cookie policy
+        </Link>
+      </p>
+      <div className="flex gap-2">
+        <button
+          type="button"
+          className="h-8 border border-[rgba(41,60,86,0.25)] bg-transparent px-3 text-[11px] font-medium text-foreground hover:border-[#293C56] md:text-xs"
+          onClick={() => choose("rejected")}
+        >
+          Reject
+        </button>
+        <button
+          type="button"
+          className="h-8 bg-[#293C56] px-3 text-[11px] font-medium text-[#F5ECDC] hover:bg-[#293C56]/90 md:text-xs"
+          onClick={() => choose("accepted")}
+        >
+          Accept
+        </button>
       </div>
     </div>
   );

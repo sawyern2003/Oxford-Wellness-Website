@@ -74,11 +74,11 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-background border-t border-border">
-      <div className="container-page py-14">
-        <div className="grid grid-cols-2 gap-10 mb-12 md:grid-cols-6">
+    <footer className="border-t border-[rgba(41,60,86,0.12)] bg-[#F5ECDC]">
+      <div className="container-page py-20 md:py-28">
+        <div className="mb-16 grid grid-cols-2 gap-10 md:mb-20 md:grid-cols-6 md:gap-12">
           <div className="col-span-2">
-            <Link href="/" className="mb-3 inline-block" aria-label="The Oxford Wellness Doctor">
+            <Link href="/" className="mb-4 inline-block" aria-label="The Oxford Wellness Doctor">
               <img
                 src="/brand/lockup.svg"
                 alt="The Oxford Wellness Doctor"
@@ -88,8 +88,8 @@ export default function Footer() {
                 decoding="async"
               />
             </Link>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-[16rem]">
-              Private midlife care with Dr Inga Taganova — skin, body confidence and intimate wellness in Oxford.
+            <p className="max-w-[16rem] text-sm leading-relaxed text-muted-foreground">
+              Private midlife care with Dr Inga Taganova: skin, body confidence and intimate wellness in Oxford.
             </p>
           </div>
           <div>

@@ -599,7 +599,7 @@
   }
 }
 
-/* Desktop cursor: a solid dot that opens to a soft ring over links and buttons */
+/* David Whyte ring cursor: 26px hairline + 4px ink dot */
 html.has-custom-cursor,
 html.has-custom-cursor * {
   cursor: none !important;
@@ -609,60 +609,164 @@ html.has-custom-cursor :is(input:not([type="checkbox"]):not([type="radio"]):not(
   cursor: text !important;
 }
 
-.custom-cursor {
+.dw-cursor {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   z-index: 10000;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.25s ease;
 }
 
-.custom-cursor[data-visible] {
+.dw-cursor[data-visible] {
   opacity: 1;
 }
 
-.custom-cursor span {
-  position: absolute;
-  top: -20px;
-  left: -20px;
-  width: 40px;
-  height: 40px;
+.dw-cursor__ring,
+.dw-cursor__dot,
+.dw-cursor__label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.dw-cursor__ring {
+  width: 26px;
+  height: 26px;
   border-radius: 9999px;
-  background: hsl(var(--primary));
-  border: 1px solid hsl(var(--primary) / 0);
-  box-shadow: 0 0 0 1.5px hsl(0 0% 100% / 0.85);
-  transform: scale(0.25);
+  border: 1px solid rgba(41, 60, 86, 0.55);
+  background: transparent;
   transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    width 0.55s cubic-bezier(0.19, 1, 0.22, 1),
+    height 0.55s cubic-bezier(0.19, 1, 0.22, 1),
+    background-color 0.45s ease,
+    border-color 0.45s ease;
 }
 
-.custom-cursor[data-state="hover"] span {
-  transform: scale(1);
-  background: hsl(var(--primary) / 0.08);
-  border-color: hsl(var(--primary) / 0.45);
-  box-shadow: none;
+.dw-cursor__dot {
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 9999px;
+  background: rgba(41, 60, 86, 0.85);
+  transition: opacity 0.35s ease, background-color 0.45s ease;
 }
 
-.custom-cursor[data-state="text"] span {
-  transform: scale(0);
+.dw-cursor__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 11px;
+  color: #293c56;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
 }
 
-.custom-cursor[data-pressed] span {
-  transform: scale(0.2);
+.dw-cursor[data-theme="dark"] .dw-cursor__ring {
+  border-color: rgba(245, 236, 220, 0.65);
 }
 
-.custom-cursor[data-state="hover"][data-pressed] span {
-  transform: scale(0.85);
+.dw-cursor[data-theme="dark"] .dw-cursor__dot {
+  background: rgba(245, 236, 220, 0.9);
+}
+
+.dw-cursor[data-theme="dark"] .dw-cursor__label {
+  color: #f5ecdc;
+}
+
+.dw-cursor[data-state="hover"] .dw-cursor__ring {
+  width: 48px;
+  height: 48px;
+  background: rgba(126, 164, 205, 0.14);
+  border-color: rgba(41, 60, 86, 0.35);
+}
+
+.dw-cursor[data-state="hover"] .dw-cursor__dot {
+  opacity: 0;
+}
+
+.dw-cursor[data-state="media"] .dw-cursor__ring {
+  width: 64px;
+  height: 64px;
+  background: rgba(126, 164, 205, 0.12);
+  border-color: rgba(41, 60, 86, 0.28);
+}
+
+.dw-cursor[data-state="media"] .dw-cursor__dot {
+  opacity: 0;
+}
+
+.dw-cursor[data-state="media"] .dw-cursor__label {
+  opacity: 1;
+}
+
+.dw-cursor[data-state="text"] .dw-cursor__ring {
+  width: 2px;
+  height: 22px;
+  border-radius: 1px;
+  border-width: 0;
+  background: rgba(41, 60, 86, 0.55);
+}
+
+.dw-cursor[data-state="text"] .dw-cursor__dot {
+  opacity: 0;
+}
+
+.dw-cursor[data-pressed] .dw-cursor__ring {
+  width: 22px;
+  height: 22px;
+}
+
+.editorial-chapter {
+  padding-block: clamp(5.5rem, 12vw, 11rem);
+}
+
+.paper-linen {
+  background-color: #faf6ee;
+}
+
+.paper-cream {
+  background-color: #f5ecdc;
+}
+
+.wash-mist {
+  position: absolute;
+  inset: -10% -5%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 40% at 18% 30%, rgba(126, 164, 205, 0.14), transparent 70%),
+    radial-gradient(ellipse 45% 35% at 82% 62%, rgba(41, 60, 86, 0.06), transparent 72%),
+    radial-gradient(ellipse 40% 30% at 55% 15%, rgba(245, 220, 180, 0.18), transparent 65%);
+  animation: wash-drift 28s ease-in-out infinite alternate;
+}
+
+@keyframes wash-drift {
+  from {
+    transform: translate3d(-1.5%, 0.8%, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(1.8%, -1.2%, 0) scale(1.06);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .custom-cursor span {
-    transition: none;
+  .wash-mist {
+    animation: none;
+  }
+
+  .dw-cursor {
+    display: none !important;
+  }
+
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: auto !important;
   }
 }
 

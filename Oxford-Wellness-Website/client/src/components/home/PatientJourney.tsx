@@ -221,15 +221,15 @@ export default function PatientJourney() {
   const lineClip = useTransform(drawn, (value) => `inset(0px 0px ${(1 - value) * 100}% 0px)`);
 
   return (
-    <section className="section-breath bg-background">
+    <section className="editorial-chapter paper-linen">
       <div className="container-wide">
-        <div className="max-w-xl mb-16 md:mb-32">
-          <p className="font-serif italic text-[15px] text-brand-accent-text mb-4">
+        <div className="mb-16 max-w-xl md:mb-32">
+          <p className="mb-4 font-serif italic text-[15px] text-brand-accent-text">
             Your care, your starting point
           </p>
           <h2
-            className="text-foreground tracking-tight"
-            style={{ fontSize: "clamp(1.9rem, 2.8vw, 2.75rem)" }}
+            className="tracking-tight text-primary"
+            style={{ fontSize: "clamp(2.25rem, 4vw, 3.5rem)", lineHeight: 1.1 }}
           >
             From first enquiry
           </h2>
