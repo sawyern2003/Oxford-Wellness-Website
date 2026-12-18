@@ -93,14 +93,14 @@ export default function ConditionGroupHub({ group: groupProp }: { group?: string
         </div>
       </section>
 
-      <section className="border-t border-border/50 py-14 md:py-20">
+      <section className="border-t border-border/50 bg-muted/40 py-14 md:py-20">
         <div className="container-page max-w-xl">
           <h2 className="text-2xl text-foreground md:text-3xl">Book a consultation</h2>
           <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
             Prefer to talk it through first? Book with Dr Inga Taganova, GP.
           </p>
           <Link href="/book" className="mt-6 inline-block">
-            <Button className="h-11 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+            <Button className="h-11 rounded-full bg-secondary px-7 text-sm font-medium text-secondary-foreground hover:bg-secondary/90">
               Book a consultation
             </Button>
           </Link>

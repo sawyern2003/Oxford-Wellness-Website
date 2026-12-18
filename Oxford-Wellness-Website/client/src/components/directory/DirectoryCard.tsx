@@ -23,7 +23,7 @@ export default function DirectoryCard({ card, className }: DirectoryCardProps) {
   return (
     <Link href={card.href} className={cn("group block", className)}>
       <div
-        className="media-rounded relative w-full bg-[#F5ECDC]"
+        className="relative w-full overflow-hidden bg-muted"
         style={{ aspectRatio: "3 / 4", minHeight: 220 }}
       >
         {card.image ? (
@@ -34,10 +34,10 @@ export default function DirectoryCard({ card, className }: DirectoryCardProps) {
             height={card.imageHeight ?? 800}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
           />
         ) : (
-          <div className="h-full w-full bg-[#F5ECDC]" aria-hidden="true" />
+          <div className="h-full w-full bg-muted" aria-hidden="true" />
         )}
       </div>
       <div className="mt-4 space-y-2">

@@ -1,15 +1,10 @@
 import { Link, useLocation } from "wouter";
-import DirectoryCard from "@/components/directory/DirectoryCard";
 import { concernsForPath } from "@/data/treatmentConcerns";
-import {
-  conditionCatalogCards,
-  conditionOneLiner,
-  getCondition,
-} from "@/data/conditions";
+import { conditionOneLiner, getCondition } from "@/data/conditions";
 
 /**
  * Cross-link module for treatment / consultation pages.
- * Uses the same DirectoryCard style as the conditions directory.
+ * Editorial link list — not a card grid.
  */
 export default function ConcernsThisMayHelp({ path }: { path?: string }) {
   const [location] = useLocation();
@@ -17,39 +12,34 @@ export default function ConcernsThisMayHelp({ path }: { path?: string }) {
 
   if (!concerns.length) return null;
 
-  const artByHref = new Map(conditionCatalogCards().map((c) => [c.href, c]));
-
   return (
-    <section className="border-t border-border/40 bg-[#F5ECDC]/40 py-12 md:py-16">
-      <div className="container-page">
-        <h2 className="mb-3 font-sans text-2xl font-medium tracking-[-0.02em] text-foreground md:text-3xl">
-          Concerns this may help
-        </h2>
+    <section className="border-t border-border/60 py-12 md:py-16">
+      <div className="container-page max-w-3xl">
+        <h2 className="mb-3 text-2xl text-foreground md:text-3xl">Concerns this may help</h2>
         <p className="mb-8 max-w-[52ch] text-[15px] leading-relaxed text-muted-foreground">
           Related conditions people often discuss in a consultation with Dr Inga Taganova, GP.
         </p>
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="divide-y divide-border border-t border-border">
           {concerns.map((item) => {
             const slug = item.href.split("/").filter(Boolean).pop() ?? "";
             const full = getCondition(slug);
-            const art = artByHref.get(item.href);
+            const note = full ? conditionOneLiner(full) : null;
             return (
-              <DirectoryCard
-                key={item.href}
-                card={{
-                  name: item.name,
-                  href: item.href,
-                  description: full ? conditionOneLiner(full) : "Read more about this concern.",
-                  image: art?.image ?? full?.cardImage,
-                  imageAlt: art?.imageAlt ?? full?.cardAlt,
-                  imageWidth: art?.imageWidth ?? full?.cardWidth,
-                  imageHeight: art?.imageHeight ?? full?.cardHeight,
-                  ctaLabel: "Read more",
-                }}
-              />
+              <li key={item.href}>
+                <Link href={item.href} className="group block py-4">
+                  <span className="text-[15px] text-foreground transition-colors group-hover:text-primary">
+                    {item.name}
+                  </span>
+                  {note ? (
+                    <span className="mt-1 block text-sm leading-relaxed text-muted-foreground line-clamp-2">
+                      {note}
+                    </span>
+                  ) : null}
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
         <p className="mt-8">
           <Link
             href="/conditions"
