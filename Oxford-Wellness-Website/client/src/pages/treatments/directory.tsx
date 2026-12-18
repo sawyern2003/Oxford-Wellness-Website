@@ -276,7 +276,7 @@ export default function TreatmentsDirectory() {
         </div>
       </section>
 
-      <section className="border-t border-border/50 bg-[#F5ECDC]/35 py-14 md:py-20">
+      <section className="border-t border-border/50 bg-muted/40 py-14 md:py-20">
         <div className="container-page flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
             <h2 className="text-2xl text-foreground md:text-3xl">
@@ -287,7 +287,7 @@ export default function TreatmentsDirectory() {
             </p>
           </div>
           <Link href="/book" className="shrink-0">
-            <Button className="h-11 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+            <Button className="h-11 rounded-full bg-secondary px-7 text-sm font-medium text-secondary-foreground hover:bg-secondary/90">
               Book a consultation
             </Button>
           </Link>

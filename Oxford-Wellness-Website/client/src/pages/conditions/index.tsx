@@ -115,19 +115,20 @@ export default function ConditionsDirectory() {
         />
 
         {jumpConditions.length ? (
-          <div className="mt-6">
-            <p className="mb-3 text-sm text-muted-foreground">Jump to</p>
-            <div className="flex flex-wrap gap-2">
+          <div className="mt-8 border-t border-border/60 pt-6">
+            <p className="mb-3 text-sm text-muted-foreground">Common starting points</p>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {jumpConditions.map((condition) => (
-                <Link
-                  key={condition.slug}
-                  href={conditionPath(condition)}
-                  className="rounded-full border border-border/70 bg-card/60 px-3.5 py-1.5 text-sm text-foreground transition-colors hover:border-primary/40 hover:text-primary"
-                >
-                  {condition.name}
-                </Link>
+                <li key={condition.slug}>
+                  <Link
+                    href={conditionPath(condition)}
+                    className="text-sm text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary/40"
+                  >
+                    {condition.name}
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         ) : null}
       </header>
@@ -187,7 +188,7 @@ export default function ConditionsDirectory() {
         )}
       </div>
 
-      <section className="border-t border-border/50 py-14 md:py-20">
+      <section className="border-t border-border/50 bg-muted/40 py-14 md:py-20">
         <div className="container-page max-w-xl">
           <h2 className="text-2xl text-foreground md:text-3xl">Not sure which fits?</h2>
           <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
@@ -195,7 +196,7 @@ export default function ConditionsDirectory() {
             book.
           </p>
           <Link href="/book" className="mt-6 inline-block">
-            <Button className="h-11 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90">
+            <Button className="h-11 rounded-full bg-secondary px-7 text-sm font-medium text-secondary-foreground hover:bg-secondary/90">
               Book a consultation
             </Button>
           </Link>
