@@ -1,21 +1,19 @@
-import OpeningHero from "@/components/home/OpeningHero";
-import CareLine from "@/components/home/CareLine";
-import InkStatement from "@/components/home/InkStatement";
-import ParksRoadCycle from "@/components/home/ParksRoadCycle";
-import CareIndex from "@/components/home/CareIndex";
+import EstelleHero from "@/components/home/EstelleHero";
+import EditorialIntro from "@/components/home/EditorialIntro";
+import ParksFeature from "@/components/home/ParksFeature";
+import IngaCollage from "@/components/home/IngaCollage";
+import HelpCarousel from "@/components/home/HelpCarousel";
+import CollageSpreads from "@/components/home/CollageSpreads";
 import PatientJourney from "@/components/home/PatientJourney";
-import AboutGallery from "@/components/home/AboutGallery";
-import ConsultationStarts from "@/components/home/ConsultationStarts";
+import BelsyreSplit from "@/components/home/BelsyreSplit";
 import HomeFaq from "@/components/home/HomeFaq";
-import ClosingBand from "@/components/home/ClosingBand";
 import SupplierLogos from "@/components/home/SupplierLogos";
 import { useSEO } from "@/hooks/useSEO";
 import { useJsonLdSchema, createMedicalClinicSchema } from "@/hooks/useJsonLdSchema";
 
 /**
- * Ground-up editorial homepage: breathing chapters inspired by
- * davidwhyte.com/experience/ + estellemanor.com, with Nicholas's
- * signature flourish/care-line, journey path, and About gallery kept.
+ * Pass 3: Estelle Manor section-by-section architecture adapted for
+ * The Oxford Wellness Doctor. Homepage is Dr Inga only — no Nicholas or Richard.
  */
 export default function Home() {
   useSEO({
@@ -29,37 +27,34 @@ export default function Home() {
 
   return (
     <>
-      {/* 1. Full-viewport atmospheric opening */}
-      <OpeningHero />
+      {/* 1. Full-bleed photographic hero + Cliniko booking bar */}
+      <EstelleHero />
 
-      {/* Nicholas's signature: flourish + botanical + typewriter care line */}
-      <CareLine />
+      {/* 2. Centered editorial intro + flourish / botanical / typewriter */}
+      <EditorialIntro />
 
-      {/* 2. Scroll-scrubbed word-by-word ink statement */}
-      <InkStatement />
+      {/* 3. Full-bleed Parks Road watercolour band */}
+      <ParksFeature />
 
-      {/* 3. Pinned Parks Road panorama journey */}
-      <ParksRoadCycle />
+      {/* 4. Dr Inga intro + overlapping photo / watercolour card */}
+      <IngaCollage />
 
-      {/* 4. Numbered editorial care index */}
-      <CareIndex />
+      {/* 5. How we can help + 1/4 horizontal carousel */}
+      <HelpCarousel />
 
-      {/* 5. Curvy painted journey line (Nicholas's beloved element) */}
+      {/* 6. White-bordered overlapping collages + margin vignettes */}
+      <CollageSpreads />
+
+      {/* 7. Curvy painted journey line + 4 watercolours */}
       <PatientJourney />
-
-      {/* 6. About Us Estelle-style gallery */}
-      <AboutGallery />
 
       <SupplierLogos />
 
-      {/* 7. Consultation starting points */}
-      <ConsultationStarts />
+      {/* 8. Belsyre Court + £99 / £75 */}
+      <BelsyreSplit />
 
-      {/* 8. Quiet hairline FAQ */}
+      {/* 9. Quiet hairline FAQ (footer follows from App shell) */}
       <HomeFaq />
-
-      {/* 9. Navy closing band */}
-      <ClosingBand />
     </>
   );
 }

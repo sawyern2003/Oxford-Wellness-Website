@@ -1,24 +1,18 @@
 import { Link, useLocation } from "wouter";
+import { ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { isPainRoute, PAIN_BOOK_HREF, PAIN_CONTACT_HREF } from "@/lib/brand";
-import { BasketNavLink } from "@/components/shop/BasketNavLink";
+import { useBasket } from "@/lib/basket";
 
-const primaryLinks = [
-  { name: "Treatments", href: "/treatments" },
-  { name: "Conditions", href: "/conditions" },
-  { name: "About", href: "/about" },
-  { name: "Prices", href: "/pricing" },
-];
-
-const drawerLinks = [
-  { name: "Treatments", href: "/treatments" },
-  { name: "Conditions", href: "/conditions" },
+const row2Links = [
+  { name: "Women's health", href: "/treatments#womens-health" },
+  { name: "Skin", href: "/treatments#skin" },
   { name: "Menopause", href: "/menopause-clinic-oxford" },
-  { name: "About", href: "/about" },
-  { name: "Prices & booking", href: "/pricing" },
-  { name: "Shop", href: "/gift-vouchers" },
-  { name: "Journal", href: "/blog" },
+  { name: "Conditions", href: "/conditions" },
+  { name: "Treatments", href: "/treatments" },
+  { name: "Prices", href: "/pricing" },
+  { name: "About Dr Inga", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -30,41 +24,29 @@ const painNavLinks = [
   { name: "Wellness", href: "/" },
 ];
 
-const LOGO = { w: 196, h: 44 };
-
 /**
- * Floating paper header: transparent at top, soft cream blur on scroll.
- * Minimal primary links + outlined Book + full-screen editorial drawer.
+ * Estelle Manor–style two-row header:
+ * Row 1 brand/utility, Row 2 centered nav with hairline dividers.
+ * Transparent white over full-bleed hero; warm paper #FAF6F0 when scrolled.
  */
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [overDark, setOverDark] = useState(false);
   const [location] = useLocation();
+  const { itemCount, hydrated } = useBasket();
+  const basketCount = hydrated ? itemCount : 0;
   const pain = isPainRoute(location);
   const homeHref = pain ? "/oxford-pain-doctor" : "/";
   const brand = pain ? "The Oxford Pain Doctor" : "The Oxford Wellness Doctor";
   const bookHref = pain ? PAIN_BOOK_HREF : "/book";
+  const onHero = location === "/" && !scrolled && !drawerOpen;
+  const light = onHero;
 
   useEffect(() => {
-    const sync = () => {
-      setScrolled(window.scrollY > 24);
-      const bands = document.querySelectorAll('[data-cursor-theme="dark"]');
-      let dark = false;
-      const headerBottom = 80;
-      bands.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.top <= headerBottom && r.bottom >= 0) dark = true;
-      });
-      setOverDark(dark);
-    };
-    sync();
-    window.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-    return () => {
-      window.removeEventListener("scroll", sync);
-      window.removeEventListener("resize", sync);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 72);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [location]);
 
   useEffect(() => {
@@ -80,189 +62,192 @@ export default function Navbar() {
     };
   }, [drawerOpen]);
 
-  const creamChrome = drawerOpen || !overDark;
-  const ink = creamChrome ? "text-[#293C56]" : "text-[#F5ECDC]";
-  const focusRing = creamChrome
-    ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5ECDC]"
-    : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#293C56]";
+  const ink = light ? "text-[#FAF6F0]" : "text-[#293C56]";
+  const hair = light ? "border-white/25" : "border-[rgba(41,60,86,0.12)]";
 
   return (
     <>
       <header
         className={cn(
-          "fixed top-0 z-50 w-full transition-[background-color,border-color,backdrop-filter] duration-500 motion-reduce:transition-none",
-          drawerOpen
-            ? "bg-[#F5ECDC]"
-            : scrolled
-              ? creamChrome
-                ? "border-b border-[rgba(41,60,86,0.08)] bg-[rgba(245,236,220,0.88)] backdrop-blur-[12px]"
-                : "border-b border-[rgba(245,236,220,0.12)] bg-[rgba(41,60,86,0.72)] backdrop-blur-[12px]"
-              : "border-b border-transparent bg-transparent",
+          "fixed top-0 z-50 w-full transition-[background-color,border-color,color] duration-500",
+          drawerOpen || scrolled || location !== "/"
+            ? "border-b border-[rgba(41,60,86,0.10)] bg-[#FAF6F0] text-[#293C56]"
+            : "border-b border-transparent bg-transparent text-[#FAF6F0]",
         )}
       >
-        <div className="flex h-[72px] w-full items-center px-5 sm:px-8 lg:h-20 lg:px-12 xl:px-16">
+        {/* Soft top scrim over hero for legibility */}
+        {onHero ? (
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/35 to-transparent"
+            aria-hidden
+          />
+        ) : null}
+
+        {/* Row 1 */}
+        <div className="relative grid h-16 grid-cols-[1fr_auto_1fr] items-center px-4 sm:px-6 lg:px-10">
+          <div className="flex items-center gap-2">
+            {!pain ? (
+              <Link href="/" className={cn("hidden items-center gap-2 sm:flex", ink)}>
+                <img
+                  src={light ? "/brand/lockup-compact-cream.svg" : "/brand/lockup-compact.svg"}
+                  alt=""
+                  aria-hidden
+                  className="h-7 w-auto opacity-90"
+                />
+                <span className="text-[12px] font-medium tracking-normal">Oxford</span>
+              </Link>
+            ) : null}
+          </div>
+
           <Link
             href={homeHref}
-            className={cn("relative z-[60] shrink-0", focusRing)}
+            className="justify-self-center"
             aria-label={brand}
           >
             {pain ? (
-              <span className={cn("whitespace-nowrap font-serif text-lg tracking-tight", ink)}>
-                {brand}
-              </span>
+              <span className={cn("font-serif text-lg tracking-tight", ink)}>{brand}</span>
             ) : (
-              <img
-                src={creamChrome ? "/brand/lockup-compact.svg" : "/brand/lockup-compact-cream.svg"}
-                alt="The Oxford Wellness Doctor"
-                width={LOGO.w}
-                height={LOGO.h}
-                className="h-9 w-auto sm:h-10"
-                decoding="async"
-              />
+              <span
+                className={cn(
+                  "block text-center font-serif tracking-tight",
+                  ink,
+                )}
+                style={{ fontSize: "clamp(1.05rem, 1.6vw, 1.45rem)", lineHeight: 1.15 }}
+              >
+                The Oxford Wellness Doctor
+              </span>
             )}
           </Link>
 
-          <div className="relative z-[60] ml-auto flex items-center gap-5 lg:gap-8">
+          <div className="flex items-center justify-end gap-3 sm:gap-4">
             {!pain ? (
-              <nav className="hidden items-center gap-7 lg:flex xl:gap-9">
-                {primaryLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={cn(
-                      "text-[13px] font-medium tracking-normal transition-opacity hover:opacity-70",
-                      ink,
-                      focusRing,
-                      location.startsWith(link.href) && "opacity-100",
-                    )}
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-              </nav>
-            ) : (
-              <nav className="hidden items-center gap-7 lg:flex">
-                {painNavLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={cn(
-                      "text-[13px] font-medium tracking-normal transition-opacity hover:opacity-70",
-                      ink,
-                      focusRing,
-                    )}
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-              </nav>
-            )}
-
-            {!pain ? (
-              <BasketNavLink
-                className={cn("hidden p-1 sm:inline-flex", ink)}
-                focusClassName={focusRing}
-              />
+              <>
+                <Link
+                  href="/gift-vouchers/basket"
+                  className={cn("relative hidden items-center gap-1.5 text-[12px] font-medium md:inline-flex", ink)}
+                  aria-label={
+                    basketCount > 0
+                      ? `Shop, ${basketCount} ${basketCount === 1 ? "item" : "items"} in basket`
+                      : "Shop"
+                  }
+                >
+                  <ShoppingBag size={16} strokeWidth={1.75} aria-hidden />
+                  Shop
+                  {basketCount > 0 ? (
+                    <span className="absolute -right-2 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#7EA4CD] px-1 text-[10px] text-white">
+                      {basketCount}
+                    </span>
+                  ) : null}
+                </Link>
+                <Link
+                  href="/gift-vouchers"
+                  className={cn("hidden text-[12px] font-medium md:inline", ink)}
+                >
+                  Vouchers
+                </Link>
+              </>
             ) : null}
-
             <Link
               href={bookHref}
               className={cn(
-                "editorial-book-btn inline-flex h-9 items-center justify-center px-4 text-[13px] font-medium transition-colors duration-500",
-                creamChrome
-                  ? "border border-[#293C56] text-[#293C56] hover:bg-[#293C56] hover:text-[#F5ECDC]"
-                  : "border border-[#F5ECDC] text-[#F5ECDC] hover:bg-[#F5ECDC] hover:text-[#293C56]",
-                focusRing,
+                "hidden h-8 items-center px-3.5 text-[12px] font-medium transition-colors duration-300 sm:inline-flex",
+                light
+                  ? "bg-[#7EA4CD] text-white hover:bg-[#7EA4CD]/90"
+                  : "bg-[#293C56] text-[#FAF6F0] hover:bg-[#293C56]/90",
               )}
             >
-              Book
+              Book now
             </Link>
-
             <button
               type="button"
               aria-expanded={drawerOpen}
-              aria-controls="editorial-drawer"
+              aria-controls="estelle-drawer"
               aria-label={drawerOpen ? "Close menu" : "Open menu"}
-              className={cn("relative z-[60] flex h-9 w-9 items-center justify-center", focusRing)}
+              className={cn("flex h-9 w-9 items-center justify-center lg:hidden", ink)}
               onClick={() => setDrawerOpen((v) => !v)}
             >
-              <span className="sr-only">{drawerOpen ? "Close" : "Menu"}</span>
               <span className="flex w-5 flex-col gap-[5px]" aria-hidden>
-                <span
-                  className={cn(
-                    "block h-px w-full origin-center transition-transform duration-500",
-                    creamChrome ? "bg-[#293C56]" : "bg-[#F5ECDC]",
-                    drawerOpen && "translate-y-[6px] rotate-45",
-                  )}
-                />
-                <span
-                  className={cn(
-                    "block h-px w-full transition-opacity duration-300",
-                    creamChrome ? "bg-[#293C56]" : "bg-[#F5ECDC]",
-                    drawerOpen && "opacity-0",
-                  )}
-                />
-                <span
-                  className={cn(
-                    "block h-px w-full origin-center transition-transform duration-500",
-                    creamChrome ? "bg-[#293C56]" : "bg-[#F5ECDC]",
-                    drawerOpen && "-translate-y-[6px] -rotate-45",
-                  )}
-                />
+                <span className={cn("block h-px w-full bg-current", drawerOpen && "translate-y-[6px] rotate-45 transition-transform")} />
+                <span className={cn("block h-px w-full bg-current", drawerOpen && "opacity-0")} />
+                <span className={cn("block h-px w-full bg-current", drawerOpen && "-translate-y-[6px] -rotate-45 transition-transform")} />
               </span>
             </button>
           </div>
         </div>
+
+        {/* Row 2 */}
+        {!pain ? (
+          <nav
+            className={cn(
+              "relative hidden h-10 items-center justify-center border-t lg:flex",
+              hair,
+            )}
+          >
+            <ul className="flex items-center">
+              {row2Links.map((link, i) => (
+                <li key={link.href} className="flex items-center">
+                  {i > 0 ? (
+                    <span className={cn("mx-0 h-3 w-px", light ? "bg-white/30" : "bg-[rgba(41,60,86,0.15)]")} aria-hidden />
+                  ) : null}
+                  <Link
+                    href={link.href}
+                    className={cn(
+                      "px-3 text-[12px] font-medium tracking-normal xl:px-3.5",
+                      ink,
+                      "hover:opacity-70",
+                    )}
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : (
+          <nav className={cn("relative hidden h-10 items-center justify-center border-t lg:flex", hair)}>
+            <ul className="flex items-center">
+              {painNavLinks.map((link, i) => (
+                <li key={link.href} className="flex items-center">
+                  {i > 0 ? (
+                    <span className={cn("mx-0 h-3 w-px", light ? "bg-white/30" : "bg-[rgba(41,60,86,0.15)]")} aria-hidden />
+                  ) : null}
+                  <Link href={link.href} className={cn("px-3 text-[12px] font-medium", ink)}>
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </header>
 
-      {/* Full-screen editorial drawer */}
       <div
-        id="editorial-drawer"
+        id="estelle-drawer"
         className={cn(
-          "fixed inset-0 z-40 bg-[#F5ECDC] transition-[opacity,visibility] duration-500",
-          drawerOpen ? "visible opacity-100" : "invisible opacity-0 pointer-events-none",
+          "fixed inset-0 z-40 bg-[#FAF6F0] transition-[opacity,visibility] duration-500 lg:hidden",
+          drawerOpen ? "visible opacity-100" : "invisible pointer-events-none opacity-0",
         )}
-        aria-hidden={!drawerOpen}
       >
-        <div className="flex h-full flex-col px-6 pb-12 pt-28 sm:px-10 lg:px-16">
-          <nav className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center gap-1">
-            {(pain ? painNavLinks : drawerLinks).map((link, i) => (
+        <div className="flex h-full flex-col px-6 pb-10 pt-24">
+          <nav className="flex flex-1 flex-col gap-1">
+            {(pain ? painNavLinks : row2Links).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setDrawerOpen(false)}
-                className="group flex items-baseline justify-between border-b border-[rgba(41,60,86,0.12)] py-5 text-[#293C56]"
-                style={{ transitionDelay: drawerOpen ? `${i * 40}ms` : "0ms" }}
+                className="border-b border-[rgba(41,60,86,0.12)] py-4 font-serif text-2xl text-[#293C56]"
               >
-                <span
-                  className="font-serif font-normal tracking-tight"
-                  style={{ fontSize: "clamp(1.75rem, 3.5vw, 2.75rem)" }}
-                >
-                  {link.name}
-                </span>
-                <span className="text-sm text-[#7EA4CD] tabular-nums">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+                {link.name}
               </Link>
             ))}
           </nav>
-          <div className="mx-auto mt-8 flex w-full max-w-xl flex-col gap-3 sm:flex-row sm:items-center">
-            <Link
-              href={bookHref}
-              onClick={() => setDrawerOpen(false)}
-              className="editorial-book-btn inline-flex h-11 items-center justify-center border border-[#293C56] bg-[#293C56] px-6 text-sm font-medium text-[#F5ECDC] transition-colors duration-500 hover:bg-transparent hover:text-[#293C56]"
-            >
-              Book a consultation
-            </Link>
-            <a
-              href="https://wa.me/447861933979"
-              className="editorial-link text-sm font-medium text-[#293C56]"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp the clinic
-            </a>
-          </div>
+          <Link
+            href={bookHref}
+            onClick={() => setDrawerOpen(false)}
+            className="mt-6 inline-flex h-11 items-center justify-center bg-[#293C56] px-6 text-sm font-medium text-[#FAF6F0]"
+          >
+            Book now
+          </Link>
         </div>
       </div>
     </>

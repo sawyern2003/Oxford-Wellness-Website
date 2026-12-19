@@ -231,7 +231,7 @@ export default function PatientJourney() {
             className="tracking-tight text-primary"
             style={{ fontSize: "clamp(2.25rem, 4vw, 3.5rem)", lineHeight: 1.1 }}
           >
-            From first enquiry
+            Your visit
           </h2>
         </div>
 
