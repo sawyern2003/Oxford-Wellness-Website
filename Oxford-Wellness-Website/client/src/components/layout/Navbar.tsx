@@ -89,10 +89,10 @@ export default function Navbar() {
             {!pain ? (
               <Link href="/" className={cn("hidden items-center gap-2 sm:flex", ink)}>
                 <img
-                  src={light ? "/brand/lockup-compact-cream.svg" : "/brand/lockup-compact.svg"}
+                  src="/brand/icon-512.png"
                   alt=""
                   aria-hidden
-                  className="h-7 w-auto opacity-90"
+                  className={cn("h-7 w-7 object-contain", light && "brightness-0 invert")}
                 />
                 <span className="text-[12px] font-medium tracking-normal">Oxford</span>
               </Link>
