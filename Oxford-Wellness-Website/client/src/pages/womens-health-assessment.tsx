@@ -166,7 +166,7 @@ const OFFER_INCLUDES = [
 const FAQS: { q: string; a: string }[] = [
   {
     q: "Is 20 minutes enough?",
-    a: "The £99 assessment is a focused 20-minute first step for your main concerns and a clear next step. It does not include a physical examination or blood tests. If you already know you have a lot to discuss, the full 60-minute menopause and women's health consultation (£275) is the better place to start.",
+    a: "The £99 assessment is a focused 20-minute first step for your main concerns and a clear next step. It does not include a physical examination or blood tests. If you already know you have a lot to discuss, the 60-minute menopause and perimenopause consultation (£275) is the better place to start.",
   },
   {
     q: "What does the £99 cover?",
@@ -444,7 +444,7 @@ export default function WomensHealthAssessment() {
 
   return (
     <div
-      className="min-h-screen bg-white text-[#1a2433] pb-20 md:pb-0"
+      className="home-paper first-appointment min-h-screen pb-20 text-primary md:pb-0"
       style={
         {
           // Readable listicle fonts via CSS variables (swappable site-wide later).
@@ -490,17 +490,15 @@ export default function WomensHealthAssessment() {
       </header>
 
       {/* 1. Above the fold */}
-      <section className="mx-auto max-w-5xl px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12">
-        <h1
-          className="mb-4 max-w-[16ch] text-[2.15rem] font-medium leading-[1.1] tracking-[-0.02em] text-[#1a2433] sm:text-5xl md:text-[3.35rem]"
-          style={{ fontFamily: "var(--listicle-display)" }}
-        >
-          6 reasons Oxford women are starting with a 20-minute GP assessment
+      <section className="container-page first-appointment-opening">
+        <div>
+        <h1 className="home-display">
+          Women’s health<br /><em>assessment</em>
         </h1>
-        <p className="mb-5 max-w-[40ch] text-[17px] leading-relaxed text-[#3a4556] sm:text-lg">
-          A calm first appointment with Dr Inga Taganova, a GP with a background in gynaecology,
-          when you want clarity on what is going on and what to do next. By video or in person in
-          North Oxford. £99 for 20 minutes.
+        <p className="mb-5 text-base font-medium">20 minutes · £99 · North Oxford or video</p>
+        <p className="mb-6 max-w-[44ch] leading-relaxed">
+          Talk through a concern with Dr Inga Taganova, a GP with a background in gynaecology.
+          Together you’ll decide what to do next.
         </p>
 
         {/* Social proof only when genuine reviews exist */}
@@ -513,8 +511,11 @@ export default function WomensHealthAssessment() {
         <ConcernChips value={concern} onChange={setConcern} />
 
         <BookCta id="wha-book-hero" className="mb-5" concern={concern} />
+        </div>
+        <img className="paper-study mx-auto w-full max-w-[23rem] mix-blend-multiply"
+          src="/images/home/inga-watercolour-760.webp" width="760" height="1142" alt="Dr Inga Taganova" />
 
-        <ul className="grid gap-2 sm:grid-cols-2">
+        <ul className="col-span-full grid gap-3 border-t border-primary/20 pt-6 sm:grid-cols-2">
           {TRUST_ROW.map((item) => (
             <li key={item} className="flex items-start gap-2 text-[13px] leading-snug text-[#3a4556]">
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#7EA4CD]" aria-hidden="true" />
@@ -602,7 +603,7 @@ export default function WomensHealthAssessment() {
             ))}
           </ul>
           <p className="mb-6 text-[13px] leading-relaxed text-[#3a4556]">
-            £99 is a focused 20-minute first step. The full 60-minute menopause and women's health
+            £99 is a focused 20-minute first step. The 60-minute menopause and perimenopause
             consultation is £275 if you already know you need more time.
           </p>
           <ConcernChips value={concern} onChange={setConcern} />
@@ -694,7 +695,7 @@ export default function WomensHealthAssessment() {
             and history, a discussion of options including hormone treatment where relevant, advice
             on whether blood tests would help (arranged separately if needed), and a clear written
             next step. It does not include an examination or blood tests in the room. If you have a
-            lot to discuss, the full 60-minute menopause and women's health consultation (£275) is
+            lot to discuss, the 60-minute menopause and perimenopause consultation (£275) is
             the better place to start.
           </p>
         </div>

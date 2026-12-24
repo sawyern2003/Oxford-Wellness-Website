@@ -12,14 +12,18 @@ export const BOOKING_HREF = "/book";
 
 export const CONSULTATION_LABELS: Record<string, string> = {
   "aesthetic-skin": "Aesthetic & Skin Consultation (45 min)",
-  menopause: "Menopause & Women's Health Consultation",
-  "follow-up": "Medical Follow-up (general)",
+  "womens-health-assessment": "Women’s health assessment (20 min)",
+  menopause: "Menopause & Perimenopause Consultation (60 min)",
+  "menopause-follow-up": "Menopause review for existing patients (30 min)",
+  "intimate-health": "Intimate Health Consultation (30 min)",
+  longevity: "Longevity Consultation (60 min)",
   plan: "Discuss a treatment plan",
 };
 
 /** Legacy ?consultation=weight links fall back to aesthetic-skin (weight booking hidden pending CQC). */
 export function resolveConsultationKey(raw: string | null): string | null {
   if (!raw) return null;
+  if (raw === "perimenopause" || raw === "menopause-initial") return "menopause";
   if (raw === "weight") return "aesthetic-skin";
   return raw in CONSULTATION_LABELS ? raw : null;
 }
@@ -37,7 +41,8 @@ export const TREATMENT_BOOKING_LABELS: Record<string, string> = {
   "dermal-fillers-oxford": "Dermal fillers",
   "lip-fillers-oxford": "Lip fillers",
   "sexual-wellness-oxford": "Intimate health",
-  "menopause-clinic-oxford": "Menopause consultation",
+  "menopause-clinic-oxford": CONSULTATION_LABELS.menopause,
+  "perimenopause-oxford": CONSULTATION_LABELS.menopause,
   "womens-health-oxford": "Women's health consultation",
   "votiva-forma-v-oxford": "Forma V",
   "neauvia-n-rose-intimate-rejuvenation-oxford": "Intimate health consultation",
@@ -47,7 +52,7 @@ export const TREATMENT_BOOKING_LABELS: Record<string, string> = {
   "lumecca-ipl-oxford": "Lumecca IPL",
   "forma-facelift-oxford": "Forma Facelift",
   "forma-plus-body-contouring-oxford": "Forma Plus",
-  "inmode-fx-skin-tightening-oxford": "InMode FX",
+  "inmode-fx-skin-tightening-oxford": "InMode Body FX",
   "filler-dissolving-oxford": "Filler dissolving",
   "jaw-slimming-teeth-grinding-oxford": "Jaw treatment",
   "excessive-sweating-treatment-oxford": "Excessive sweating treatment",

@@ -3,6 +3,62 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>document.documentElement.classList.add("wc-js")</script>
+    <!-- Paint the entrance before the application bundle, outside the hydrated root. -->
+    <style>
+      #clinic-intro[open] {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: #293c56;
+        color: #f5ecdc;
+        animation: clinic-reveal .58s ease-in-out 1.85s forwards;
+      }
+      #clinic-intro::backdrop { background: transparent; }
+      #clinic-intro button {
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        cursor: pointer;
+        outline-offset: -6px;
+      }
+      #clinic-intro img {
+        display: block;
+        width: min(68vw, 25rem);
+        height: auto;
+        margin: auto;
+        animation: clinic-mark .9s cubic-bezier(.22, 1, .36, 1) both;
+      }
+      #clinic-intro span {
+        display: block;
+        width: min(68vw, 25rem);
+        height: 2px;
+        margin: clamp(1.6rem, 5vw, 2.6rem) auto 0;
+        background: #f5ecdc30;
+      }
+      #clinic-intro span::after {
+        content: "";
+        display: block;
+        height: 100%;
+        background: currentColor;
+        transform-origin: left;
+        animation: clinic-line 1.65s cubic-bezier(.36,.12,.18,1) .12s both;
+      }
+      html:has(#clinic-intro[open]) { overflow: hidden; }
+      body:has(#clinic-intro[open]) .visit-building img { animation-play-state: paused; }
+      @keyframes clinic-mark { from { opacity: 0; filter: blur(5px); transform: scale(.97); } }
+      @keyframes clinic-line { from { transform: scaleX(0); } }
+      @keyframes clinic-reveal { to { opacity: 0; } }
+    </style>
 
     <title>The Oxford Wellness Doctor | Skin, Intimate & Women's Health in Oxford</title>
     <meta name="description" content="Skin, intimate and women's health, considered together by one doctor. Dr Inga Taganova, GP, at Belsyre Court, Oxford. Book online." />
@@ -155,14 +211,13 @@
         {
           "@type": "ImageObject",
           "@id": "https://www.theoxfordwellnessdoctor.com/#hero-image",
-          "url": "https://www.theoxfordwellnessdoctor.com/assets/oxford-aesthetics-clinic-oxford-science-park.webp",
-          "name": "The Oxford Wellness Doctor clinic in Oxford",
-          "description": "The Oxford Wellness Doctor medical aesthetics and women's wellness clinic in Oxford - led by Dr. Inga Taganova, GMC-registered GP",
-          "author": { "@id": "https://www.theoxfordwellnessdoctor.com/#physician" },
-          "contentUrl": "https://www.theoxfordwellnessdoctor.com/assets/oxford-aesthetics-clinic-oxford-science-park.webp",
+          "url": "https://www.theoxfordwellnessdoctor.com/images/visit/frontage.webp",
+          "name": "The Oxford Wellness Doctor at Belsyre Court",
+          "description": "Watercolour illustration of Belsyre Court on Woodstock Road, North Oxford.",
+          "contentUrl": "https://www.theoxfordwellnessdoctor.com/images/visit/frontage.webp",
           "creditText": "The Oxford Wellness Doctor",
-          "width": 1920,
-          "height": 1080
+          "width": 1024,
+          "height": 768
         },
         {
           "@type": "ImageObject",
@@ -181,6 +236,37 @@
     </script>
   </head>
   <body>
+    <dialog id="clinic-intro" aria-label="The Oxford Wellness Doctor" data-lenis-prevent>
+      <button type="button" aria-label="Skip introduction">
+        <img alt="" width="400" height="91" />
+        <span aria-hidden="true"></span>
+      </button>
+    </dialog>
+    <script>
+      (() => {
+        const intro = document.getElementById("clinic-intro");
+        if (!intro.showModal || location.pathname.startsWith("/oxford-pain-doctor") ||
+            matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        try {
+          if (sessionStorage.getItem("owd:intro")) return;
+          sessionStorage.setItem("owd:intro", "seen");
+        } catch {
+          // Storage is optional; client-side navigation never replays this script.
+        }
+        intro.querySelector("img").src = "/brand/lockup-compact-cream.svg";
+        const dismiss = () => intro.close();
+        const fallback = setTimeout(dismiss, 3000);
+        intro.addEventListener("click", dismiss);
+        intro.addEventListener("animationend", event => {
+          if (event.animationName === "clinic-reveal") dismiss();
+        });
+        intro.addEventListener("close", () => {
+          clearTimeout(fallback);
+          intro.remove();
+        });
+        intro.showModal();
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

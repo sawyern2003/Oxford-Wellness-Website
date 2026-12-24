@@ -13,7 +13,7 @@ export type IllustrationAsset = {
 
 export const treatmentIllustrations = {
   "menopause-consultation": {
-    treatment: "Menopause and perimenopause consultations",
+    treatment: "Menopause and perimenopause consultation",
     file: "womens-menopause-consultation.png",
     src: null,
   },
@@ -88,7 +88,7 @@ export const treatmentIllustrations = {
     src: null,
   },
   "inmode-fx": {
-    treatment: "InMode FX",
+    treatment: "InMode Body FX",
     file: "weight-inmode-fx.png",
     src: null,
   },

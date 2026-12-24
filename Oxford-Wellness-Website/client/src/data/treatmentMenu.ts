@@ -30,7 +30,7 @@ export const treatmentTypes: TreatmentType[] = [
     imageAlt: "Watercolour of an olive branch, cream blossom and a blue flower",
     items: [
       {
-        name: "Menopause and perimenopause consultations",
+        name: "Menopause and perimenopause consultation",
         description:
           "Individual assessment of menopausal symptoms and guidance on appropriate treatment options.",
         href: "/menopause-clinic-oxford",
@@ -167,7 +167,7 @@ export const treatmentTypes: TreatmentType[] = [
         href: "/treatments/forma-plus-body-contouring-oxford",
       },
       {
-        name: "InMode FX",
+        name: "InMode Body FX",
         description: "A body treatment used for skin tightening and the appearance of cellulite.",
         href: "/treatments/inmode-fx-skin-tightening-oxford",
       },
@@ -217,8 +217,7 @@ export const treatmentMenuColumns: MenuGroup[][] = [
     {
       title: "Women's health",
       items: [
-        { name: "Menopause consultation", href: "/menopause-clinic-oxford" },
-        { name: "Perimenopause consultation", href: "/perimenopause-oxford" },
+        { name: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
         { name: "Intimate health consultation", href: "/sexual-wellness-oxford" },
         { name: "Forma V", href: "/treatments/votiva-forma-v-oxford" },
         { name: "Neauvia N Rose", href: "/treatments/neauvia-n-rose-intimate-rejuvenation-oxford" },
@@ -228,7 +227,7 @@ export const treatmentMenuColumns: MenuGroup[][] = [
       title: "Body",
       items: [
         { name: "Forma Plus", href: "/treatments/forma-plus-body-contouring-oxford" },
-        { name: "InMode FX", href: "/treatments/inmode-fx-skin-tightening-oxford" },
+        { name: "InMode Body FX", href: "/treatments/inmode-fx-skin-tightening-oxford" },
       ],
     },
   ],

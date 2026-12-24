@@ -1,11 +1,11 @@
 import TreatmentPageTemplate, { TreatmentPageData } from "@/components/treatments/TreatmentPageTemplate";
 
 const data: TreatmentPageData = {
-  title: "Post-Birth Recovery & Intimate Health Oxford | Dr Inga Taganova",
+  title: "Intimate Health After Childbirth Oxford | Dr Inga Taganova",
   metaDescription: "Post-birth recovery and intimate health in Oxford. Expert care for postpartum concerns, pelvic floor support, and physical recovery after childbirth from Dr Inga Taganova, GP with a background in obstetrics and gynaecology.",
   canonical: "https://www.theoxfordwellnessdoctor.com/postpartum-recovery-oxford",
-  h1: "Post-Birth Recovery & Intimate Health in Oxford",
-  intro: "Childbirth changes your body in profound ways, and many of these changes affect intimate health, pelvic floor function, and physical confidence. Dr Inga Taganova, a GP with a background in obstetrics and gynaecology and more than two decades of medical experience, provides expert post-birth recovery care, including intimate health treatments and support for the physical effects of pregnancy and childbirth that are rarely discussed openly but deeply felt.",
+  h1: "Intimate Health After Childbirth in Oxford",
+  intro: "Childbirth changes your body in profound ways, and many of these changes affect intimate health, pelvic floor function, and physical confidence. Dr Inga Taganova, a GP with a background in obstetrics and gynaecology and over 30 years of medical experience, provides expert post-birth recovery care, including intimate health treatments and support for the physical effects of pregnancy and childbirth that are rarely discussed openly but deeply felt.",
   sections: [
     {
       heading: "Common Postpartum Changes",
@@ -43,7 +43,7 @@ const data: TreatmentPageData = {
       ],
       bullets: [
         "GP with a background in obstetrics and gynaecology",
-        "Over 20 years of experience in women's health",
+        "Over 30 years of medical experience",
         "Specialist understanding of pelvic anatomy and postpartum changes",
         "GMC-registered doctor with an unblemished record",
         "Trained in intimate health treatments",
@@ -95,7 +95,7 @@ const data: TreatmentPageData = {
     {
       heading: "What to Expect at Your Consultation",
       paragraphs: [
-        "Your post-birth recovery consultation is conducted in a private, discreet setting at our Oxford clinic. Dr Inga Taganova will discuss your birth experience, symptoms, and treatment goals in detail. A physical examination may be performed if appropriate and consented to.",
+        "Your intimate health consultation is conducted in a private, discreet setting at our Oxford clinic. Dr Inga Taganova will discuss your birth experience, symptoms, and treatment goals in detail. A physical examination may be performed if appropriate and consented to.",
         "You will leave with a clear understanding of your options and a personalized treatment plan that may include intimate health treatments, pelvic floor physiotherapy referrals, lifestyle recommendations, or other interventions tailored to your needs.",
       ],
     },
@@ -124,9 +124,7 @@ const data: TreatmentPageData = {
     },
   ],
   pricing: [
-    { name: "Post-Birth Recovery Consultation", price: "£195" },
-    { name: "Neauvia N Rose Intimate Health Treatment", price: "Price on consultation" },
-    { name: "Follow-up Consultation (30 min)", price: "Price on consultation" },
+    { name: "Intimate Health Consultation (30 min)", price: "£150" },
   ],
   faqs: [
     {
@@ -171,8 +169,8 @@ const data: TreatmentPageData = {
     },
   ],
   procedureSchema: {
-    name: "Post-Birth Recovery & Intimate Health Consultation",
-    description: "Expert post-birth recovery consultation with Dr Inga Taganova, GP with a background in obstetrics and gynaecology, in Oxford. Expert treatment for postpartum intimate health concerns and pelvic floor support.",
+    name: "Intimate Health After Childbirth Consultation",
+    description: "Intimate health consultation with Dr Inga Taganova, GP with a background in obstetrics and gynaecology, in Oxford. Expert treatment for postpartum intimate health concerns and pelvic floor support.",
   },
   relatedLinks: [
     { label: "Women's Health Hub", href: "/womens-health-oxford" },

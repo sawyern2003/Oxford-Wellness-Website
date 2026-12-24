@@ -1,20 +1,17 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import LivingPainting from "@/components/home/watercolour/LivingPainting";
+import { useFocusPull } from "@/components/home/focusPull";
 
 /**
  * Tune the cyclist here. The background painting is not part of this config.
  *
- * scrollHeight / frameHeight   How long the crossing takes, and how tall the sticky picture is.
  * cyclistWidth                 Her size, as a percentage of the visible scene.
  * PEDAL_ROTATIONS              Complete pedal cycles while she travels from the first waypoint to the last.
  * DESKTOP_ROAD_PATH            Wheel-contact points. x/y are fractions of the scene. scale is subtle perspective.
  * MOBILE_ROAD_PATH             Same, for the narrower crop. A shorter journey so she stays on screen.
  */
 export const PARKS_ROAD = {
-  scrollHeight: "140vh",
-  scrollHeightMobile: "115vh",
-  frameHeight: "80vh",
-  frameHeightMobile: "72vh",
   cyclistWidth: "15%",
   cyclistWidthMobile: "42%",
 };
@@ -45,11 +42,11 @@ export const DESKTOP_ROAD_PATH: RoadPoint[] = [
 ];
 
 export const MOBILE_ROAD_PATH: RoadPoint[] = [
-  { progress: 0.0, x: 0.16, y: 0.941, scale: 0.98 },
+  { progress: 0.0, x: 0.22, y: 0.941, scale: 0.98 },
   { progress: 0.25, x: 0.32, y: 0.943, scale: 0.995 },
   { progress: 0.5, x: 0.48, y: 0.945, scale: 1.01 },
   { progress: 0.75, x: 0.64, y: 0.947, scale: 1.025 },
-  { progress: 1.0, x: 0.8, y: 0.949, scale: 1.04 },
+  { progress: 1.0, x: 0.77, y: 0.949, scale: 1.04 },
 ];
 
 const CYCLIST_FRAMES = [
@@ -181,10 +178,12 @@ export default function ParksRoadCycle() {
     () => typeof window !== "undefined" && window.matchMedia(MOBILE_BREAKPOINT).matches,
   );
   const [framesReady, setFramesReady] = useState(false);
+  const [living, setLiving] = useState(false);
+  const captionRef = useFocusPull<HTMLParagraphElement>();
 
   const { scrollYProgress } = useScroll({
     target: sceneRef,
-    offset: ["start start", "end end"],
+    offset: ["start 0.8", "end 0.3"],
   });
 
   const travel = useTransform(scrollYProgress, (progress) =>
@@ -271,24 +270,17 @@ export default function ParksRoadCycle() {
   const showAnimatedFrames = framesReady && !reduced;
 
   return (
-    <section ref={sceneRef} className="parks-road-scene relative bg-background">
+    <section ref={sceneRef} className="parks-road-scene relative">
       <style>{`
-        .parks-road-scene { height: ${PARKS_ROAD.scrollHeightMobile}; }
-        .parks-road-frame {
-          height: auto;
-          min-height: ${PARKS_ROAD.frameHeightMobile};
-          padding-top: calc((${PARKS_ROAD.frameHeightMobile} - 58vh) / 2);
+        .parks-road-still {
+          -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 97%, transparent);
+          mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 97%, transparent);
         }
         .parks-road-stage {
-          height: 58vh;
+          height: min(98vw, 50svh);
           --cyclist-w: ${PARKS_ROAD.cyclistWidthMobile};
         }
         @media (min-width: 768px) {
-          .parks-road-scene { height: ${PARKS_ROAD.scrollHeight}; }
-          .parks-road-frame {
-            min-height: ${PARKS_ROAD.frameHeight};
-            padding-top: max(0px, calc((${PARKS_ROAD.frameHeight} - 100% * 724 / 2171) / 2));
-          }
           .parks-road-stage {
             height: auto;
             aspect-ratio: ${SCENE_RATIO};
@@ -297,7 +289,7 @@ export default function ParksRoadCycle() {
         }
       `}</style>
 
-      <div className="parks-road-frame sticky top-16 md:top-20 flex flex-col overflow-x-clip">
+      <div className="flex flex-col overflow-x-clip">
         <div ref={stageRef} className="parks-road-stage relative w-full overflow-hidden" aria-hidden="true">
           <picture>
             <source type="image/avif" srcSet={PARKS_BG_AVIF} sizes="100vw" />
@@ -310,9 +302,18 @@ export default function ParksRoadCycle() {
               draggable={false}
               loading="lazy"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover object-[68%_center] md:object-center"
+              className="parks-road-still absolute inset-0 h-full w-full object-cover object-[68%_center] transition-opacity duration-700 md:object-center"
+              style={{ opacity: living ? 0 : 1 }}
             />
           </picture>
+          {showAnimatedFrames && <LivingPainting
+            image={compact ? "/parks-road-background-1400.webp" : "/parks-road-background-2171.webp"}
+            masks="/images/home/parks-road-masks.png"
+            fit={{ width: 2171, height: 724, focusX: compact ? 0.68 : 0.5 }}
+            light={scrollYProgress}
+            onReady={setLiving}
+            className="pointer-events-none absolute inset-0 h-full w-full"
+          />}
           <motion.div
             ref={cyclistRef}
             className="pointer-events-none absolute left-0 top-0 z-10 [width:var(--cyclist-w)]"
@@ -359,8 +360,11 @@ export default function ParksRoadCycle() {
               : null}
           </motion.div>
         </div>
-        <p className="mx-auto w-full max-w-[640px] px-6 pt-8 pb-12 text-center font-serif text-[24px] font-normal leading-tight tracking-normal text-[#293C56] normal-case md:pt-12 md:pb-[72px] md:text-[32px]">
-          Care that goes the distance.
+        <p
+          ref={captionRef}
+          className="focus-pull mx-auto w-full max-w-[640px] px-6 pt-6 pb-12 text-center font-serif text-[26px] italic leading-tight text-primary md:pt-8 md:pb-[72px] md:text-[34px]"
+        >
+          <span className="focus-line">Parks Road, Oxford</span>
         </p>
       </div>
     </section>

@@ -30,7 +30,7 @@ export default function TypewriterPhrase({ phrases, className }: TypewriterPhras
     const current = phrases[index] ?? "";
     const atFull = text === current;
 
-    const delay = atFull ? 1700 : 72;
+    const delay = atFull ? 1400 : 46;
 
     const timer = window.setTimeout(() => {
       if (atFull) {

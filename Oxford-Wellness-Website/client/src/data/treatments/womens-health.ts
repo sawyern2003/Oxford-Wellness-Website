@@ -7,7 +7,7 @@ export const womensHealthData: TreatmentLandingPageData = {
   metaDescription: "Expert women's health and menopause care in Oxford. Menopause, perimenopause, intimate health support with GP Dr Inga Taganova at Belsyre Court, Woodstock Road.",
   canonical: "https://www.theoxfordwellnessdoctor.com/womens-health-oxford",
   
-  priceLabel: "Menopause & Women's Health Initial Consultation",
+  priceLabel: "Menopause & Perimenopause Consultation",
   priceValue: "£275",
   
   whoIsFor: {
@@ -25,7 +25,7 @@ export const womensHealthData: TreatmentLandingPageData = {
   
   howItWorks: {
     heading: "Your women's health consultation",
-    intro: "Dr Inga Taganova is a GP with a background in obstetrics and gynaecology who provides expert women's health consultations at her clinic in central Oxford. With more than two decades of medical experience, she understands that menopause and women's health transitions affect far more than hormones, they shape how you feel in your body, your skin, your mood, and your daily life.",
+    intro: "Dr Inga Taganova is a GP with a background in obstetrics and gynaecology who provides expert women's health consultations at her clinic in central Oxford. With over 30 years of medical experience, she understands that menopause and women's health transitions affect far more than hormones, they shape how you feel in your body, your skin, your mood, and your daily life.",
     steps: [
       "Full symptom assessment and medical history review. Dr Inga Taganova takes time to understand your experience.",
       "Discussion of all available treatment options, including lifestyle interventions, non-hormonal approaches, and specialist referrals if HRT is clinically appropriate.",
@@ -44,7 +44,7 @@ export const womensHealthData: TreatmentLandingPageData = {
     heading: "Why choose The Oxford Wellness Doctor for women's health",
     items: [
       "Doctor-led clinic: Dr Inga Taganova is a GMC-registered GP (GMC No. 4727817) with a background in obstetrics and gynaecology",
-      "more than two decades of medical experiencecare, including hospital gynaecology and GP practice",
+      "over 30 years of medical experience, including hospital gynaecology and GP practice",
       "Trained in the UK, France, and Monaco with expertise in hormonal health and aesthetic medicine",
       "Comprehensive approach: medical assessment combined with aesthetic care for skin, body, and intimate health concerns",
       "Located at Belsyre Court, 57 Woodstock Road, Oxford OX2 6HJ (central Oxford, near St Giles)",
@@ -97,8 +97,8 @@ export const womensHealthData: TreatmentLandingPageData = {
   ],
   
   pricing: [
-    { name: "Menopause & Women's Health Consultation, Initial (60 min)", price: "£275" },
-    { name: "Menopause & Women's Health, Follow-up (30 min)", price: "£150" },
+    { name: "Menopause & Perimenopause Consultation (60 min)", price: "£275" },
+    { name: "Menopause review for existing patients (30 min)", price: "£150" },
     { name: "Intimate Health Consultation", price: "£150" }
   ],
   

@@ -95,8 +95,7 @@ export const conditions: ConditionPageData[] = [
     ],
     relatedHeading: "Related consultations",
     related: [
-      { label: "Menopause consultation", href: "/menopause-clinic-oxford" },
-      { label: "Perimenopause consultation", href: "/perimenopause-oxford" },
+      { label: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
       { label: "Women's health consultation", href: "/womens-health-oxford" },
     ],
     faqs: [
@@ -142,8 +141,7 @@ export const conditions: ConditionPageData[] = [
     ],
     relatedHeading: "Related consultations",
     related: [
-      { label: "Menopause consultation", href: "/menopause-clinic-oxford" },
-      { label: "Perimenopause consultation", href: "/perimenopause-oxford" },
+      { label: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
       { label: "Longevity consultation", href: "/longevity-medicine-oxford" },
     ],
     faqs: [
@@ -190,7 +188,7 @@ export const conditions: ConditionPageData[] = [
     relatedHeading: "Related consultations and treatments",
     related: [
       { label: "Intimate health consultation", href: "/sexual-wellness-oxford" },
-      { label: "Menopause consultation", href: "/menopause-clinic-oxford" },
+      { label: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
       { label: "Forma V", href: "/treatments/votiva-forma-v-oxford" },
     ],
     faqs: [
@@ -239,7 +237,7 @@ export const conditions: ConditionPageData[] = [
       { label: "Intimate health consultation", href: "/sexual-wellness-oxford" },
       { label: "Forma V", href: "/treatments/votiva-forma-v-oxford" },
       { label: "Neauvia N Rose", href: "/treatments/neauvia-n-rose-intimate-rejuvenation-oxford" },
-      { label: "Menopause consultation", href: "/menopause-clinic-oxford" },
+      { label: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
     ],
     faqs: [
       {
@@ -284,8 +282,7 @@ export const conditions: ConditionPageData[] = [
     ],
     relatedHeading: "Related consultations",
     related: [
-      { label: "Menopause consultation", href: "/menopause-clinic-oxford" },
-      { label: "Perimenopause consultation", href: "/perimenopause-oxford" },
+      { label: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
       { label: "Women's health consultation", href: "/womens-health-oxford" },
       { label: "Longevity consultation", href: "/longevity-medicine-oxford" },
     ],
@@ -334,7 +331,7 @@ export const conditions: ConditionPageData[] = [
     related: [
       { label: "Weight management consultation", href: "/treatments/weight-loss-consultation-oxford" },
       { label: "Women's health consultation", href: "/womens-health-oxford" },
-      { label: "Menopause consultation", href: "/menopause-clinic-oxford" },
+      { label: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
       { label: "Longevity consultation", href: "/longevity-medicine-oxford" },
     ],
     faqs: [
@@ -381,8 +378,7 @@ export const conditions: ConditionPageData[] = [
     relatedHeading: "Related consultations",
     related: [
       { label: "Women's health consultation", href: "/womens-health-oxford" },
-      { label: "Menopause consultation", href: "/menopause-clinic-oxford" },
-      { label: "Perimenopause consultation", href: "/perimenopause-oxford" },
+      { label: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
       { label: "Vitamin B12 injection", href: "/treatments/vitamin-b12-injection-oxford" },
     ],
     faqs: [
@@ -431,7 +427,7 @@ export const conditions: ConditionPageData[] = [
       { label: "Menopause and skin", href: "/menopause-skin" },
       { label: "Skin clinic", href: "/skin-clinic-oxford" },
       { label: "Profhilo", href: "/treatments/profhilo-oxford" },
-      { label: "Menopause consultation", href: "/menopause-clinic-oxford" },
+      { label: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
     ],
     faqs: [
       {
@@ -838,9 +834,9 @@ export const conditions: ConditionPageData[] = [
     name: "Cellulite",
     title: "Cellulite | The Oxford Wellness Doctor",
     metaDescription:
-      "Doctor-led assessment of cellulite concerns in Oxford. InMode FX discussed after consultation with Dr Inga Taganova, GP.",
+      "Doctor-led assessment of cellulite concerns in Oxford. InMode Body FX discussed after consultation with Dr Inga Taganova, GP.",
     intro:
-      "Dimpled texture on the thighs or buttocks is common and often stubborn. A consultation assesses the skin surface and whether InMode FX may help improve the look of cellulite.",
+      "Dimpled texture on the thighs or buttocks is common and often stubborn. A consultation assesses the skin surface and whether InMode Body FX may help improve the look of cellulite.",
     signsHeading: "Common signs",
     signs: [
       "Dimpled texture on thighs or buttocks",
@@ -851,11 +847,11 @@ export const conditions: ConditionPageData[] = [
     ],
     consultationHeading: "How a consultation helps",
     consultationBody: [
-      "Dr Inga Taganova, GP, reviews the area, skin quality and your goals. InMode FX may be discussed where suitable.",
+      "Dr Inga Taganova, GP, reviews the area, skin quality and your goals. InMode Body FX may be discussed where suitable.",
       "Improvement varies. Honest expectations are set before any course begins.",
     ],
     relatedHeading: "Related treatments",
-    related: [{ label: "InMode FX", href: "/treatments/inmode-fx-skin-tightening-oxford" }],
+    related: [{ label: "InMode Body FX", href: "/treatments/inmode-fx-skin-tightening-oxford" }],
     faqs: [
       {
         q: "Can cellulite be cleared completely?",
@@ -877,7 +873,7 @@ export const conditions: ConditionPageData[] = [
     name: "Loose skin on the body",
     title: "Loose Skin on the Body | The Oxford Wellness Doctor",
     metaDescription:
-      "Doctor-led care for body skin laxity in Oxford. Forma Plus and InMode FX discussed after consultation.",
+      "Doctor-led care for body skin laxity in Oxford. Forma Plus and InMode Body FX discussed after consultation.",
     intro:
       "Skin on the abdomen, arms or other areas can feel less firm after weight change, birth or midlife. A consultation looks at which non-surgical options may support firmness.",
     signsHeading: "Common signs",
@@ -890,13 +886,13 @@ export const conditions: ConditionPageData[] = [
     ],
     consultationHeading: "How a consultation helps",
     consultationBody: [
-      "Dr Inga Taganova, GP, assesses the area and discusses Forma Plus or InMode FX where suitable.",
+      "Dr Inga Taganova, GP, assesses the area and discusses Forma Plus or InMode Body FX where suitable.",
       "Results build gradually. The plan stays realistic for your starting point.",
     ],
     relatedHeading: "Related treatments",
     related: [
       { label: "Forma Plus", href: "/treatments/forma-plus-body-contouring-oxford" },
-      { label: "InMode FX", href: "/treatments/inmode-fx-skin-tightening-oxford" },
+      { label: "InMode Body FX", href: "/treatments/inmode-fx-skin-tightening-oxford" },
     ],
     faqs: [
       {
@@ -1019,7 +1015,6 @@ export const conditions: ConditionPageData[] = [
     ],
     relatedHeading: "Related consultations and treatments",
     related: [
-      { label: "Postpartum recovery", href: "/postpartum-recovery-oxford" },
       { label: "Intimate health consultation", href: "/sexual-wellness-oxford" },
       { label: "Forma Plus", href: "/treatments/forma-plus-body-contouring-oxford" },
     ],
@@ -1065,7 +1060,7 @@ export const conditions: ConditionPageData[] = [
       { label: "Longevity consultation", href: "/longevity-medicine-oxford" },
       { label: "Women's health consultation", href: "/womens-health-oxford" },
       { label: "Vitamin B12 injection", href: "/treatments/vitamin-b12-injection-oxford" },
-      { label: "Menopause consultation", href: "/menopause-clinic-oxford" },
+      { label: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
     ],
     faqs: [
       {
@@ -1106,8 +1101,7 @@ export const conditions: ConditionPageData[] = [
     ],
     relatedHeading: "Related consultations",
     related: [
-      { label: "Menopause consultation", href: "/menopause-clinic-oxford" },
-      { label: "Perimenopause consultation", href: "/perimenopause-oxford" },
+      { label: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
       { label: "Women's health consultation", href: "/womens-health-oxford" },
     ],
     faqs: [

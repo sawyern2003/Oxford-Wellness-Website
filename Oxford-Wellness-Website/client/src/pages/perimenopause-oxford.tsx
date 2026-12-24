@@ -75,7 +75,7 @@ const data: TreatmentPageData = {
       ],
       bullets: [
         "GP with a background in obstetrics and gynaecology",
-        "Over 20 years of clinical experience in women's health",
+        "Over 30 years of medical experience",
         "GMC-registered doctor with an unblemished record",
         "Aesthetic medicine expertise for treating physical manifestations",
         "Experience treating hundreds of perimenopausal women",
@@ -90,9 +90,7 @@ const data: TreatmentPageData = {
     },
   ],
   pricing: [
-    { name: "Initial Perimenopause Consultation (60 min)", price: "Price on consultation" },
-    { name: "Follow-up Consultation (30 min)", price: "Price on consultation" },
-    { name: "Combined Perimenopause & Skin Consultation", price: "Price on consultation" },
+    { name: "Menopause & Perimenopause Consultation (60 min)", price: "£275" },
   ],
   faqs: [
     {
@@ -124,12 +122,12 @@ const data: TreatmentPageData = {
       a: "Absolutely. Dr Inga Taganova's dual expertise in women's health and aesthetic medicine means she can address perimenopausal skin changes with targeted treatments like Profhilo, Morpheus8, and skin boosters, which actively stimulate collagen production to restore skin quality affected by hormonal decline.",
     },
     {
-      q: "How do I book a perimenopause consultation?",
-      a: "You can book online via the clinic diary linked from this website, or contact us directly by phone (07739 309380) or email (info@theoxfordwellnessdoctor.com). A Menopause & Women's Health Consultation, which covers perimenopause, is £275 initially and £150 for follow-up.",
+      q: "Which appointment should I book for perimenopause?",
+      a: "Book the Menopause & Perimenopause Consultation. The same 60-minute appointment (£275) covers both stages.",
     },
   ],
   procedureSchema: {
-    name: "Perimenopause Consultation",
+    name: "Menopause & Perimenopause Consultation",
     description: "Comprehensive perimenopause assessment with Dr Inga Taganova, GP with a background in obstetrics and gynaecology, in Oxford. Expert symptom evaluation, treatment planning, and holistic support for women in their 40s.",
   },
   relatedLinks: [

@@ -9,7 +9,6 @@ import FloatingButtons from "@/components/layout/FloatingButtons";
 import PainDoctorBanner from "@/components/layout/PainDoctorBanner";
 import { isPainRoute, PAIN_BOOK_HREF, SHOW_PAIN_DOCTOR } from "@/lib/brand";
 import CookieConsent from "@/components/analytics/CookieConsent";
-import CustomCursor from "@/components/ui/CustomCursor";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import { cn } from "@/lib/utils";
 import { BasketProvider } from "@/lib/basket";
@@ -270,7 +269,6 @@ function App() {
             {!hideSiteChrome && !isBookPage ? <FloatingButtons /> : null}
             <CookieConsent />
             <Toaster />
-            <CustomCursor />
           </div>
         </SmoothScroll>
       </BasketProvider>

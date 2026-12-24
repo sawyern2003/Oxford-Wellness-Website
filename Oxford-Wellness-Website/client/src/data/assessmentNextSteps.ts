@@ -48,12 +48,12 @@ export function serviceLine(catalogueId: string): RouteServiceLine | null {
 export const ASSESSMENT_ROUTES: AssessmentRoute[] = [
   {
     key: "menopause",
-    name: "Menopause and hormone care",
-    chipLabel: "Menopause and hormones",
+    name: "Menopause and perimenopause",
+    chipLabel: "Menopause and perimenopause",
     whoFor: "For women who want a full look at perimenopause, menopause and related changes.",
     href: "/menopause-clinic-oxford",
-    linkLabel: "Menopause and hormone care",
-    serviceIds: ["consult-menopause", "consult-menopause-follow-up"],
+    linkLabel: "Menopause and perimenopause",
+    serviceIds: ["consult-menopause"],
   },
   {
     key: "intimate",

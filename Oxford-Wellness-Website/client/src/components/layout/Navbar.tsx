@@ -1,390 +1,166 @@
+import { useEffect, useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 import { Link, useLocation } from "wouter";
-import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
-import { isPainRoute, PAIN_BOOK_HREF, PAIN_CONTACT_HREF } from "@/lib/brand";
+import { useBasket } from "@/lib/basket";
 import {
-  TreatmentsMenuPanel,
-  ConditionsMenuPanel,
-  ConditionsTreatmentsMobile,
-} from "@/components/layout/ConditionsTreatmentsMenus";
+  isPainRoute,
+  PAIN_BOOK_HREF,
+  PAIN_CONTACT_HREF,
+  PAIN_PATH_PREFIX,
+  SHOW_PAIN_DOCTOR,
+} from "@/lib/brand";
 import { BasketNavLink } from "@/components/shop/BasketNavLink";
+import { CareIndex } from "./ConditionsTreatmentsMenus";
+import "./practice-layout.css";
 
-/**
- * Editorial centre nav — navy header with Conditions + Treatments mega menus.
- */
-const wellnessCentreLinks = [
-  { name: "Conditions", href: "/conditions", mega: "conditions" as const },
-  { name: "Treatments", href: "/treatments", mega: "treatments" as const },
-  { name: "Menopause", href: "/menopause-clinic-oxford" },
+const wellnessLinks = [
+  { name: "Treatments", href: "/treatments" },
   { name: "About Dr Inga", href: "/about" },
-  { name: "Prices & booking", href: "/pricing" },
+  { name: "Pricing", href: "/pricing" },
+  { name: "Contact", href: "/contact" },
   { name: "Shop", href: "/gift-vouchers" },
-  { name: "Journal", href: "/blog" },
 ];
 
-const painNavLinks = [
-  { name: "About", href: "/oxford-pain-doctor/about" },
-  { name: "How we help", href: "/oxford-pain-doctor/how-we-help" },
-  { name: "Library", href: "/oxford-pain-doctor/library" },
+const painLinks = [
+  { name: "How we help", href: `${PAIN_PATH_PREFIX}/how-we-help` },
+  { name: "About Dr Richard", href: `${PAIN_PATH_PREFIX}/about` },
+  { name: "Pain Library", href: `${PAIN_PATH_PREFIX}/library` },
   { name: "Contact", href: PAIN_CONTACT_HREF },
-  { name: "Wellness", href: "/" },
 ];
-
-/** Compact lockup aspect ≈ 2000×453 → ~4.415:1 */
-const LOGO_DESKTOP = { w: 212, h: 48 };
-
-const navyFocus =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#293C56]";
-
-const creamFocus =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7EA4CD] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5ECDC]";
-
-type MegaKey = "conditions" | "treatments" | null;
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [megaOpen, setMegaOpen] = useState<MegaKey>(null);
-  const [scrolled, setScrolled] = useState(false);
   const [location] = useLocation();
-  const headerRef = useRef<HTMLElement>(null);
-  const megaCloseTimer = useRef<number | null>(null);
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const openButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const lenis = useLenis();
+  const { itemCount, hydrated } = useBasket();
   const pain = isPainRoute(location);
-  const treatmentsActive =
-    !pain &&
-    (location.startsWith("/treatments") ||
-      location.startsWith("/personalised-treatment-plans") ||
-      location.startsWith("/womens-health") ||
-      location.startsWith("/menopause-clinic") ||
-      location.startsWith("/perimenopause") ||
-      location.startsWith("/sexual-wellness") ||
-      location.startsWith("/longevity-medicine") ||
-      location.startsWith("/postpartum-recovery") ||
-      location.startsWith("/skin-clinic") ||
-      location.startsWith("/menopause-skin"));
-  const conditionsActive = !pain && location.startsWith("/conditions");
-  const homeHref = pain ? "/oxford-pain-doctor" : "/";
-  const brand = pain ? "The Oxford Pain Doctor" : "The Oxford Wellness Doctor";
-  const bookHref = pain ? PAIN_BOOK_HREF : "/book";
-
-  // Header stays navy site-wide; only the open mobile menu uses cream chrome.
-  const menuChrome = isOpen;
+  const home = location === "/" || location === "";
+  const links = pain ? painLinks : wellnessLinks;
+  const showBasket = !pain && (
+    (hydrated && itemCount > 0) || location.startsWith("/gift-vouchers") || location === "/shop"
+  );
+  const menuOpen = menuPath === location;
+  const dismiss = () => setMenuPath(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    setIsOpen(false);
-    setMegaOpen(null);
-  }, [location]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [isOpen]);
-
-  const clearMegaClose = () => {
-    if (megaCloseTimer.current !== null) {
-      window.clearTimeout(megaCloseTimer.current);
-      megaCloseTimer.current = null;
+    if (!menuOpen) {
+      setMenuPath(null);
+      return;
     }
-  };
-
-  const openMega = (key: MegaKey) => {
-    clearMegaClose();
-    setMegaOpen(key);
-  };
-
-  const scheduleMegaClose = () => {
-    clearMegaClose();
-    megaCloseTimer.current = window.setTimeout(() => setMegaOpen(null), 220);
-  };
-
-  useEffect(() => () => clearMegaClose(), []);
-
-  useEffect(() => {
-    if (!megaOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMegaOpen(null);
-    };
-    const onPointer = (event: MouseEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) setMegaOpen(null);
-    };
-    document.addEventListener("keydown", onKey);
-    document.addEventListener("mousedown", onPointer);
+    const panel = dialog.current!;
+    const opener = openButton.current;
+    const root = document.documentElement;
+    const overflow = root.style.overflow;
+    // The homepage may already own the Lenis lock.
+    const resume = lenis && !lenis.isStopped;
+    if (resume) lenis.stop();
+    root.style.overflow = "hidden";
+    panel.showModal();
+    closeButton.current?.focus({ preventScroll: true });
     return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("mousedown", onPointer);
+      panel.close();
+      root.style.overflow = overflow;
+      if (resume) lenis.start();
+      opener?.focus({ preventScroll: true });
     };
-  }, [megaOpen]);
+  }, [menuOpen, lenis]);
 
-  const closeMenus = (_href?: string) => {
-    setMegaOpen(null);
-    setIsOpen(false);
-  };
-
-  const isActive = (href: string) => {
-    if (href === "/" || href === "/oxford-pain-doctor") return location === href;
-    return location.startsWith(href);
-  };
-
-  const navLinkClass = (active: boolean) =>
-    cn(
-      "text-sm whitespace-nowrap shrink-0 border-b border-transparent transition-colors",
-      navyFocus,
-      active
-        ? "text-[#F5ECDC] font-medium border-[#7EA4CD]"
-        : "text-[#F5ECDC]/90 hover:text-[#F5ECDC] hover:border-[#7EA4CD]",
-    );
-
-  // Single focusable pill link (no nested <button>).
-  const bookPillClass = cn(
-    "inline-flex items-center justify-center rounded-full h-9 font-medium whitespace-nowrap transition-colors",
-    menuChrome
-      ? cn("bg-[#293C56] text-[#F5ECDC] hover:bg-[#293C56]/90", creamFocus)
-      : cn("bg-[#F5ECDC] text-[#293C56] hover:bg-[#F5ECDC]/90", navyFocus),
+  const masthead = (inMenu: boolean) => (
+    <div className="practice-masthead">
+      <Link href={pain ? PAIN_PATH_PREFIX : "/"} className="practice-signature" onClick={dismiss}>
+        {pain ? (
+          <span>The Oxford Pain Doctor</span>
+        ) : (
+          <img src="/brand/lockup-compact.svg" alt="The Oxford Wellness Doctor" width={212} height={48} />
+        )}
+      </Link>
+      {!inMenu && (
+        <nav className="practice-shortcuts" aria-label="Main">
+          {links.map(({ href, name }) => (
+            <Link key={href} href={href} aria-current={location === href ? "page" : undefined}>
+              {name}
+            </Link>
+          ))}
+        </nav>
+      )}
+      {showBasket && <BasketNavLink className="practice-basket" onNavigate={dismiss} />}
+      <Link href={pain ? PAIN_BOOK_HREF : "/book"} className="practice-book js-book-cta" onClick={dismiss}>
+        Book<span>&nbsp;appointment</span>
+      </Link>
+      <button
+        ref={inMenu ? closeButton : openButton}
+        type="button"
+        className="practice-menu-toggle"
+        aria-label={inMenu ? "Close menu" : "Open menu"}
+        aria-haspopup={inMenu ? undefined : "dialog"}
+        aria-controls="practice-menu"
+        aria-expanded={inMenu ? undefined : menuOpen}
+        onClick={inMenu ? dismiss : () => setMenuPath(location)}
+      >
+        <span>{inMenu ? "Close" : "Menu"}</span>
+        <i aria-hidden="true" />
+      </button>
+    </div>
   );
 
-  const renderMegaButton = (link: (typeof wellnessCentreLinks)[number]) => {
-    if (!("mega" in link) || !link.mega) return null;
-    const key = link.mega;
-    const open = megaOpen === key;
-    const active =
-      open || (key === "treatments" ? treatmentsActive : conditionsActive);
-    const panelId = key === "treatments" ? "treatments-mega-menu" : "conditions-mega-menu";
-
-    return (
-      <div
-        key={link.href}
-        className="shrink-0"
-        onMouseEnter={() => openMega(key)}
-        onMouseLeave={scheduleMegaClose}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget as Node)) {
-            setMegaOpen(null);
-          }
-        }}
-      >
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-haspopup="true"
-          aria-controls={panelId}
-          onClick={() => openMega(key)}
-          onFocus={() => openMega(key)}
-          className={navLinkClass(active)}
-        >
-          {link.name}
-        </button>
-        {open ? (
-          key === "treatments" ? (
-            <TreatmentsMenuPanel onNavigate={closeMenus} />
-          ) : (
-            <ConditionsMenuPanel onNavigate={closeMenus} />
-          )
-        ) : null}
-      </div>
-    );
-  };
-
   return (
-    <header
-      ref={headerRef}
-      className={cn(
-        // Constant py-4 — matches hero inset, no padding jump on scroll.
-        "fixed top-0 w-full z-50 py-4 transition-shadow duration-300 motion-reduce:transition-none",
-        menuChrome
-          ? "bg-[#F5ECDC] text-[#293C56] border-b border-border/80"
-          : cn("bg-[#293C56] text-[#F5ECDC]", scrolled && "shadow-sm"),
-      )}
-    >
-      {/* Full-bleed row: same horizontal padding as homepage hero copy. */}
-      <div className="flex w-full items-center px-6 sm:px-10 lg:px-14 xl:px-20">
-        <Link
-          href={homeHref}
-          className={cn(
-            "relative z-[60] shrink-0 rounded-sm",
-            menuChrome ? creamFocus : navyFocus,
-          )}
-          aria-label={brand}
-        >
-          {pain ? (
-            <span
-              className={cn(
-                "whitespace-nowrap font-sans text-[15px] font-semibold tracking-tight",
-                menuChrome ? "text-[#293C56]" : "text-[#F5ECDC]",
-              )}
-            >
-              {brand}
-            </span>
-          ) : (
-            <img
-              src={
-                menuChrome
-                  ? "/brand/lockup-compact.svg"
-                  : "/brand/lockup-compact-cream.svg"
-              }
-              alt="The Oxford Wellness Doctor"
-              width={LOGO_DESKTOP.w}
-              height={LOGO_DESKTOP.h}
-              className="h-10 w-[177px] lg:h-12 lg:w-[212px]"
-              decoding="async"
-            />
-          )}
-        </Link>
-
-        {/* Desktop: nav + Book sit toward the right with generous gaps. */}
-        <div className="relative z-[60] ml-8 hidden min-w-0 flex-1 items-center justify-end gap-6 xl:ml-12 xl:gap-8 2xl:gap-10 lg:flex">
-          {!pain ? (
-            <nav className="flex shrink-0 items-center gap-6 xl:gap-8 2xl:gap-10">
-              {wellnessCentreLinks.map((link) =>
-                "mega" in link && link.mega ? (
-                  renderMegaButton(link)
-                ) : (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={cn(
-                      navLinkClass(isActive(link.href)),
-                      // Journal stays in the footer below 1536px so the logo never overflows.
-                      link.href === "/blog" && "hidden 2xl:inline",
-                    )}
-                  >
-                    {link.name}
-                  </Link>
-                ),
-              )}
-            </nav>
-          ) : (
-            <nav className="flex shrink-0 items-center gap-6 xl:gap-8 2xl:gap-10">
-              {painNavLinks.map((link) => (
-                <Link key={link.href} href={link.href} className={navLinkClass(isActive(link.href))}>
-                  {link.name}
-                </Link>
-              ))}
-            </nav>
-          )}
-          {!pain ? (
-            <BasketNavLink
-              className={cn(
-                "shrink-0 p-1",
-                menuChrome ? "text-[#293C56]" : "text-[#F5ECDC]",
-              )}
-              focusClassName={menuChrome ? creamFocus : navyFocus}
-            />
-          ) : null}
-          <Link
-            href={bookHref}
-            className={cn(bookPillClass, "shrink-0 px-4 xl:px-5 text-sm")}
-          >
-            Book a consultation
-          </Link>
-        </div>
-
-        <div className="relative z-[60] ml-auto flex shrink-0 items-center gap-2 sm:gap-3 lg:hidden">
-          {!pain ? (
-            <BasketNavLink
-              className={cn(
-                "p-1",
-                menuChrome ? "text-[#293C56]" : "text-[#F5ECDC]",
-              )}
-              focusClassName={menuChrome ? creamFocus : navyFocus}
-            />
-          ) : null}
-          <Link href={bookHref} className={cn(bookPillClass, "px-3.5 text-xs")}>
-            Book
-          </Link>
-          <button
-            type="button"
-            className={cn(
-              "rounded-sm p-1",
-              menuChrome ? cn("text-[#293C56]", creamFocus) : cn("text-[#F5ECDC]", navyFocus),
-            )}
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </div>
-
-      {isOpen ? (
-        <div
-          className="lg:hidden fixed inset-0 z-40 flex flex-col bg-background pt-[4.75rem]"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Site menu"
-        >
-          <div className="flex-1 overflow-y-auto overscroll-contain px-6 sm:px-10 pb-10 pt-2">
-            {!pain ? (
-              <>
-                <ConditionsTreatmentsMobile onNavigate={closeMenus} />
-                {wellnessCentreLinks
-                  .filter((link) => !("mega" in link && link.mega))
-                  .map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className={cn(
-                        "block py-3 text-base border-b border-border/50",
-                        creamFocus,
-                        isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground",
-                      )}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {link.name}
+    <header className={`practice-header${home ? " practice-header-home" : ""}`}>
+      {masthead(false)}
+      <dialog
+        ref={dialog}
+        id="practice-menu"
+        className="practice-menu"
+        aria-label="Site menu"
+        onCancel={dismiss}
+        data-lenis-prevent
+      >
+        {menuOpen && (
+          <>
+            {masthead(true)}
+            <div className="practice-menu-scroll" data-lenis-prevent>
+              <div className="practice-spread">
+                <nav aria-label="Site directory" className="practice-directory">
+                  {!pain && <CareIndex onNavigate={dismiss} />}
+                  {links.map(({ href, name }) => href !== "/treatments" && (
+                    <Link key={href} href={href} onClick={dismiss} aria-current={location === href ? "page" : undefined}>
+                      {name}
                     </Link>
                   ))}
-              </>
-            ) : (
-              painNavLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    "block py-3 text-base border-b border-border/50",
-                    creamFocus,
-                    isActive(link.href) ? "text-primary font-medium" : "text-muted-foreground",
-                  )}
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.name}
-                </Link>
-              ))
-            )}
-            {!pain ? (
-              <BasketNavLink
-                withLabel
-                className={cn(
-                  "mt-4 py-3 text-muted-foreground border-b border-border/50 w-full justify-start",
-                  creamFocus,
-                )}
-                focusClassName={creamFocus}
-                onNavigate={() => setIsOpen(false)}
-              />
-            ) : null}
-            <Link
-              href={bookHref}
-              className={cn(
-                "mt-6 inline-flex h-11 w-full items-center justify-center rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90",
-                creamFocus,
-              )}
-              onClick={() => setIsOpen(false)}
-            >
-              Book a consultation
-            </Link>
-          </div>
-        </div>
-      ) : null}
+                  <div className="practice-secondary">
+                    {pain ? (
+                      <Link href="/" onClick={dismiss}>The Oxford Wellness Doctor</Link>
+                    ) : (
+                      <>
+                        <Link href="/menopause-clinic-oxford" onClick={dismiss}>Menopause clinic</Link>
+                        <Link href="/blog" onClick={dismiss}>Journal</Link>
+                        <Link href="/gift-vouchers/gift-voucher" onClick={dismiss}>Gift vouchers</Link>
+                        <Link href="/gift-vouchers/basket" onClick={dismiss}>Basket</Link>
+                        {SHOW_PAIN_DOCTOR && (
+                          <Link href={PAIN_PATH_PREFIX} onClick={dismiss} className="theme-pain text-primary">
+                            The Oxford Pain Doctor
+                          </Link>
+                        )}
+                      </>
+                    )}
+                  </div>
+                </nav>
+                <figure className="practice-plate">
+                  <img src="/images/home/belsyre-interior-1024.webp" width={1024} height={682} alt="" />
+                  <figcaption>
+                    <Link href={pain ? PAIN_CONTACT_HREF : "/contact"} onClick={dismiss}>
+                      Belsyre Court, Oxford
+                    </Link>
+                    <a className="js-call-cta" href="tel:+447739309380">07739 309380</a>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </>
+        )}
+      </dialog>
     </header>
   );
 }

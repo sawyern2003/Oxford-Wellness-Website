@@ -164,7 +164,7 @@ const RECOVERY_AT_A_GLANCE = [
 const FAQS: { q: string; a: string }[] = [
   {
     q: "Is 45 minutes enough?",
-    a: "Forty-five minutes is for a focused skin consultation: assessment, goals, suitability and a written plan. If you already know you need a longer women's health discussion, the full 60-minute menopause and women's health consultation is the better place to start.",
+    a: "Forty-five minutes is for a focused skin consultation: assessment, goals, suitability and a written plan. If you already know you need a longer women's health discussion, the 60-minute menopause and perimenopause consultation is the better place to start.",
   },
   {
     q: "What does the £75 cover?",
@@ -383,7 +383,7 @@ export default function SkinConsultation() {
 
   return (
     <div
-      className="min-h-screen bg-white text-[#1a2433] pb-20 md:pb-0"
+      className="home-paper first-appointment min-h-screen pb-20 text-primary md:pb-0"
       style={
         {
           ["--listicle-sans" as string]: "var(--font-sans)",
@@ -426,17 +426,15 @@ export default function SkinConsultation() {
         </div>
       </header>
 
-      <section className="mx-auto max-w-5xl px-4 pb-10 pt-8 sm:px-6 sm:pb-14 sm:pt-12">
-        <h1
-          className="mb-4 max-w-[18ch] text-[2.15rem] font-medium leading-[1.1] tracking-[-0.02em] text-[#1a2433] sm:text-5xl md:text-[3.35rem]"
-          style={{ fontFamily: "var(--listicle-display)" }}
-        >
-          Why Oxford women are trusting their skin to a GP
+      <section className="container-page first-appointment-opening">
+        <div>
+        <h1 className="home-display">
+          Aesthetic &amp; skin<br /><em>consultation</em>
         </h1>
-        <p className="mb-5 max-w-[42ch] text-[17px] leading-relaxed text-[#3a4556] sm:text-lg">
-          A calm Aesthetic and Skin Consultation with Dr Inga Taganova, a GP with a background in
-          gynaecology, when you want clear advice on firmness, quality and ageing. In person at
-          Belsyre Court in North Oxford. £75 for 45 minutes.
+        <p className="mb-5 text-base font-medium">45 minutes · £75 · Belsyre Court, North Oxford</p>
+        <p className="mb-6 max-w-[44ch] leading-relaxed">
+          Discuss changes in your skin with Dr Inga Taganova, GP. She’ll examine your skin,
+          explain your options and help you decide whether a treatment is right for you.
         </p>
 
         {REAL_REVIEWS.length > 0 ? (
@@ -446,8 +444,11 @@ export default function SkinConsultation() {
         ) : null}
 
         <BookCta id="skin-book-hero" className="mb-5" />
+        </div>
+        <img className="paper-study mx-auto w-full max-w-[32rem] mix-blend-multiply"
+          src="/images/visit/lounge.webp" width="1024" height="768" alt="The seating area at Belsyre Court" />
 
-        <ul className="mb-8 grid gap-2 sm:grid-cols-2">
+        <ul className="col-span-full grid gap-3 border-t border-primary/20 pt-6 sm:grid-cols-2">
           {TRUST_ROW.map((item) => (
             <li key={item} className="flex items-start gap-2 text-[13px] leading-snug text-[#3a4556]">
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#7EA4CD]" aria-hidden="true" />
@@ -457,8 +458,8 @@ export default function SkinConsultation() {
         </ul>
 
         {heroTreatments.length > 0 ? (
-          <div className="rounded-xl border border-[#293C56]/12 bg-[#FAF7F1] p-4 sm:p-5">
-            <p className="label-quiet mb-3">Treatments often discussed</p>
+          <div className="col-span-full">
+            <p className="mb-4 font-serif text-3xl italic">Treatments often discussed</p>
             <ul className="grid gap-3 sm:grid-cols-3">
               {heroTreatments.map((line) => (
                 <li key={line.catalogueId} className="text-[14px] leading-snug text-[#1a2433]">

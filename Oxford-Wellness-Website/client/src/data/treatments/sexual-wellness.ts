@@ -44,7 +44,7 @@ export const sexualWellnessData: TreatmentLandingPageData = {
     items: [
       "Doctor-led clinic: Dr Inga Taganova is a GMC-registered GP with a background in obstetrics and gynaecology",
       "Located at Belsyre Court, 57 Woodstock Road, Oxford OX2 6HJ",
-      "more than two decades of medical experience",
+      "over 30 years of medical experience",
       "Discreet, empathetic, and professional approach",
       "Calm, private consultation rooms"
     ]
@@ -53,7 +53,7 @@ export const sexualWellnessData: TreatmentLandingPageData = {
   faqs: [
     {
       q: "Is intimate health treatment embarrassing to discuss?",
-      a: "Not at all. Dr Inga Taganova is a GP with a background in obstetrics and gynaecology who has has more than two decades of medical experience with women. She approaches these topics with sensitivity, professionalism, and complete discretion. You won't be judged, you'll be listened to and helped."
+      a: "Not at all. Dr Inga Taganova is a GP with a background in obstetrics and gynaecology who has over 30 years of medical experience. She approaches these topics with sensitivity, professionalism, and complete discretion. You won't be judged, you'll be listened to and helped."
     },
     {
       q: "What is Votiva FormaV?",

@@ -43,7 +43,7 @@ export const neauviaNRoseData: TreatmentLandingPageData = {
     items: [
       "Doctor-led clinic: Dr Inga Taganova is a GMC-registered GP with a background in obstetrics and gynaecology",
       "Located at Belsyre Court, 57 Woodstock Road, Oxford OX2 6HJ",
-      "more than two decades of medical experience",
+      "over 30 years of medical experience",
       "Discreet, empathetic, and professional approach to intimate health concerns",
       "Calm, private consultation rooms"
     ]

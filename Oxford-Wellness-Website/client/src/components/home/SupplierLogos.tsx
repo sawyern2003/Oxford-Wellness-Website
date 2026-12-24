@@ -33,7 +33,7 @@ function LogoRow({ hidden }: { hidden?: boolean }) {
             alt=""
             width={logo.width}
             height={logo.height}
-            className="h-8 w-auto max-w-[9.5rem] object-contain md:h-9"
+            className="h-8 w-auto max-w-[9.5rem] object-contain opacity-60 mix-blend-multiply grayscale md:h-9"
             loading="lazy"
             decoding="async"
           />
@@ -45,7 +45,10 @@ function LogoRow({ hidden }: { hidden?: boolean }) {
 
 export default function SupplierLogos() {
   return (
-    <section aria-label="Suppliers used in treatment" className="border-y border-border bg-muted/40">
+    <section aria-label="Suppliers used in treatment" className="py-10 md:py-14">
+      <p className="mb-2 text-center font-serif text-[17px] italic text-primary/60">
+        Equipment, products and standards we work with
+      </p>
       <ul className="sr-only">
         {suppliers.map((logo) => (
           <li key={logo.name}>{logo.name}</li>

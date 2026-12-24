@@ -42,7 +42,7 @@ export const dermalFillersData: TreatmentLandingPageData = {
     items: [
       "Doctor-led clinic: all treatments performed by Dr Inga Taganova, a GMC-registered GP",
       "Located at Belsyre Court, 57 Woodstock Road, Oxford OX2 6HJ",
-      "More than two decades of medical experience",
+      "Over 30 years of medical experience",
       "Conservative, patient-led approach focused on natural results",
       "Calm, private consultation rooms"
     ]

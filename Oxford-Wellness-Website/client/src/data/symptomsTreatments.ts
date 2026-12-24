@@ -32,14 +32,9 @@ export const symptoms: Symptom[] = [
       "Falling and fluctuating oestrogen narrows the range of temperature your brain treats as comfortable, so a small rise triggers a full cooling response, flushing, sweating and a racing heart.",
     recommended: [
       {
-        name: "Specialist menopause consultation",
+        name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "Maps your pattern and triggers, and assesses whether hormone therapy is clinically appropriate for you.",
-      },
-      {
-        name: "Perimenopause assessment",
-        href: "/perimenopause-oxford",
-        why: "For flushes that start while you are still having periods, where a single blood test is rarely conclusive.",
       },
     ],
     note: "Where HRT is indicated, Dr Inga confirms your suitability and arranges specialist prescribing, we do not currently prescribe hormone therapy in clinic.",
@@ -52,7 +47,7 @@ export const symptoms: Symptom[] = [
       "Night sweats interrupt the deep sleep stages your body uses to recover. Broken sleep then raises cortisol, which worsens mood, appetite and brain fog the next day, so the cycle reinforces itself.",
     recommended: [
       {
-        name: "Specialist menopause consultation",
+        name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "Treats the hormonal driver and reviews caffeine, alcohol and medication timing rather than sedating the symptom.",
       },
@@ -71,7 +66,7 @@ export const symptoms: Symptom[] = [
       "Oestrogen influences serotonin and dopamine signalling. As levels swing, mood can drop or become volatile in a way that feels unfamiliar and out of proportion to what is happening in your life.",
     recommended: [
       {
-        name: "Specialist menopause consultation",
+        name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "Distinguishes hormonal mood change from depression, which is frequently mistaken for it in midlife.",
       },
@@ -90,8 +85,8 @@ export const symptoms: Symptom[] = [
       "New or worsening anxiety, irritability and a lower tolerance for stress are common in perimenopause. Palpitations and a sense of dread can arrive without any obvious trigger.",
     recommended: [
       {
-        name: "Perimenopause assessment",
-        href: "/perimenopause-oxford",
+        name: "Menopause & perimenopause consultation",
+        href: "/menopause-clinic-oxford",
         why: "Separates hormonal anxiety from other causes and sets out what will actually change it.",
       },
       {
@@ -109,7 +104,7 @@ export const symptoms: Symptom[] = [
       "Word-finding difficulty, losing your thread mid-sentence and struggling to hold detail are recognised features of the transition. Oestrogen receptors are dense in the regions of the brain handling memory and verbal recall.",
     recommended: [
       {
-        name: "Specialist menopause consultation",
+        name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "Addresses the hormonal picture and the sleep quality that drives most of the day-to-day fog.",
       },
@@ -134,7 +129,7 @@ export const symptoms: Symptom[] = [
         why: "Intramuscular B12 bypasses digestion; many women notice a difference within 24 to 48 hours.",
       },
       {
-        name: "Specialist menopause consultation",
+        name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "Arranges the blood tests that identify treatable causes instead of leaving fatigue unexplained.",
       },
@@ -153,7 +148,7 @@ export const symptoms: Symptom[] = [
       "Falling oestrogen shifts where the body stores fat, from hips and thighs towards the abdomen, while muscle mass and insulin sensitivity decline. The same diet and exercise that worked at 35 stops working at 48.",
     recommended: [
       {
-        name: "Menopause & women's health consultation",
+        name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "Assesses whether hormonal change is driving midlife weight and body-composition shifts.",
       },
@@ -177,7 +172,7 @@ export const symptoms: Symptom[] = [
       "Oestrogen has an anti-inflammatory role and supports cartilage and connective tissue. Its decline can bring stiffness, worst in the morning, and aching in the hands, shoulders, hips and knees.",
     recommended: [
       {
-        name: "Specialist menopause consultation",
+        name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "Distinguishes menopausal arthralgia from inflammatory arthritis, which needs different treatment.",
       },
@@ -207,7 +202,7 @@ export const symptoms: Symptom[] = [
         why: "Non-surgical radiofrequency stimulates collagen to restore tissue quality and natural lubrication.",
       },
       {
-        name: "Specialist menopause consultation",
+        name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "Gynaecological assessment of the tissue, and discussion of local oestrogen options.",
       },
@@ -245,7 +240,7 @@ export const symptoms: Symptom[] = [
       "Desire in midlife is shaped by hormones, sleep, mood, physical comfort and relationship context together. Falling oestrogen and testosterone matter, but so does the experience of pain or exhaustion.",
     recommended: [
       {
-        name: "Specialist menopause consultation",
+        name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "Works through the inputs in order, including whether testosterone is worth considering.",
       },
@@ -271,7 +266,7 @@ export const symptoms: Symptom[] = [
       },
       {
         name: "Postpartum recovery",
-        href: "/postpartum-recovery-oxford",
+        href: "/conditions/intimate-health/postpartum-recovery",
         why: "Where pelvic floor weakness dates from childbirth rather than menopause alone.",
       },
     ],
@@ -285,7 +280,7 @@ export const symptoms: Symptom[] = [
       "Fluctuating oestrogen and progesterone in perimenopause can make breasts feel swollen, heavy or sore, often unpredictably, and sometimes more intensely than at any point previously.",
     recommended: [
       {
-        name: "Specialist menopause consultation",
+        name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "Examination by a GP with a background in obstetrics and gynaecology, then cyclical tenderness managed within your wider plan.",
       },
@@ -334,12 +329,7 @@ export const symptoms: Symptom[] = [
       "Cycles becoming shorter, longer, heavier or unpredictable is usually the first sign of perimenopause, as ovulation becomes less consistent and hormone levels swing from month to month.",
     recommended: [
       {
-        name: "Perimenopause assessment",
-        href: "/perimenopause-oxford",
-        why: "A full gynaecological history, and clarity on which bleeding patterns need investigating.",
-      },
-      {
-        name: "Specialist menopause consultation",
+        name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "For planning the years ahead once the pattern of change is established.",
       },
@@ -354,7 +344,7 @@ export const symptoms: Symptom[] = [
       "Oestrogen and progesterone affect gut motility and the gut microbiome. Many women notice new bloating, altered bowel habit or food sensitivities that were never an issue before.",
     recommended: [
       {
-        name: "Specialist menopause consultation",
+        name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "Excludes the causes that need excluding before anything is attributed to hormones.",
       },

@@ -1,38 +1,28 @@
-import { useState, useEffect } from "react";
-import { Phone, MessageCircle } from "lucide-react";
-import { useLocation } from "wouter";
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "wouter";
 import { useCookieBannerOpen } from "@/hooks/useCookieBannerOpen";
 import { isPainRoute, PAIN_BOOK_HREF } from "@/lib/brand";
 import { CONSULTATION_WHATSAPP_MESSAGE, whatsappHref } from "@/lib/whatsapp";
+import { TREATMENT_CATEGORY_PATHS } from "@/data/treatmentCategories";
 
-const STICKY_BAR_ROUTES = [
-  "/treatments/",
-  "/menopause-clinic",
-  "/sexual-wellness-oxford",
-  "/womens-health-oxford",
-];
-
-function hasTreatmentStickyBar(path: string): boolean {
-  return STICKY_BAR_ROUTES.some((route) => path.startsWith(route));
+// Detail pages supply contextual booking links in their own mobile bar.
+function hasTreatmentStickyBar(path: string) {
+  return (path.startsWith("/treatments/") && !TREATMENT_CATEGORY_PATHS.includes(path))
+    || ["/menopause-clinic-oxford", "/sexual-wellness-oxford", "/womens-health-oxford"].includes(path);
 }
 
-/**
- * Global conversion CTAs. Treatment landing pages already ship their own sticky bar;
- * elsewhere we show a mobile Book + Call + WhatsApp bar and a desktop floating Book.
- * Hidden while the cookie banner is open so Reject/Accept stay usable.
- */
 export default function FloatingButtons() {
-  const [visible, setVisible] = useState(false);
   const [location] = useLocation();
+  if (!location || location === "/" || hasTreatmentStickyBar(location)) return null;
+  return <MobileActions pain={isPainRoute(location)} />;
+}
+
+function MobileActions({ pain }: { pain: boolean }) {
+  const [visible, setVisible] = useState(false);
   const cookieBannerOpen = useCookieBannerOpen();
-  const pain = isPainRoute(location);
-  const hasSticky = hasTreatmentStickyBar(location);
-  const bookHref = pain ? PAIN_BOOK_HREF : "/book";
-  const whatsappUrl = whatsappHref(CONSULTATION_WHATSAPP_MESSAGE);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 300);
+    const onScroll = () => setVisible(window.scrollY > 380);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
@@ -40,55 +30,33 @@ export default function FloatingButtons() {
 
   if (cookieBannerOpen || !visible) return null;
 
-  // Treatment pages: their StickyBar covers mobile; keep a desktop Book chip only.
-  if (hasSticky) {
-    return (
-      <a
-        href={bookHref}
-        aria-label="Book a consultation"
-        className="js-book-cta hidden md:inline-flex fixed bottom-6 right-6 z-50 items-center rounded-full bg-primary text-white px-5 py-3 text-sm font-medium shadow-md hover:bg-primary/90 transition-colors"
-      >
-        Book
-      </a>
-    );
-  }
-
   return (
     <>
-      {/* Reserve space so content is not hidden behind the mobile sticky bar */}
-      <div className="md:hidden h-16" aria-hidden="true" />
-      <div className="md:hidden fixed bottom-0 left-0 right-0 bg-background border-t border-border shadow-lg z-[45] safe-area-pb">
-        <div className="px-4 py-3 flex items-center gap-2">
-          <a href={bookHref} className="js-book-cta flex-1" aria-label="Book a consultation">
-            <Button className="w-full bg-primary text-white hover:bg-primary/90 rounded-full h-10 text-sm font-medium">
-              Book
-            </Button>
-          </a>
-          <a href="tel:+447739309380" className="js-call-cta" aria-label="Call the clinic">
-            <Button variant="outline" size="icon" className="h-10 w-10 rounded-full flex-shrink-0">
-              <Phone size={18} />
-            </Button>
+      <div className="h-[calc(3.75rem+env(safe-area-inset-bottom))] md:hidden" aria-hidden />
+      <nav
+        aria-label="Appointment options"
+        className="practice-mobile fixed inset-x-0 bottom-0 z-[45] bg-background pb-[env(safe-area-inset-bottom)] text-primary md:hidden"
+      >
+        <div className="grid grid-cols-[1.25fr_1fr_1.25fr] items-center border-t border-primary/20 px-4 py-2 text-center text-[13px] font-medium tracking-wide">
+          <Link
+            href={pain ? PAIN_BOOK_HREF : "/book"}
+            className="js-book-cta grid min-h-11 place-items-center bg-primary text-background hover:bg-foreground"
+          >
+            Book
+          </Link>
+          <a className="js-call-cta grid min-h-11 place-items-center hover:underline" href="tel:+447739309380">
+            Call
           </a>
           <a
-            href={whatsappUrl}
-            className="js-whatsapp-cta"
+            className="js-whatsapp-cta grid min-h-11 place-items-center hover:underline"
+            href={whatsappHref(CONSULTATION_WHATSAPP_MESSAGE)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="WhatsApp the clinic"
           >
-            <Button variant="outline" size="icon" className="h-10 w-10 rounded-full flex-shrink-0">
-              <MessageCircle size={18} />
-            </Button>
+            WhatsApp
           </a>
         </div>
-      </div>
-      <a
-        href={bookHref}
-        aria-label="Book a consultation"
-        className="js-book-cta hidden md:inline-flex fixed bottom-6 right-6 z-50 items-center rounded-full bg-primary text-white px-5 py-3 text-sm font-medium shadow-md hover:bg-primary/90 transition-colors"
-      >
-        Book
-      </a>
+      </nav>
     </>
   );
 }

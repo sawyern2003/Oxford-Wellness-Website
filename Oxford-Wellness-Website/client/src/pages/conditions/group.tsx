@@ -1,27 +1,29 @@
 import { Link, useRoute } from "wouter";
-import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/useSEO";
 import { useBreadcrumbSchema } from "@/hooks/useBreadcrumbSchema";
-import DirectoryCard from "@/components/directory/DirectoryCard";
-import NotFound from "@/pages/not-found";
 import {
-  CONDITION_GROUPS,
-  conditionCatalogCards,
-  conditionOneLiner,
-  conditionPath,
-  getConditionsByGroup,
-  type ConditionGroupId,
-} from "@/data/conditions";
+  BookLink,
+  ConditionRow,
+  ConsultationInvitation,
+  ConditionGuide,
+  textLink,
+} from "@/components/conditions/ConditionGuide";
+import NotFound from "@/pages/not-found";
+import { CONDITION_GROUPS, getConditionsByGroup } from "@/data/conditions";
 
-const GROUP_IDS = new Set(CONDITION_GROUPS.map((g) => g.id));
+const firstSteps = {
+  midlife: { label: "Women’s health consultations", href: "/womens-health-oxford" },
+  "intimate-health": { label: "Intimate health consultations", href: "/sexual-wellness-oxford" },
+  skin: { label: "Skin consultations", href: "/skin-consultation" },
+  body: { label: "Ask which appointment to book", href: "/contact" },
+};
 
 export default function ConditionGroupHub({ group: groupProp }: { group?: string }) {
   const [, params] = useRoute("/conditions/:group");
-  const groupId = (groupProp ?? params?.group ?? "") as ConditionGroupId;
-  const isValid = GROUP_IDS.has(groupId);
+  const groupId = groupProp ?? params?.group ?? "";
   const group = CONDITION_GROUPS.find((g) => g.id === groupId);
-  const items = isValid ? getConditionsByGroup(groupId) : [];
-  const artByHref = new Map(conditionCatalogCards().map((c) => [c.href, c]));
+  const crumbs = [{ name: "Conditions", path: "/conditions" }];
+  if (group) crumbs.push({ name: group.title, path: `/conditions/${group.id}` });
 
   useSEO({
     title: group
@@ -30,82 +32,41 @@ export default function ConditionGroupHub({ group: groupProp }: { group?: string
     description: group?.intro ?? "Browse conditions at The Oxford Wellness Doctor.",
     canonical: `https://www.theoxfordwellnessdoctor.com/conditions/${groupId || ""}`,
   });
-  useBreadcrumbSchema(
-    group
-      ? [
-          { name: "Conditions", path: "/conditions" },
-          { name: group.title, path: `/conditions/${groupId}` },
-        ]
-      : [{ name: "Conditions", path: "/conditions" }],
-  );
+  useBreadcrumbSchema(crumbs);
 
-  if (!isValid || !group) {
+  if (!group) {
     return <NotFound />;
   }
 
+  const items = getConditionsByGroup(group.id);
+  const firstStep = firstSteps[group.id];
+
   return (
-    <div className="min-h-screen bg-background pt-28">
-      <header className="container-page pb-10 md:pb-14">
-        <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-foreground">
-          <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-            <li>
-              <Link href="/" className="hover:text-primary">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link href="/conditions" className="hover:text-primary">
-                Conditions
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-foreground">{group.title}</li>
-          </ol>
-        </nav>
-
-        <h1 className="mb-5 text-4xl text-foreground md:text-5xl">{group.title}</h1>
-        <p className="max-w-[62ch] text-[15px] leading-relaxed text-muted-foreground">
-          {group.intro}
-        </p>
-      </header>
-
-      <section className="container-page pb-16 md:pb-20">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((condition) => {
-            const art = artByHref.get(conditionPath(condition));
-            return (
-              <DirectoryCard
-                key={condition.slug}
-                card={{
-                  name: condition.name,
-                  href: conditionPath(condition),
-                  description: conditionOneLiner(condition),
-                  image: art?.image ?? condition.cardImage,
-                  imageAlt: art?.imageAlt ?? condition.cardAlt,
-                  imageWidth: art?.imageWidth ?? condition.cardWidth,
-                  imageHeight: art?.imageHeight ?? condition.cardHeight,
-                  ctaLabel: "Read more",
-                }}
-              />
-            );
-          })}
+    <div className="field-guide home-paper">
+      <ConditionGuide
+        crumbs={crumbs}
+        group={group.id}
+        title={<>{group.title} <em>concerns</em></>}
+        intro={group.intro}
+        links={<Link href="/conditions#condition-search" className={textLink}>Search all conditions</Link>}
+      >
+        <div className="guide-links mt-6">
+          <BookLink />
+          <Link href={firstStep.href} className={`${textLink} text-sm`}>{firstStep.label}</Link>
         </div>
-      </section>
-
-      <section className="border-t border-border/50 py-14 md:py-20">
-        <div className="container-page max-w-xl">
-          <h2 className="text-2xl text-foreground md:text-3xl">Book a consultation</h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-            Prefer to talk it through first? Book with Dr Inga Taganova, GP.
+        <section className="guide-group">
+          <h2 className="guide-heading">
+            What have you <em>noticed?</em>
+          </h2>
+          <p className="guide-description">
+            Choose a concern to read about common signs and what to expect at a consultation.
           </p>
-          <Link href="/book" className="mt-6 inline-block">
-            <Button className="h-11 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-              Book a consultation
-            </Button>
-          </Link>
-        </div>
-      </section>
+          <ul className="guide-entries mt-5">
+            {items.map((condition) => <ConditionRow key={condition.slug} condition={condition} />)}
+          </ul>
+        </section>
+      </ConditionGuide>
+      <ConsultationInvitation />
     </div>
   );
 }

@@ -93,19 +93,21 @@ function injectModulePreloads(html: string, hrefs: string[]): string {
   return html.replace("</head>", `    ${tags}\n  </head>`);
 }
 
-/** Homepage-only LCP preload (keep in sync with heroImage.ts). */
+import { heroImage } from "../client/src/components/home/heroImage";
+
+/** Homepage-only LCP preload. */
 const HOME_HERO_LCP_PRELOAD = `<link
       rel="preload"
       as="image"
-      type="image/avif"
-      imagesrcset="/images/hero/dr-inga-about-640.avif 640w, /images/hero/dr-inga-about-960.avif 960w, /images/hero/dr-inga-about-1280.avif 1280w"
-      imagesizes="(min-width: 1024px) min(42vw, 720px), 92vw"
+      type="image/webp"
+      imagesrcset="${heroImage.srcSet}"
+      imagesizes="${heroImage.sizes}"
       fetchpriority="high"
     />`;
 
 function injectHomeHeroPreload(html: string, pagePath: string): string {
   if (pagePath !== "/") return html;
-  if (html.includes('rel="preload"') && html.includes("imagesrcset=") && html.includes("dr-inga-about-")) {
+  if (html.includes(`imagesrcset="${heroImage.srcSet}"`)) {
     return html;
   }
   return html.replace("</head>", `    ${HOME_HERO_LCP_PRELOAD}\n  </head>`);

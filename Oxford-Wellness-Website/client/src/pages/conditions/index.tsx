@@ -1,34 +1,29 @@
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/useSEO";
 import { useBreadcrumbSchema } from "@/hooks/useBreadcrumbSchema";
-import DirectoryCard from "@/components/directory/DirectoryCard";
-import DirectoryFilters from "@/components/directory/DirectoryFilters";
+import {
+  ConditionRow,
+  ConsultationInvitation,
+  BookLink,
+  ConditionGuide,
+  paintings,
+  textLink,
+} from "@/components/conditions/ConditionGuide";
+import { GuideSearch } from "@/components/treatments/FieldGuide";
 import {
   CONDITION_GROUPS,
-  conditionCatalogCards,
-  conditionOneLiner,
   conditionPath,
-  conditions,
-  conditionsHubIntro,
   getJumpConditions,
-  type ConditionPageData,
+  type ConditionGroupId,
 } from "@/data/conditions";
+import { searchConditions } from "./search";
 
-function matchesSearch(condition: ConditionPageData, query: string): boolean {
-  if (!query) return true;
-  const q = query.toLowerCase();
-  return (
-    condition.name.toLowerCase().includes(q) ||
-    condition.intro.toLowerCase().includes(q) ||
-    condition.signs.some((s) => s.toLowerCase().includes(q))
-  );
-}
+const crumbs = [{ name: "Conditions", path: "/conditions" }];
 
 export default function ConditionsDirectory() {
   const [search, setSearch] = useState("");
-  const [activeGroup, setActiveGroup] = useState<string>("all");
+  const [activeGroup, setActiveGroup] = useState<ConditionGroupId | "all">("all");
 
   useSEO({
     title: "Conditions | The Oxford Wellness Doctor",
@@ -36,171 +31,110 @@ export default function ConditionsDirectory() {
       "Browse common midlife, intimate, skin and body conditions. Doctor-led consultations with Dr Inga Taganova, GP, in Oxford.",
     canonical: "https://www.theoxfordwellnessdoctor.com/conditions",
   });
-  useBreadcrumbSchema([{ name: "Conditions", path: "/conditions" }]);
+  useBreadcrumbSchema(crumbs);
 
-  const artBySlug = useMemo(() => {
-    const map = new Map(
-      conditionCatalogCards().map((card) => [card.href, card] as const),
-    );
-    return map;
-  }, []);
+  const query = search.trim();
+  const matches = useMemo(() => searchConditions(query), [query]);
+  const groups = CONDITION_GROUPS.map((group) => ({
+    ...group,
+    items: matches.filter(({ condition }) => condition.group === group.id),
+  }));
+  const selected = groups.find((group) => group.id === activeGroup);
+  const visible = selected?.items ?? matches;
+  const shortcuts = getJumpConditions().filter((item) => !selected || item.group === selected.id);
 
-  const filtered = useMemo(
-    () => conditions.filter((c) => matchesSearch(c, search.trim())),
-    [search],
-  );
-
-  const filterOptions = useMemo(() => {
-    const allCount = filtered.length;
-    return [
-      { id: "all", label: "All", count: allCount },
-      ...CONDITION_GROUPS.map((group) => ({
-        id: group.id,
-        label: group.title,
-        count: filtered.filter((c) => c.group === group.id).length,
-      })),
-    ];
-  }, [filtered]);
-
-  const visibleGroups = useMemo(() => {
-    const groups =
-      activeGroup === "all"
-        ? CONDITION_GROUPS
-        : CONDITION_GROUPS.filter((g) => g.id === activeGroup);
-
-    return groups
-      .map((group, index) => {
-        const cards = filtered.filter((c) => c.group === group.id);
-        return { group, cards, sectionNumber: index + 1 };
-      })
-      .filter((section) => section.cards.length > 0);
-  }, [activeGroup, filtered]);
-
-  const jumpConditions = useMemo(() => {
-    const visibleSlugs = new Set(
-      filtered
-        .filter((c) => activeGroup === "all" || c.group === activeGroup)
-        .map((c) => c.slug),
-    );
-    return getJumpConditions().filter((c) => visibleSlugs.has(c.slug));
-  }, [filtered, activeGroup]);
+  function reset() {
+    setSearch("");
+    setActiveGroup("all");
+    document.getElementById("condition-search")?.focus();
+  }
 
   return (
-    <div className="min-h-screen bg-background pt-28">
-      <header className="container-page pb-8 md:pb-10">
-        <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-foreground">
-          <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-            <li>
-              <Link href="/" className="hover:text-primary">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-foreground">Conditions</li>
-          </ol>
-        </nav>
-
-        <h1 className="mb-5 text-4xl text-foreground md:text-5xl">Conditions</h1>
-        <p className="mb-8 max-w-[62ch] text-[15px] leading-relaxed text-muted-foreground">
-          {conditionsHubIntro}
-        </p>
-
-        <DirectoryFilters
-          options={filterOptions}
-          activeId={activeGroup}
-          onChange={setActiveGroup}
-          search={search}
-          onSearchChange={setSearch}
-          searchPlaceholder="Search conditions"
-        />
-
-        {jumpConditions.length ? (
-          <div className="mt-6">
-            <p className="mb-3 text-sm text-muted-foreground">Jump to</p>
-            <div className="flex flex-wrap gap-2">
-              {jumpConditions.map((condition) => (
-                <Link
-                  key={condition.slug}
-                  href={conditionPath(condition)}
-                  className="rounded-full border border-border/70 bg-card/60 px-3.5 py-1.5 text-sm text-foreground transition-colors hover:border-primary/40 hover:text-primary"
-                >
-                  {condition.name}
-                </Link>
+    <div className="field-guide home-paper">
+      <ConditionGuide
+        crumbs={crumbs}
+        group={selected?.id ?? visible[0]?.condition.group ?? "midlife"}
+        title={<>Conditions <em>&amp; symptoms</em></>}
+        intro="Start with a change you’ve noticed. Each guide explains common signs and what you can discuss with Dr Inga Taganova, GP."
+        links={<>
+          <BookLink />
+          <Link href="/treatments" className="clinic-link">Browse treatments</Link>
+        </>}
+      >
+        <GuideSearch id="condition-search" resultsId="condition-results" label="What have you noticed?"
+          placeholder="Try “night sweats”" query={search} onChange={setSearch} />
+        {!query && shortcuts.length > 0 && (
+          <details className="mt-4 text-sm text-primary">
+            <summary className="cursor-pointer py-1.5 font-medium hover:underline">Common concerns</summary>
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-3">
+              {shortcuts.map((item) => (
+                <Link key={item.slug} href={conditionPath(item)} className={textLink}>{item.name}</Link>
               ))}
             </div>
-          </div>
-        ) : null}
-      </header>
-
-      <div className="space-y-16 pb-16 md:space-y-20 md:pb-20">
-        {visibleGroups.length === 0 ? (
-          <p className="container-page text-[15px] text-muted-foreground">
-            No conditions match that search. Try a different word, or{" "}
-            <Link href="/book" className="text-primary underline underline-offset-4">
-              book a consultation
-            </Link>
-            .
-          </p>
-        ) : (
-          visibleGroups.map(({ group, cards, sectionNumber }) => (
-            <section key={group.id} className="container-page">
-              <div className="mb-8 max-w-2xl">
-                <p className="mb-2 text-sm text-muted-foreground">
-                  Section {String(sectionNumber).padStart(2, "0")}
-                </p>
-                <div className="flex flex-wrap items-end justify-between gap-3">
-                  <h2 className="text-3xl text-foreground md:text-4xl">{group.title}</h2>
-                  <Link
-                    href={`/conditions/${group.id}`}
-                    className="text-sm font-medium text-primary hover:underline underline-offset-4"
-                  >
-                    View {group.title.toLowerCase()} hub
-                  </Link>
-                </div>
-                <p className="mt-3 max-w-[52ch] text-[15px] leading-relaxed text-muted-foreground">
-                  {group.intro}
-                </p>
-              </div>
-
-              <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-                {cards.map((condition) => {
-                  const art = artBySlug.get(conditionPath(condition));
-                  return (
-                    <DirectoryCard
-                      key={condition.slug}
-                      card={{
-                        name: condition.name,
-                        href: conditionPath(condition),
-                        description: conditionOneLiner(condition),
-                        image: art?.image ?? condition.cardImage,
-                        imageAlt: art?.imageAlt ?? condition.cardAlt,
-                        imageWidth: art?.imageWidth ?? condition.cardWidth,
-                        imageHeight: art?.imageHeight ?? condition.cardHeight,
-                        ctaLabel: "Read more",
-                      }}
-                    />
-                  );
-                })}
-              </div>
-            </section>
-          ))
+          </details>
         )}
-      </div>
-
-      <section className="border-t border-border/50 py-14 md:py-20">
-        <div className="container-page max-w-xl">
-          <h2 className="text-2xl text-foreground md:text-3xl">Not sure which fits?</h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-            Start with a conversation with Dr Inga Taganova, GP. You do not need a treatment name to
-            book.
-          </p>
-          <Link href="/book" className="mt-6 inline-block">
-            <Button className="h-11 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-              Book a consultation
-            </Button>
-          </Link>
+        <div role="group" aria-label="Filter by area" className="guide-filters">
+            {[{ id: "all" as const, title: "All", items: matches }, ...groups].map((group) => (
+              <button
+                key={group.id}
+                type="button"
+                aria-pressed={activeGroup === group.id}
+                onClick={() => setActiveGroup(group.id)}
+              >
+                {group.title} <sup>{group.items.length}</sup>
+              </button>
+            ))}
         </div>
-      </section>
+        <div id="condition-results" tabIndex={-1} className="guide-results">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 text-sm">
+            <p role="status" aria-atomic="true" className={selected || query ? "min-w-0 break-words text-muted-foreground" : "sr-only"}>
+              {visible.length} {visible.length === 1 ? "condition" : "conditions"}
+              {selected && ` in ${selected.title}`}{query && ` matching “${query}”`}
+            </p>
+            {(selected || query) && <button onClick={reset} className={`${textLink} py-2`}>Clear all</button>}
+          </div>
+        {!visible.length ? (
+          <section className="max-w-xl py-9">
+            <h2 className="text-4xl text-primary">No matching concerns</h2>
+            <p className="mt-4 text-base leading-relaxed">
+              {matches.length ? (
+                <button onClick={() => setActiveGroup("all")} className={textLink}>
+                  Show matches in other areas
+                </button>
+              ) : (
+                <>Try a shorter search, such as “sleep” or “skin”, or <button onClick={reset} className={textLink}>browse all conditions</button>.</>
+              )}
+            </p>
+          </section>
+        ) : (
+          <div>
+            {(query && !selected
+              ? [{ id: "search", title: "Search results", intro: "", items: visible }]
+              : selected ? [selected] : groups
+            ).map(({ id, title, intro, items }) => (
+              <section key={id} data-plate={items.length ? paintings[items[0].condition.group] : undefined} className="guide-group">
+                <h2 className="guide-heading">{title}</h2>
+                {intro && <p className="guide-description">{intro}</p>}
+                <ul className="guide-entries mt-5">
+                  {items.map(({ condition, description }) => (
+                    <ConditionRow key={condition.slug} condition={condition} description={description} />
+                  ))}
+                </ul>
+                <div className="guide-links mt-3 justify-between">
+                  {intro && (
+                    <Link href={`/conditions/${id}`} className={textLink}>
+                      Explore {title.toLowerCase()} concerns
+                    </Link>
+                  )}
+                  <a href="#condition-search" className={textLink}>Back to search</a>
+                </div>
+              </section>
+            ))}
+          </div>
+        )}
+        </div>
+      </ConditionGuide>
+      <ConsultationInvitation />
     </div>
   );
 }

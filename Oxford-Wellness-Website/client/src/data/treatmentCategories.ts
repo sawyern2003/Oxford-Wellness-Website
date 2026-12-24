@@ -14,6 +14,7 @@ import menuWeightBody from "@/assets/treatments/menu-weight-body.jpg";
 import journeyBotanical from "@/assets/journey-botanical.png";
 import journeyDoorway from "@/assets/journey-doorway.png";
 import journeyNotebook from "@/assets/journey-notebook.png";
+import { firstVisits } from "./firstVisits";
 
 export type CatalogCard = {
   name: string;
@@ -66,6 +67,8 @@ function card(
   };
 }
 
+const [assessment, skinConsultation, menopause, generalHealth] = firstVisits;
+
 export const treatmentsHubIntro =
   "Doctor-led care for women's health, skin and body at Belsyre Court in Oxford. Browse by category, then book a consultation with Dr Inga Taganova, GP.";
 
@@ -92,27 +95,27 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
         title: "Consultations and care",
         cards: [
           card(
-            "Menopause consultation",
-            "/menopause-clinic-oxford",
-            "Assessment of midlife symptoms and a clear plan for next steps.",
-            typeWomensHealth,
-            "Watercolour of an olive branch and blossom",
-            "From £275",
-          ),
-          card(
-            "Perimenopause consultation",
-            "/perimenopause-oxford",
-            "Support for irregular cycles, fatigue and early midlife change.",
+            assessment.name,
+            assessment.href,
+            "20 minutes to discuss a concern by video or in person.",
             menuWomensHealth,
             "Watercolour study for women's health",
+            assessment.fee,
           ),
           card(
-            "Women's health consultation",
-            "/womens-health-oxford",
-            "A broader review of hormones, energy and wellbeing.",
+            menopause.name,
+            menopause.href,
+            "One consultation for symptoms of perimenopause or menopause.",
+            typeWomensHealth,
+            "Watercolour of an olive branch and blossom",
+            menopause.fee,
+          ),
+          card(
+            generalHealth.name,
+            generalHealth.href,
+            "Contact the clinic to discuss a general health concern and arrange a visit.",
             typeFillers,
             "Watercolour of a dusty-rose peony",
-            "From £275",
           ),
           card(
             "Vitamin B12",
@@ -139,7 +142,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
     name: "Intimate health",
     title: "Intimate Health | The Oxford Wellness Doctor",
     metaDescription:
-      "Confidential intimate health care in Oxford, including consultation, postpartum recovery, Forma V and Neauvia N Rose with Dr Inga Taganova, GP.",
+      "Confidential intimate health care in Oxford, including consultation, Forma V and Neauvia N Rose with Dr Inga Taganova, GP.",
     intro:
       "Private care for dryness, discomfort and changes in intimate wellbeing. Suitability for any procedure is decided after assessment.",
     heroImage: typeFillers,
@@ -158,13 +161,6 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             typeRejuvenation,
             "Watercolour of olive leaves and a blush flower",
             "From £150",
-          ),
-          card(
-            "Postpartum recovery",
-            "/postpartum-recovery-oxford",
-            "Doctor-led guidance on recovery, comfort and wellbeing after birth.",
-            menuWomensHealth,
-            "Watercolour study for women's health",
           ),
           card(
             "Forma V",
@@ -226,6 +222,20 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
     heroWidth: HERO_W,
     heroHeight: HERO_H,
     rows: [
+      {
+        id: "skin-consultation",
+        title: "Consultations",
+        cards: [
+          card(
+            skinConsultation.name,
+            skinConsultation.href,
+            "45 minutes to discuss your skin and whether treatment is right for you.",
+            menuSkincarePortrait,
+            "Watercolour portrait with eyes closed",
+            skinConsultation.fee,
+          ),
+        ],
+      },
       {
         id: "injectables",
         title: "Injectables",
@@ -328,7 +338,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             "Intense pulsed light for pigment and redness.",
             menuWomensFigure,
             "Watercolour of a female figure with vine leaves",
-            "From £175",
+            "Small area £175",
           ),
           card(
             "Chemical peels",
@@ -361,7 +371,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
     name: "Body",
     title: "Body Treatments | The Oxford Wellness Doctor",
     metaDescription:
-      "Forma Plus and InMode FX body treatments for skin firming and texture with Dr Inga Taganova, GP, in Oxford.",
+      "Forma Plus and InMode Body FX treatments for skin firming and texture with Dr Inga Taganova, GP, in Oxford.",
     intro:
       "Non-surgical body treatments for skin firming and surface texture, planned after consultation.",
     heroImage: menuWeightScale,
@@ -382,7 +392,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             "From £250",
           ),
           card(
-            "InMode FX",
+            "InMode Body FX",
             "/treatments/inmode-fx-skin-tightening-oxford",
             "Body treatment for firmness and the look of cellulite.",
             menuWeightBody,

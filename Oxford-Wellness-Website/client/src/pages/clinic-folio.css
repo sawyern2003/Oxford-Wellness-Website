@@ -1,0 +1,144 @@
+.clinic-folio {
+  min-height: 100vh;
+  overflow-x: clip;
+  padding-block: calc(5rem + clamp(2rem, 5vw, 5rem)) clamp(5rem, 9vw, 9rem);
+  color: hsl(var(--primary));
+}
+
+.clinic-folio :is(h1, h2, h3) {
+  font-weight: 400 !important;
+  line-height: 1.04;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.clinic-folio h1 { font-size: clamp(3rem, 6.5vw, 5.75rem); }
+.clinic-folio h2 { font-size: clamp(2.35rem, 4vw, 3.5rem); }
+.clinic-folio h3 { font-size: 1.6rem; }
+.clinic-folio :is(h1, h2) em { letter-spacing: -.015em; }
+.clinic-folio .clinic-action { border-radius: 0; }
+
+.folio-plate {
+  display: block;
+  height: auto;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* The illustrations turn slightly as they pass the reader. Keep a static
+   plate in browsers without view timelines and for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .folio-plate {
+      animation: folio-turn linear both;
+      animation-timeline: view();
+      transform-origin: 55% 80%;
+    }
+    .folio-sprig { animation-name: folio-sway; }
+  }
+}
+
+@keyframes folio-turn {
+  from { transform: perspective(1000px) translateY(1rem) rotateY(-5deg) scale(.96); }
+  to { transform: perspective(1000px) translateY(-1rem) rotateY(4deg) scale(1.025); }
+}
+
+@keyframes folio-sway {
+  from { transform: perspective(800px) rotate(-6deg) rotateY(12deg) scale(.97); }
+  to { transform: perspective(800px) rotate(6deg) rotateY(-9deg) scale(1.05); }
+}
+
+.folio-sprig {
+  position: absolute;
+  top: -1.5rem;
+  right: -5%;
+  width: 29%;
+}
+
+.folio-book h1 { font-size: clamp(2.6rem, 5.2vw, 4.6rem); }
+.folio-book .folio-sprig {
+  width: clamp(6rem, 14vw, 10rem);
+  right: -1%;
+  top: -.6rem;
+}
+
+.folio-fees h2 { font-size: clamp(2.25rem, 3.55vw, 3rem); }
+
+.folio-street {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  margin: 1.5rem auto 0;
+  max-width: 24rem;
+  pointer-events: none;
+}
+.folio-street img:first-child { width: 42%; margin-right: -8%; }
+.folio-street img:last-child { width: 62%; }
+
+/* Let the existing map and its travel notes sit on the same sheet. */
+.folio-contact #parking .overflow-hidden {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.folio-contact #parking .overflow-hidden > div { border-color: hsl(var(--primary) / .2); }
+.folio-contact #parking h3 { font-size: 1.4rem; }
+
+.folio-team > section + section { margin-top: clamp(5rem, 11vw, 11rem); }
+.folio-team h2 { font-size: clamp(2.75rem, 5vw, 4.5rem); }
+.folio-founder {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+.folio-founder > img { width: min(62%, 16rem); }
+.folio-founder blockquote {
+  font-size: clamp(2.1rem, 3.75vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+@media (min-width: 48rem) {
+  .folio-street {
+    position: absolute;
+    inset: auto -10% 0;
+    justify-content: space-between;
+    max-width: none;
+  }
+  .folio-street img:first-child { width: 23%; margin: 0; }
+  .folio-street img:last-child { width: 26%; }
+
+  .folio-founder {
+    grid-template-columns: 44% 56%;
+    grid-template-rows: auto 1fr;
+    text-align: left;
+  }
+  .folio-founder > img {
+    grid-area: 1 / 1 / 3 / 2;
+    width: 102%;
+    max-width: none;
+    margin-top: 2rem;
+    align-self: center;
+  }
+  .folio-founder > header { grid-area: 1 / 1 / 2 / 3; width: 71%; justify-self: end; }
+  .folio-founder > header p { margin-left: 20%; }
+  .folio-founder > div { grid-area: 2 / 2; align-self: center; padding-left: 7%; }
+  .folio-founder h1 { font-size: clamp(3.5rem, 8.4vw, 7.25rem); }
+}
+
+@media (max-width: 47.99rem) {
+  .folio-sprig {
+    top: -.75rem;
+    right: -2.5rem;
+    width: min(42%, 9rem);
+  }
+  .folio-book .folio-sprig {
+    right: -1rem;
+    width: min(28%, 6rem);
+  }
+  .folio-book h1 { min-height: 4.5rem; }
+  .folio-fees h1 em { display: block; }
+  .folio-team .clinic-action { padding-inline: 1rem; }
+}

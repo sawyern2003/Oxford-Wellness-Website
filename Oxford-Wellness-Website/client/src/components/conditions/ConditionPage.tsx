@@ -1,9 +1,8 @@
+import { ArrowRight } from "lucide-react";
 import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/useSEO";
 import { useBreadcrumbSchema } from "@/hooks/useBreadcrumbSchema";
 import {
-  conditionCatalogCards,
   conditionOneLiner,
   conditionPath,
   getCondition,
@@ -11,175 +10,132 @@ import {
   getRelatedConditions,
   type ConditionPageData,
 } from "@/data/conditions";
-import type { CatalogCard } from "@/data/treatmentCategories";
-import { TREATMENT_CATEGORIES } from "@/data/treatmentCategories";
-import PortraitCarousel from "@/components/treatments/PortraitCarousel";
-import DirectoryCard from "@/components/directory/DirectoryCard";
+import { findCatalogCardByHref } from "@/data/treatmentCategories";
+import { DetailDisclosure } from "@/components/treatments/DetailContent";
+import { BookLink, ConsultationInvitation, ConditionGuide, textLink } from "./ConditionGuide";
 
 type ConditionPageProps = {
   condition: ConditionPageData;
 };
 
-function relatedTreatmentCards(condition: ConditionPageData): CatalogCard[] {
-  const allCards = TREATMENT_CATEGORIES.flatMap((c) => c.rows.flatMap((r) => r.cards));
-
-  return condition.related.map((link) => {
-    const match = allCards.find((card) => card.href === link.href);
-    if (match) {
-      return { ...match, name: link.label };
-    }
-    return {
-      name: link.label,
-      href: link.href,
-      description: "Doctor-led care at The Oxford Wellness Doctor.",
-      image: null,
-      imageAlt: "",
-      imageWidth: 600,
-      imageHeight: 800,
-    };
-  });
-}
-
 export default function ConditionPage({ condition }: ConditionPageProps) {
   const groupTitle = getGroupTitle(condition.group);
   const path = conditionPath(condition);
-  const relatedTreatments = relatedTreatmentCards(condition);
-  const artByHref = new Map(conditionCatalogCards().map((c) => [c.href, c]));
-  const relatedConditions = getRelatedConditions(condition)
-    .slice(0, 6)
-    .map((link) => {
-      const slug = link.href.split("/").pop() ?? "";
-      const full = getCondition(slug);
-      const art = artByHref.get(link.href);
-      return {
-        name: link.label,
-        href: link.href,
-        description: full ? conditionOneLiner(full) : `Also in ${groupTitle.toLowerCase()}.`,
-        image: art?.image ?? full?.cardImage,
-        imageAlt: art?.imageAlt ?? full?.cardAlt,
-        imageWidth: art?.imageWidth ?? full?.cardWidth,
-        imageHeight: art?.imageHeight ?? full?.cardHeight,
-        ctaLabel: "Read more",
-      };
-    });
+  const relatedConditions = getRelatedConditions(condition);
+  const crumbs = [
+    { name: "Conditions", path: "/conditions" },
+    { name: groupTitle, path: `/conditions/${condition.group}` },
+    { name: condition.name, path },
+  ];
 
   useSEO({
     title: condition.title,
     description: condition.metaDescription,
     canonical: `https://www.theoxfordwellnessdoctor.com${path}`,
   });
-  useBreadcrumbSchema([
-    { name: "Conditions", path: "/conditions" },
-    { name: groupTitle, path: `/conditions/${condition.group}` },
-    { name: condition.name, path },
-  ]);
+  useBreadcrumbSchema(crumbs);
 
   return (
-    <div className="min-h-screen bg-background pt-28">
-      <header className="container-page pb-6 md:pb-8">
-        <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-foreground">
-          <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-            <li>
-              <Link href="/" className="hover:text-primary">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link href="/conditions" className="hover:text-primary">
-                Conditions
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link href={`/conditions/${condition.group}`} className="hover:text-primary">
-                {groupTitle}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="text-foreground">{condition.name}</li>
-          </ol>
-        </nav>
+    <article className="field-guide home-paper">
+      <ConditionGuide
+        crumbs={crumbs}
+        group={condition.group}
+        title={condition.name}
+        intro={condition.intro}
+        links={<Link href="/conditions#condition-search" className={textLink}>Search all conditions</Link>}
+      >
+        <div className="guide-links mt-6">
+          <BookLink />
+          <a href="#consultation" className={`${textLink} text-sm`}>What to expect</a>
+        </div>
 
-        <h1 className="mb-5 max-w-2xl text-4xl text-foreground md:text-5xl">{condition.name}</h1>
-        <p className="max-w-[62ch] text-[15px] leading-relaxed text-muted-foreground whitespace-pre-line">
-          {condition.intro}
-        </p>
-      </header>
-
-      <section className="border-t border-border/50 bg-[#F5ECDC]/55 pt-8 pb-12 md:pt-10 md:pb-14">
-        <div className="container-page max-w-2xl">
-          <h2 className="mb-6 text-2xl text-foreground md:text-3xl">{condition.signsHeading}</h2>
-          <ul className="space-y-3 text-[15px] leading-relaxed text-muted-foreground">
+        <section className="guide-chapter">
+          <h2 className="guide-heading">{condition.signsHeading}</h2>
+          <ul className="list-disc space-y-3 pl-5 marker:text-primary">
             {condition.signs.map((sign) => (
-              <li key={sign} className="flex gap-3">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/50" aria-hidden="true" />
-                <span>{sign}</span>
-              </li>
+              <li key={sign} className="pl-2">{sign}</li>
             ))}
           </ul>
-        </div>
-      </section>
+        </section>
 
-      <section className="py-12 md:py-16">
-        <div className="container-page max-w-2xl">
-          <h2 className="mb-5 text-2xl text-foreground md:text-3xl">
-            {condition.consultationHeading}
-          </h2>
-          <div className="space-y-4 text-[15px] leading-relaxed text-muted-foreground">
-            {condition.consultationBody.map((para) => (
-              <p key={para.slice(0, 48)}>{para}</p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {relatedTreatments.length ? (
-        <PortraitCarousel title="Explore treatment options" cards={relatedTreatments} />
-      ) : null}
-
-      {relatedConditions.length ? (
-        <section className="border-t border-border/40 py-12 md:py-16">
-          <div className="container-page">
-            <h2 className="mb-8 text-2xl text-foreground md:text-3xl">Related conditions</h2>
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {relatedConditions.map((card) => (
-                <DirectoryCard key={card.href} card={card} />
-              ))}
+        <section id="consultation" className="guide-chapter">
+          <h2 className="guide-heading">{condition.consultationHeading}</h2>
+          <div className="space-y-5">
+            {condition.consultationBody.map((para) => <p key={para}>{para}</p>)}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-2 text-sm">
+              <Link href="/contact" className={textLink}>Ask which appointment to book</Link>
+              <Link href="/pricing" className={textLink}>View fees</Link>
             </div>
           </div>
         </section>
-      ) : null}
 
-      {condition.faqs.length ? (
-        <section className="border-t border-border/40 py-12 md:py-16">
-          <div className="container-page max-w-2xl">
-            <h2 className="mb-8 text-2xl text-foreground md:text-3xl">Questions</h2>
-            <div className="space-y-8">
-              {condition.faqs.slice(0, 3).map((faq) => (
-                <div key={faq.q}>
-                  <h3 className="mb-2 text-lg text-foreground">{faq.q}</h3>
-                  <p className="text-[15px] leading-relaxed text-muted-foreground">{faq.a}</p>
-                </div>
+        {condition.faqs.length > 0 && (
+          <section className="guide-chapter">
+            <h2 className="guide-heading">Common <em>questions</em></h2>
+            <div className="divide-y divide-primary/20 border-y border-primary/20">
+              {condition.faqs.map((faq) => (
+                <DetailDisclosure key={faq.q} title={faq.q}>
+                  <p>{faq.a}</p>
+                </DetailDisclosure>
               ))}
             </div>
-          </div>
-        </section>
-      ) : null}
+          </section>
+        )}
+        {condition.related.length > 0 && (
+          <section className="guide-chapter">
+            <div>
+              <h2 className="guide-heading">{condition.relatedHeading}</h2>
+              <p className="mt-4 text-muted-foreground">
+                You don’t need to choose a treatment before your appointment. Dr Inga will discuss
+                which options might suit you.
+              </p>
+            </div>
+            <ul className="divide-y divide-primary/20 border-y border-primary/20">
+              {condition.related.map(({ href, label }) => {
+                const option = findCatalogCardByHref(href);
+                return (
+                  <li key={href}>
+                    <Link href={href} className="group flex items-center justify-between gap-5 py-5">
+                      <div>
+                        <h3 className="text-2xl text-primary decoration-1 underline-offset-4 group-hover:underline sm:text-[1.75rem]">{label}</h3>
+                        {option && <p className="mt-2 text-[15px] text-muted-foreground">{option.description}</p>}
+                        {option?.fromPrice && <p className="mt-2 text-sm font-medium text-primary">{option.fromPrice}</p>}
+                      </div>
+                      <ArrowRight size={21} strokeWidth={1.5} aria-hidden="true" className="shrink-0 text-primary motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+      </ConditionGuide>
 
-      <section className="border-t border-border/50 py-14 md:py-20">
-        <div className="container-page max-w-xl">
-          <h2 className="text-2xl text-foreground md:text-3xl">Book a consultation</h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-            Speak with Dr Inga Taganova, GP, at Belsyre Court in Oxford.
-          </p>
-          <Link href="/book" className="mt-6 inline-block">
-            <Button className="h-11 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground hover:bg-primary/90">
-              Book a consultation
-            </Button>
-          </Link>
-        </div>
-      </section>
-    </div>
+      {relatedConditions.length > 0 && (
+        <section className="container-page py-12 md:py-16">
+          <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
+            <h2 className="guide-heading">Related <em>conditions</em></h2>
+            <Link href="/conditions" className={`${textLink} text-sm`}>Search all conditions</Link>
+          </div>
+          <ul className="grid gap-x-12 md:grid-cols-2">
+            {relatedConditions.map(({ label, href }) => {
+              const related = getCondition(href.split("/").pop() ?? "");
+              return (
+                <li key={href} className="border-t border-primary/20">
+                  <Link href={href} className="guide-entry">
+                    <div>
+                      <h3 className="guide-name">{label}</h3>
+                      {related && <p className="guide-description">{conditionOneLiner(related)}</p>}
+                    </div>
+                    <ArrowRight aria-hidden size={20} strokeWidth={1.4} />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+      <ConsultationInvitation />
+    </article>
   );
 }
