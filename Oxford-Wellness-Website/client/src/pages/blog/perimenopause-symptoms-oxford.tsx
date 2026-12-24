@@ -130,11 +130,11 @@ const data: BlogPostData = {
     },
   ],
   cta: {
-    heading: "Book a Perimenopause Assessment",
+    heading: "Book a Menopause & Perimenopause Consultation",
     text: "Discuss your symptoms and treatment options with Dr Inga Taganova in a confidential consultation at Belsyre Court, Oxford.",
     buttonLabel: "Book a Consultation",
-    buttonHref: "/book",
-    buttonExternal: true,
+    buttonHref: "/book?consultation=menopause",
+    buttonExternal: false,
   },
   relatedPosts: [
     { label: "How Menopause Affects Your Skin", href: "/blog/menopause-skin-changes" },

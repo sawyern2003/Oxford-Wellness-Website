@@ -59,7 +59,7 @@ export function TreatmentMenuPanel({ onNavigate }: { onNavigate: (href: string) 
               href={theme.href}
               role="menuitem"
               onClick={() => handleClick(theme.href)}
-              className="group block rounded-lg overflow-hidden bg-white border border-border hover:border-primary transition-all duration-300 hover:shadow-md"
+              className="media-rounded group block bg-white border border-border hover:border-primary transition-all duration-300 hover:shadow-md"
             >
               <div className="h-44 overflow-hidden bg-[#FDFCFB] flex items-center justify-center">
                 <img

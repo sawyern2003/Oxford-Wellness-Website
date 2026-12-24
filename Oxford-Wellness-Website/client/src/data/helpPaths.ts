@@ -14,9 +14,9 @@ export const helpPaths: HelpPath[] = [
   },
   {
     title: "I know what I'd like to improve",
-    body: "Explore options for skin, face, body and intimate concerns.",
-    action: "Explore concerns",
-    href: "/symptoms-and-treatments",
+    body: "Explore options for skin, face, body and intimate conditions.",
+    action: "Explore conditions",
+    href: "/conditions",
   },
   {
     title: "I'm looking for a more complete approach",

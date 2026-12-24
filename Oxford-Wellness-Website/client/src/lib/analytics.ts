@@ -19,15 +19,14 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: Gtag;
+    [key: `ga-disable-${string}`]: boolean | undefined;
   }
 }
 
-function disableFlag(): string {
-  return `ga-disable-${GA_MEASUREMENT_ID}`;
-}
+const disableFlag = `ga-disable-${GA_MEASUREMENT_ID}` as const;
 
 function setDisableFlag(disabled: boolean) {
-  (window as Window & Record<string, boolean>)[disableFlag()] = disabled;
+  window[disableFlag] = disabled;
 }
 
 function clearAnalyticsCookies() {
@@ -66,7 +65,7 @@ function scriptAlreadyPresent() {
 export function loadGoogleAnalytics() {
   if (typeof window === "undefined") return;
   if (readAnalyticsConsent() !== "accepted") return;
-  if ((window as Window & Record<string, boolean>)[disableFlag()]) return;
+  if (window[disableFlag]) return;
 
   ensureGtagStub();
 
@@ -110,7 +109,7 @@ function campaignQuery(): string {
 export function trackSanitizedPageView() {
   if (typeof window === "undefined") return;
   if (readAnalyticsConsent() !== "accepted") return;
-  if ((window as Window & Record<string, boolean>)[disableFlag()]) return;
+  if (window[disableFlag]) return;
   loadGoogleAnalytics();
   if (!window.gtag) return;
 

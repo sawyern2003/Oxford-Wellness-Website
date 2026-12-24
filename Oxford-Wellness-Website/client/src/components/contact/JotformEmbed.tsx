@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const FORM_SCRIPT = "https://form.jotform.com/jsform/262755989244373";
 const FORM_PAGE = "https://form.jotform.com/info_Doctor_info595/contact-the-oxford-wellness-doctor";
@@ -9,6 +9,7 @@ const FORM_PAGE = "https://form.jotform.com/info_Doctor_info595/contact-the-oxfo
  */
 export default function JotformEmbed() {
   const mountRef = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -16,6 +17,7 @@ export default function JotformEmbed() {
 
     const script = document.createElement("script");
     script.src = FORM_SCRIPT;
+    script.onerror = () => setFailed(true);
     script.async = true;
     mount.appendChild(script);
 
@@ -25,15 +27,14 @@ export default function JotformEmbed() {
   }, []);
 
   return (
-    <div className="overflow-hidden rounded-[20px] bg-muted">
-      <div ref={mountRef} className="min-h-[640px] [&_iframe]:block [&_iframe]:w-full [&_iframe]:border-0" />
-      <noscript>
-        <p className="px-6 py-8 text-sm text-muted-foreground">
-          <a href={FORM_PAGE} className="text-primary underline underline-offset-4">
-            Open the enquiry form
-          </a>
-        </p>
-      </noscript>
+    <div className="mb-10">
+      <p className="mb-4 text-sm leading-relaxed text-primary" role="status">
+        {failed && "The form could not load. "}
+        <a href={FORM_PAGE} className="clinic-link" target="_blank" rel="noopener noreferrer">
+          Open the enquiry form in a new tab
+        </a>
+      </p>
+      <div hidden={failed} ref={mountRef} className="min-h-[640px] overflow-hidden bg-card [&_iframe]:block [&_iframe]:w-full [&_iframe]:border-0" />
     </div>
   );
 }

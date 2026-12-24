@@ -293,7 +293,7 @@ const GLANCE_DATA: Record<string, TreatmentGlance> = {
     ],
   },
   "/treatments/inmode-fx-skin-tightening-oxford": {
-    treatmentName: "InMode FX",
+    treatmentName: "InMode Body FX",
     summary:
       "Non-invasive radiofrequency treatment for body skin firmness and the appearance of cellulite, with little or no downtime.",
     highlights: [

@@ -176,13 +176,13 @@ export const archivedProgrammes: Programme[] = [
     journey: [
       "Consultation and body assessment",
       "Personalised body contouring treatment plan",
-      "Course of RF body treatments (Forma Plus, InMode FX, or Morpheus8)",
+      "Course of RF body treatments (Forma Plus, InMode Body FX, or Morpheus8)",
       "Review and maintenance plan",
     ],
     treatmentsIncluded: [
       { name: "Morpheus8 Body", href: "/treatments/morpheus8-oxford" },
       { name: "Forma Plus Body", href: "/treatments/forma-plus-body-contouring-oxford" },
-      { name: "InMode FX", href: "/treatments/inmode-fx-skin-tightening-oxford" },
+      { name: "InMode Body FX", href: "/treatments/inmode-fx-skin-tightening-oxford" },
       { name: "Vitamin B12", href: "/treatments/vitamin-b12-injection-oxford" },
     ],
     expectedImprovements: [

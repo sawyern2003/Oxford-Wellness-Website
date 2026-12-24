@@ -58,26 +58,29 @@ export default function CookieConsent() {
     <div
       role="region"
       aria-label="Cookie choices"
-      className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-background shadow-lg"
+      className="fixed inset-x-0 bottom-0 z-[60] border-t border-border/70 bg-background/95 backdrop-blur-sm"
     >
-      <div className="container-page flex flex-col gap-3 py-3 md:flex-row md:items-center md:justify-between md:py-4">
-        <p className="max-w-2xl text-xs md:text-sm leading-relaxed text-muted-foreground">
+      <div className="container-page flex flex-row flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2 md:flex-nowrap md:py-2.5">
+        <p className="min-w-0 flex-1 text-[11px] leading-snug text-muted-foreground md:truncate md:text-xs md:leading-none">
           Cookies for analytics and measuring bookings stay off unless you accept them.{" "}
-          <Link href="/cookie-policy" className="text-primary underline decoration-primary/30 underline-offset-4 hover:text-secondary">
+          <Link
+            href="/cookie-policy"
+            className="text-primary underline decoration-primary/30 underline-offset-2 hover:text-secondary"
+          >
             Cookie policy
           </Link>
         </p>
-        <div className="flex shrink-0 flex-wrap gap-2">
+        <div className="flex shrink-0 gap-2">
           <button
             type="button"
-            className="h-9 md:h-10 rounded-full border border-border bg-white px-4 text-xs md:text-sm font-medium text-foreground hover:text-primary"
+            className="h-8 rounded-full border border-border bg-white px-3 text-[11px] font-medium text-foreground hover:text-primary md:h-8 md:px-3.5 md:text-xs"
             onClick={() => choose("rejected")}
           >
             Reject
           </button>
           <button
             type="button"
-            className="h-9 md:h-10 rounded-full bg-secondary px-4 text-xs md:text-sm font-medium text-secondary-foreground hover:bg-secondary/90"
+            className="h-8 rounded-full bg-secondary px-3 text-[11px] font-medium text-secondary-foreground hover:bg-secondary/90 md:h-8 md:px-3.5 md:text-xs"
             onClick={() => choose("accepted")}
           >
             Accept

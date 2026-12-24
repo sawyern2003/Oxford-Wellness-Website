@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { FocusLines, useFocusPull } from "@/components/home/focusPull";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, useMotionValueEvent, type MotionValue } from "framer-motion";
 import { cn } from "@/lib/utils";
 import journeyLineAvif from "@/assets/optimized/journey-line-353.avif";
@@ -40,8 +41,8 @@ const steps: Array<{
   nudge: string;
 }> = [
   {
-    title: "Choose where to begin",
-    body: "Explore treatments, concerns and prices, or book if you already know what you need.",
+    title: "Choose a starting point",
+    body: "Book a named treatment or start with a consultation if you’re unsure.",
     image: {
       avifSrcSet: `${journeyNotebook320Avif} 320w, ${journeyNotebook480Avif} 480w`,
       webpSrcSet: `${journeyNotebook320Webp} 320w, ${journeyNotebook480Webp} 480w`,
@@ -54,8 +55,8 @@ const steps: Array<{
     nudge: "@[920px]:-translate-y-2",
   },
   {
-    title: "Consultation, when needed",
-    body: "Some treatments can be booked directly, while more complex concerns and personalised plans begin with a consultation with Dr Inga.",
+    title: "Talk with Dr Inga",
+    body: "Discuss what’s changed, your medical history and what you’d like help with.",
     image: {
       avifSrcSet: `${journeyTeacups320Avif} 320w, ${journeyTeacups480Avif} 480w`,
       webpSrcSet: `${journeyTeacups320Webp} 320w, ${journeyTeacups480Webp} 480w`,
@@ -68,8 +69,8 @@ const steps: Array<{
     nudge: "@[920px]:translate-y-3",
   },
   {
-    title: "Care designed around you",
-    body: "A single treatment or a personalised plan is recommended only when it is appropriate for you.",
+    title: "Consider the options",
+    body: "Dr Inga explains what might help, what it costs and whether treatment is appropriate.",
     image: {
       avifSrcSet: `${journeyBotanical320Avif} 320w, ${journeyBotanical480Avif} 480w`,
       webpSrcSet: `${journeyBotanical320Webp} 320w, ${journeyBotanical480Webp} 480w`,
@@ -82,8 +83,8 @@ const steps: Array<{
     nudge: "@[920px]:-translate-y-1",
   },
   {
-    title: "Treatment & ongoing care",
-    body: "Treatment at our Oxford clinic, with review and maintenance when useful.",
+    title: "Decide in your own time",
+    body: "If you choose to go ahead, Dr Inga will discuss treatment and any follow-up with you.",
     image: {
       avifSrcSet: `${journeyDoorway320Avif} 320w, ${journeyDoorway480Avif} 480w`,
       webpSrcSet: `${journeyDoorway320Webp} 320w, ${journeyDoorway480Webp} 480w`,
@@ -100,7 +101,7 @@ const steps: Array<{
 /** Vertical centres of the four painted markers, as a fraction of the line asset. */
 const markers = [0.027, 0.367, 0.689, 0.974];
 
-const journeyHeight = "clamp(36rem, 56cqi, 50rem)";
+const journeyHeight = "clamp(28rem, 44cqi, 38rem)";
 const lineInset = "calc(var(--journey-h) * 353 / 777 / 2 + 1.15rem)";
 
 function JourneyStep({
@@ -136,12 +137,12 @@ function JourneyStep({
 
   return (
     <li
-      className="mb-16 last:mb-0 @[920px]:absolute @[920px]:inset-x-0 @[920px]:mb-0 @[920px]:flex @[920px]:-translate-y-1/2"
+      className="mb-8 last:mb-0 @[920px]:absolute @[920px]:inset-x-0 @[920px]:mb-0 @[920px]:flex @[920px]:-translate-y-1/2"
       style={{ top: `${markers[index] * 100}%` }}
     >
       <div
         className={cn(
-          "flex flex-col @[920px]:w-1/2 @[920px]:flex-row @[920px]:items-center @[920px]:gap-4",
+          "flex items-center gap-4 @[920px]:w-1/2",
           onLeft
             ? "@[920px]:justify-end @[920px]:pr-[var(--line-inset)]"
             : "@[920px]:ml-auto @[920px]:justify-start @[920px]:pl-[var(--line-inset)]"
@@ -153,18 +154,22 @@ function JourneyStep({
             onLeft ? "@[920px]:text-right" : "@[920px]:order-2"
           )}
         >
-          <h3 className="font-sans font-semibold text-xl md:text-2xl text-foreground tracking-tight leading-snug mb-2">
-            <span className={cn("transition-colors duration-500", lit ? "text-primary" : "text-muted-foreground")}>
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            {title}
-          </h3>
+          <p
+            className={cn(
+              "mb-1 font-serif text-[17px] italic transition-colors duration-700",
+              lit ? "text-primary" : "text-muted-foreground",
+            )}
+          >
+            {["One", "Two", "Three", "Four"][index]}
+          </p>
+          <h3 className="mb-2 text-[1.5rem] leading-snug text-primary md:text-[1.7rem]">{title}</h3>
           <p className="text-sm md:text-[15px] text-muted-foreground leading-relaxed">{body}</p>
         </div>
         <picture
           className={cn(
-            "order-2 mt-5 shrink-0 @[920px]:mt-0",
+            "order-2 max-w-[26%] shrink-0 transition-[filter,opacity] duration-700 @[920px]:max-w-none",
             onLeft ? "" : "@[920px]:order-1",
+            lit ? "opacity-100 blur-0" : "opacity-45 blur-[3px] saturate-[0.6]",
             width,
             nudge
           )}
@@ -206,6 +211,7 @@ function JourneyLineFaded({ className }: { className?: string }) {
 
 export default function PatientJourney() {
   const listRef = useRef<HTMLOListElement>(null);
+  const headingRef = useFocusPull<HTMLDivElement>();
   const reduced = useReducedMotion() ?? false;
 
   const { scrollYProgress } = useScroll({
@@ -216,14 +222,16 @@ export default function PatientJourney() {
   const lineClip = useTransform(drawn, (value) => `inset(0px 0px ${(1 - value) * 100}% 0px)`);
 
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="py-14 text-primary md:py-24" aria-labelledby="journey-heading">
       <div className="container-wide">
-        <div className="max-w-xl mb-14 md:mb-28">
-          <h2 className="font-sans font-semibold text-3xl md:text-4xl text-foreground tracking-tight">
-            From first enquiry
+        <div ref={headingRef} className="focus-pull mx-auto mb-10 max-w-xl text-center lg:mb-32">
+          <h2 id="journey-heading" className="home-display text-[2.4rem] text-primary md:text-[3.2rem]">
+            <FocusLines lines={["Your first visit"]} />
           </h2>
-          <p className="mt-3 text-lg md:text-xl text-muted-foreground tracking-tight">
-            Your care, your starting point
+          <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
+            <span className="focus-line" style={{ "--i": 2 } as CSSProperties}>
+              Nothing is rushed, and nothing is recommended until it is right for you.
+            </span>
           </p>
         </div>
 

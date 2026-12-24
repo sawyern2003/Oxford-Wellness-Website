@@ -1,6 +1,7 @@
 import { ReactNode, useEffect } from "react";
 import { useLocation } from "wouter";
 import { ReactLenis, useLenis } from "lenis/react";
+import { useReducedMotion } from "framer-motion";
 
 function RouteScroll() {
   const [location] = useLocation();
@@ -26,15 +27,16 @@ function RouteScroll() {
 }
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
+  const reduced = useReducedMotion();
   return (
     <ReactLenis
       root
       options={{
         autoRaf: true,
         lerp: 0.085,
-        smoothWheel: true,
+        smoothWheel: !reduced,
         syncTouch: false,
-        anchors: { offset: -104 },
+        anchors: { offset: -104, immediate: Boolean(reduced) },
         stopInertiaOnNavigate: true,
       }}
     >

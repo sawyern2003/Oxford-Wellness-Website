@@ -1,35 +1,21 @@
 import { Link } from "wouter";
-import FadeIn from "@/components/animations/FadeIn";
-import RevealSection from "@/components/animations/RevealSection";
-import { Button } from "@/components/ui/button";
+import { PAIN_PATH_PREFIX } from "@/lib/brand";
 
 export default function PainDoctorBanner() {
   return (
-    <RevealSection className="py-16 md:py-24 bg-background">
-      <div className="container-page">
-        <FadeIn>
-          <div className="hover-card theme-pain rounded-3xl bg-[hsl(8_42%_90%)] text-foreground p-8 md:p-12 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6">
-              <p className="text-[11px] font-medium tracking-normal text-muted-foreground mb-4">
-                Also at the clinic
-              </p>
-              <h2 className="font-sans font-semibold text-3xl md:text-4xl tracking-tight">
-                The Oxford Pain Doctor
-              </h2>
-            </div>
-            <div className="lg:col-span-6">
-              <p className="text-muted-foreground text-[15px] leading-relaxed mb-8">
-                Chronic pain care with Dr Richard Sawyer, Consultant in Anaesthesia and Pain Medicine, a separate specialist service, in the same Oxford building.
-              </p>
-              <Link href="/oxford-pain-doctor">
-                <Button className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 px-8 h-11 text-sm font-medium">
-                  Chronic pain clinic
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </FadeIn>
+    <aside className="practice-pain theme-pain bg-background text-primary">
+      <div className="container-wide">
+        <Link
+          href={PAIN_PATH_PREFIX}
+          className="group flex flex-col items-center justify-center gap-x-8 gap-y-2 border-y border-primary/20 py-8 text-center lg:flex-row lg:py-10"
+        >
+          <span className="font-serif text-3xl italic">The Oxford Pain Doctor</span>
+          <span className="text-sm leading-relaxed">
+            Separate chronic pain consultations with <span className="whitespace-nowrap">Dr Richard Sawyer</span>
+            <span aria-hidden className="ml-3 inline-block motion-safe:transition-transform motion-safe:group-hover:translate-x-1">→</span>
+          </span>
+        </Link>
       </div>
-    </RevealSection>
+    </aside>
   );
 }

@@ -2,7 +2,8 @@ import { TreatmentLandingPageData } from "@/components/treatments/TreatmentLandi
 
 export const menopauseClinicData: TreatmentLandingPageData = {
   slug: "menopause-clinic-oxford",
-  h1: "Menopause Clinic in Oxford",
+  h1: "Menopause & Perimenopause Consultation in Oxford",
+  bookingUrl: "/book?consultation=menopause",
   title: "Menopause Clinic Oxford | Women's Health | Dr Inga Taganova",
   metaDescription: "Private menopause clinic in Oxford. Expert menopause care from GP Dr Inga Taganova with a background in obstetrics and gynaecology.",
   canonical: "https://www.theoxfordwellnessdoctor.com/menopause-clinic-oxford",
@@ -28,14 +29,14 @@ export const menopauseClinicData: TreatmentLandingPageData = {
   howItWorks: {
     heading: "Your menopause consultation",
     intro:
-      "Dr Inga Taganova provides comprehensive menopause assessments and creates personalised treatment plans based on your symptoms, medical history, and preferences. While we do not currently prescribe HRT at this clinic, Dr Inga Taganova can assess your suitability for hormone therapy and provide specialist referrals if HRT is clinically indicated.",
+      "The same appointment covers both perimenopause and menopause. Dr Inga Taganova assesses your symptoms and creates personalised treatment plans based on your symptoms, medical history, and preferences. While we do not currently prescribe HRT at this clinic, Dr Inga Taganova can assess your suitability for hormone therapy and provide specialist referrals if HRT is clinically indicated.",
     steps: [
       "Full symptom assessment and medical history review.",
       "Discussion of treatment options, including lifestyle interventions and specialist referrals.",
       "Personalised treatment plan tailored to your needs.",
       "Follow-up appointments (£150) to monitor progress and adjust your plan."
     ],
-    sessionsInfo: "Dr Inga Taganova is a GP with a background in obstetrics and gynaecology and more than two decades of medical experience."
+    sessionsInfo: "Dr Inga Taganova is a GP with a background in obstetrics and gynaecology and over 30 years of medical experience."
   },
   
   downtime: {
@@ -48,7 +49,7 @@ export const menopauseClinicData: TreatmentLandingPageData = {
     items: [
       "Doctor-led clinic: Dr Inga Taganova is a GMC-registered GP with a background in obstetrics and gynaecology",
       "Located at Belsyre Court, 57 Woodstock Road, Oxford OX2 6HJ",
-      "more than two decades of medical experience",
+      "over 30 years of medical experience",
       "Comprehensive approach to menopause care",
       "Calm, private consultation rooms"
     ]
@@ -78,8 +79,8 @@ export const menopauseClinicData: TreatmentLandingPageData = {
   ],
   
   pricing: [
-    { name: "Menopause & Women's Health Consultation, Initial (60 min)", price: "£275" },
-    { name: "Menopause & Women's Health, Follow-up (30 min)", price: "£150" }
+    { name: "Menopause & Perimenopause Consultation (60 min)", price: "£275" },
+    { name: "Menopause review for existing patients (30 min)", price: "£150" }
   ],
   
   procedureSchema: {

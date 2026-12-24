@@ -10,6 +10,7 @@ export interface BlogSection {
   heading: string;
   paragraphs?: string[];
   bullets?: string[];
+  paragraphs2?: string[];
   table?: { col1: string; col2: string; col3?: string }[];
   tableHeaders?: string[];
   note?: string;
@@ -92,7 +93,7 @@ function SectionImage({ image }: { image: NonNullable<BlogSection["image"]> }) {
       <img
         src={image.src}
         alt={image.alt}
-        className="w-full object-cover rounded-3xl"
+        className="w-full object-cover"
         loading="lazy"
       />
       {image.caption && (
@@ -112,8 +113,8 @@ function SectionContent({ section }: { section: BlogSection }) {
         <p key={i} className="text-muted-foreground leading-relaxed mb-4 text-base">{p}</p>
       ))}
       {section.pullQuote && (
-        <blockquote className="my-6 pl-6 border-l-4 border-secondary">
-          <p className="font-sans text-lg md:text-xl text-foreground italic leading-relaxed">{section.pullQuote}</p>
+        <blockquote className="my-10 border-y border-primary/25 py-8">
+          <p className="font-serif text-3xl italic leading-tight text-primary md:text-4xl">{section.pullQuote}</p>
         </blockquote>
       )}
       {section.bullets && (
@@ -126,6 +127,9 @@ function SectionContent({ section }: { section: BlogSection }) {
           ))}
         </ul>
       )}
+      {section.paragraphs2?.map(paragraph => (
+        <p key={paragraph} className="mt-4 text-base leading-relaxed text-muted-foreground">{paragraph}</p>
+      ))}
       {section.table && (
         <div className="overflow-x-auto mt-4">
           <table className="w-full text-sm border-collapse border border-border">
@@ -236,45 +240,21 @@ export default function BlogPostTemplate({ data }: { data: BlogPostData }) {
   }, [data]);
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Hero Image - Full Width */}
-      {data.heroImage && (
-        <div className="relative w-full h-[400px] md:h-[480px] lg:h-[520px] max-h-[520px] overflow-hidden">
-          <img
-            src={data.heroImage.src}
-            alt={data.heroImage.alt}
-            className="w-full h-full object-cover"
-            loading="eager"
-            width="1600"
-            height="1000"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-foreground/40 to-transparent"></div>
-          {data.heroImage.credit && (
-            <p className="absolute bottom-4 right-4 text-xs text-white/70">
-              Photo: {data.heroImage.credit}
-            </p>
-          )}
-        </div>
-      )}
-
+    <div className="home-paper min-h-screen pt-20 text-primary">
       {/* Header Content */}
-      <div className="max-w-[75ch] mx-auto px-6 pt-12 pb-8">
-        <FadeIn>
-          <nav className="text-xs text-muted-foreground flex gap-2 items-center flex-wrap mb-8" aria-label="Breadcrumb">
+      <header className="mx-auto max-w-5xl px-6 pt-12 text-center md:pt-20">
+          <nav className="mb-8 flex flex-wrap items-center justify-center gap-2 text-sm" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-primary transition-colors">Home</Link>
             <span>/</span>
-            <Link href="/blog" className="hover:text-primary transition-colors">Blog</Link>
+            <Link href="/blog" className="clinic-link">Doctor’s Notes</Link>
             <span>/</span>
             <span className="text-primary">{data.category}</span>
           </nav>
           
-          <p className="text-[11px] font-medium tracking-normal text-muted-foreground mb-4">
-            {data.category}
-          </p>
-          <h1 className="font-sans font-semibold text-4xl md:text-5xl lg:text-6xl leading-tight mb-6 tracking-tight text-foreground">
+          <h1 className="home-display mb-8 text-balance text-[clamp(2.65rem,5.4vw,5.25rem)]">
             {data.h1}
           </h1>
-          <div className="flex items-center gap-6 text-sm text-muted-foreground mb-8 flex-wrap">
+          <div className="mb-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm">
             <Link href="/about" className="flex items-center gap-2 hover:text-primary transition-colors">
               <User size={14} />
               <span>Dr Inga Taganova</span>
@@ -291,14 +271,22 @@ export default function BlogPostTemplate({ data }: { data: BlogPostData }) {
             </span>
             <span>{data.readTime} read</span>
           </div>
-        </FadeIn>
-      </div>
+      </header>
+      {data.heroImage && (
+        <figure className="mx-auto mb-12 max-w-5xl px-6">
+          <div className="overflow-hidden">
+            <img src={data.heroImage.src} alt={data.heroImage.alt} width="1600" height="1000"
+              className="paper-study aspect-[3/2] w-full object-cover md:aspect-[2/1]" />
+          </div>
+          {data.heroImage.credit && <figcaption className="mt-2 text-right text-xs">Photo: {data.heroImage.credit}</figcaption>}
+        </figure>
+      )}
 
       {/* Content */}
       <article className="max-w-[75ch] mx-auto px-6 pb-20">
 
         <FadeIn>
-          <p className="text-lg text-muted-foreground leading-relaxed mb-8 font-light">
+          <p className="mb-8 text-lg leading-relaxed text-primary">
             {data.intro}
           </p>
         </FadeIn>
@@ -306,8 +294,8 @@ export default function BlogPostTemplate({ data }: { data: BlogPostData }) {
         {/* Key Points Box */}
         {data.keyPoints && data.keyPoints.length > 0 && (
           <FadeIn>
-            <div className="my-10 p-8 bg-muted/30 border border-border/50 rounded-2xl">
-              <h3 className="font-sans font-semibold text-sm tracking-normal text-foreground mb-4">Key points</h3>
+            <div className="my-10 border-y border-primary/20 py-7">
+              <h2 className="mb-4 text-3xl text-primary">Key points</h2>
               <ul className="space-y-3">
                 {data.keyPoints.map((point, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
@@ -354,12 +342,12 @@ export default function BlogPostTemplate({ data }: { data: BlogPostData }) {
 
         {/* CTA Box */}
         <FadeIn>
-          <div className="mt-14 bg-gradient-to-br from-primary to-primary/90 text-primary-foreground p-10 md:p-12 text-center rounded-3xl">
-            <h2 className="font-sans font-semibold text-3xl mb-4 tracking-tight">{data.cta.heading}</h2>
-            <p className="text-primary-foreground/90 text-base mb-8 max-w-xl mx-auto leading-relaxed">{data.cta.text}</p>
+          <div className="mt-14 bg-primary px-6 py-8 text-background md:p-12">
+            <h2 className="mb-4 text-4xl">{data.cta.heading}</h2>
+            <p className="mb-7 max-w-xl text-base leading-relaxed">{data.cta.text}</p>
             <Button
               data-testid="blog-cta-btn"
-              className="bg-secondary text-secondary-foreground hover:bg-secondary/90 rounded-full px-8 h-12 text-base font-medium shadow-lg"
+              className="js-book-cta h-auto min-h-12 max-w-full whitespace-normal rounded-full bg-background px-6 text-sm font-medium text-primary hover:bg-card"
               onClick={() => {
                 const href = data.cta.buttonHref || "/book";
                 if (href.includes("cliniko.com") || href === "/book" || href.startsWith("/book?")) {
@@ -379,8 +367,8 @@ export default function BlogPostTemplate({ data }: { data: BlogPostData }) {
         {/* Related Treatment Card */}
         {data.relatedTreatments && data.relatedTreatments.length > 0 && (
           <FadeIn>
-            <div className="mt-10 p-8 bg-muted/30 border border-border/50 rounded-2xl">
-              <h3 className="font-sans font-semibold text-sm tracking-normal text-foreground mb-4">Related treatments</h3>
+            <div className="mt-10">
+              <h3 className="mb-5 text-3xl text-primary">Related treatments</h3>
               <ul className="space-y-3">
                 {data.relatedTreatments.map((t) => (
                   <li key={t.href}>
@@ -396,7 +384,7 @@ export default function BlogPostTemplate({ data }: { data: BlogPostData }) {
               <div className="mt-6 pt-6 border-t border-border/50">
                 <Link
                   href="/book"
-                  className="inline-flex items-center gap-2 text-sm text-secondary hover:text-primary transition-colors font-medium"
+                  className="js-book-cta clinic-link inline-flex items-center gap-2 text-sm font-medium text-primary"
                 >
                   Book a consultation <ArrowRight size={14} />
                 </Link>

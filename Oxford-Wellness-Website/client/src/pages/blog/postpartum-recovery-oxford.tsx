@@ -83,7 +83,7 @@ const data: BlogPostData = {
         "Once you are ready, options include:",
       ],
       bullets: [
-        "Skin tightening treatments (radiofrequency, such as Forma or InMode FX) for loose abdominal or breast skin",
+        "Skin tightening treatments (radiofrequency, such as Forma or InMode Body FX) for loose abdominal or breast skin",
         "Body contouring to address stubborn areas of fat that have not responded to diet and exercise",
         "Scar treatments (laser, micro-needling, or silicone-based therapies) to improve the appearance of caesarean or other surgical scars",
         "Intimate health treatments that may help with symptoms such as dryness or discomfort",
@@ -121,28 +121,28 @@ const data: BlogPostData = {
     {
       heading: "Postpartum Support at The Oxford Wellness Doctor",
       paragraphs: [
-        "Dr Inga Taganova is a GP with a background in obstetrics and gynaecology and more than two decades of medical experience. Postpartum consultations are unhurried, compassionate, and evidence-based.",
+        "Dr Inga Taganova is a GP with a background in obstetrics and gynaecology and over 30 years of medical experience.",
         "The focus is on understanding your specific concerns, assessing what has changed, and providing realistic options. Pelvic floor rehabilitation is always the foundation. Aesthetic or medical interventions are considered only when appropriate, safe, and desired.",
         "Consultations take place at Belsyre Court in Oxford. You do not need a GP referral.",
       ],
     },
   ],
   cta: {
-    heading: "Book a Postpartum Recovery Consultation",
-    text: "Discuss your postpartum concerns with Dr Inga Taganova in a compassionate, unhurried consultation.",
-    buttonLabel: "Book a Consultation",
-    buttonHref: "/book",
-    buttonExternal: true,
+    heading: "Not sure where to start?",
+    text: "A women’s health assessment is a chance to discuss your concerns and decide what to do next.",
+    buttonLabel: "Explore the women’s health assessment",
+    buttonHref: "/womens-health-assessment",
+    buttonExternal: false,
   },
   relatedPosts: [
     { label: "Intimate Health Changes During Menopause", href: "/blog/intimate-health-changes-menopause" },
-    { label: "InMode FX for Body Skin Tightening", href: "/blog/inmode-fx-body-contouring-oxford" },
+    { label: "InMode Body FX for Skin Tightening", href: "/blog/inmode-fx-body-contouring-oxford" },
     { label: "Women's Health Checks: What to Include and When", href: "/blog/womens-health-check-oxford" },
   ],
   relatedTreatments: [
-    { label: "Postpartum Recovery Support", href: "/postpartum-recovery-oxford" },
+    { label: "Postpartum Recovery Support", href: "/conditions/intimate-health/postpartum-recovery" },
     { label: "Votiva Forma V", href: "/treatments/votiva-forma-v-oxford" },
-    { label: "InMode FX Body", href: "/treatments/inmode-fx-skin-tightening-oxford" },
+    { label: "InMode Body FX", href: "/treatments/inmode-fx-skin-tightening-oxford" },
   ],
 };
 

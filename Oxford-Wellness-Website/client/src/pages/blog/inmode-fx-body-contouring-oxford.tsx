@@ -1,10 +1,10 @@
 import BlogPostTemplate, { BlogPostData } from "@/components/blog/BlogPostTemplate";
 
 const data: BlogPostData = {
-  title: "InMode FX for Body Skin Tightening and Cellulite | Oxford Doctor Explains",
-  metaDescription: "InMode FX radiofrequency body treatment in Oxford. Dr Inga Taganova explains how FX tightens loose skin on the abdomen, arms, and thighs, and improves cellulite appearance.",
+  title: "InMode Body FX for Skin Tightening and Cellulite | Oxford Doctor Explains",
+  metaDescription: "InMode Body FX radiofrequency body treatment in Oxford. Dr Inga Taganova explains how Body FX tightens loose skin on the abdomen, arms, and thighs, and improves cellulite appearance.",
   canonical: "https://www.theoxfordwellnessdoctor.com/blog/inmode-fx-body-contouring-oxford",
-  h1: "InMode FX for Body Skin Tightening and Cellulite",
+  h1: "InMode Body FX for Skin Tightening and Cellulite",
   category: "Skin",
   readTime: "7 min",
   datePublished: "2026-11-16",
@@ -12,9 +12,9 @@ const data: BlogPostData = {
     src: "/blog-inmode-fx-body-contouring-oxford.webp",
     alt: "Midlife woman in silk slip sitting at a vanity",
   },
-  intro: "Loose skin and cellulite on the abdomen, arms, and thighs are common concerns after weight loss, pregnancy, or simply as a result of ageing. InMode FX is a non-surgical radiofrequency treatment that tightens and firms the skin on the body, improves the appearance of cellulite, and enhances overall skin quality, all without incisions, downtime, or significant discomfort.",
+  intro: "Loose skin and cellulite on the abdomen, arms, and thighs are common concerns after weight loss, pregnancy, or simply as a result of ageing. InMode Body FX is a non-surgical radiofrequency treatment that tightens and firms the skin on the body, improves the appearance of cellulite, and enhances overall skin quality, all without incisions, downtime, or significant discomfort.",
   keyPoints: [
-    "InMode FX uses radiofrequency to tighten loose skin on the body",
+    "InMode Body FX uses radiofrequency to tighten loose skin on the body",
     "It treats the abdomen, arms, thighs, and other areas with laxity or cellulite",
     "Treatment is comfortable, takes 30-60 minutes depending on the area, and has no downtime",
     "Results develop over 2-3 months as collagen remodels",
@@ -22,16 +22,16 @@ const data: BlogPostData = {
   ],
   sections: [
     {
-      heading: "What InMode FX Is",
+      heading: "What InMode Body FX Is",
       paragraphs: [
-        "InMode FX is a radiofrequency body treatment that delivers controlled heat energy to the deep layers of the skin. The heat stimulates collagen production, tightens existing collagen, and remodels the tissue structure to create firmer, smoother skin.",
-        "Unlike surgical body contouring, FX is non-invasive. There are no incisions, no anaesthesia, and no recovery period. The treatment is comfortable, and you can return to normal activities immediately.",
+        "InMode Body FX is a radiofrequency body treatment that delivers controlled heat energy to the deep layers of the skin. The heat stimulates collagen production, tightens existing collagen, and remodels the tissue structure to create firmer, smoother skin.",
+        "Unlike surgical body contouring, Body FX is non-invasive. There are no incisions, no anaesthesia, and no recovery period. The treatment is comfortable, and you can return to normal activities immediately.",
       ],
     },
     {
-      heading: "What InMode FX Treats",
+      heading: "What InMode Body FX Treats",
       paragraphs: [
-        "FX is designed to address mild to moderate skin laxity and textural concerns on the body. It is used to treat:",
+        "Body FX is designed to address mild to moderate skin laxity and textural concerns on the body. It is used to treat:",
       ],
       bullets: [
         "Loose, sagging skin on the abdomen after pregnancy or weight loss",
@@ -42,7 +42,7 @@ const data: BlogPostData = {
       ],
     },
     {
-      heading: "How InMode FX Works",
+      heading: "How InMode Body FX Works",
       paragraphs: [
         "Radiofrequency energy heats the dermis and subcutaneous tissue to a controlled temperature. This heat causes immediate contraction of collagen fibres and triggers the body's natural healing response, stimulating fibroblasts to produce new collagen over the following weeks and months.",
         "The result is gradual tightening and firming of the skin. The tissue becomes more structured, cellulite appears less prominent, and the overall texture and tone improve.",
@@ -79,17 +79,17 @@ const data: BlogPostData = {
       ],
     },
     {
-      heading: "Who Is Suitable for InMode FX",
+      heading: "Who Is Suitable for InMode Body FX",
       paragraphs: [
-        "FX is suitable for adults with mild to moderate skin laxity or cellulite on the body who want improvement without surgery. It works well for people who are at or near their goal weight but are concerned about loose skin or texture.",
+        "Body FX is suitable for adults with mild to moderate skin laxity or cellulite on the body who want improvement without surgery. It works well for people who are at or near their goal weight but are concerned about loose skin or texture.",
         "It is particularly useful after pregnancy or weight loss when the skin has been stretched and has not fully retracted. It can also be used preventatively to maintain skin quality as you age.",
-        "FX is not suitable if you are pregnant, if you have a pacemaker or implanted electronic device, or if you have active infections or inflammatory conditions in the treatment area.",
+        "Body FX is not suitable if you are pregnant, if you have a pacemaker or implanted electronic device, or if you have active infections or inflammatory conditions in the treatment area.",
       ],
     },
     {
-      heading: "Combining FX with Other Body Treatments",
+      heading: "Combining Body FX with Other Body Treatments",
       paragraphs: [
-        "FX can be combined with other body treatments for more comprehensive results. It is often paired with:",
+        "Body FX can be combined with other body treatments for more comprehensive results. It is often paired with:",
       ],
       bullets: [
         "Forma Plus for additional skin tightening and contouring",
@@ -99,27 +99,27 @@ const data: BlogPostData = {
     {
       heading: "Risks and Side Effects",
       paragraphs: [
-        "InMode FX is very safe with minimal side effects. The most common side effect is temporary redness and warmth, which resolves within a few hours. Mild tenderness or swelling may occur but is uncommon.",
+        "InMode Body FX is very safe with minimal side effects. The most common side effect is temporary redness and warmth, which resolves within a few hours. Mild tenderness or swelling may occur but is uncommon.",
         "Burns, blistering, scarring, and pigmentation changes are theoretically possible but extremely rare when treatment is performed correctly with appropriate settings.",
       ],
     },
     {
       heading: "Realistic Expectations",
       paragraphs: [
-        "FX produces gradual, natural improvement in skin quality and firmness. It is not a substitute for surgery. If you have severe skin laxity or large amounts of excess skin, surgical body contouring (abdominoplasty, brachioplasty) will produce more dramatic results.",
-        "FX is best thought of as a maintenance and optimisation treatment, improving what is already reasonably good or preserving what you have achieved through diet and exercise.",
+        "Body FX produces gradual, natural improvement in skin quality and firmness. It is not a substitute for surgery. If you have severe skin laxity or large amounts of excess skin, surgical body contouring (abdominoplasty, brachioplasty) will produce more dramatic results.",
+        "Body FX is best thought of as a maintenance and optimisation treatment, improving what is already reasonably good or preserving what you have achieved through diet and exercise.",
       ],
     },
     {
-      heading: "InMode FX at The Oxford Wellness Doctor",
+      heading: "InMode Body FX at The Oxford Wellness Doctor",
       paragraphs: [
-        "Dr Inga Taganova offers InMode FX at Belsyre Court in Oxford. Consultations include a full assessment of the treatment area, discussion of your goals, and realistic expectations of what FX can achieve.",
-        "Treatment plans are individualised. Some patients benefit from FX alone; others achieve better results with a combination of body treatments. Progress is reviewed at follow-up appointments, and plans are adjusted as needed.",
+        "Dr Inga Taganova offers InMode Body FX at Belsyre Court in Oxford. Consultations include a full assessment of the treatment area, discussion of your goals, and realistic expectations of what Body FX can achieve.",
+        "Treatment plans are individualised. Some patients benefit from Body FX alone; others achieve better results with a combination of body treatments. Progress is reviewed at follow-up appointments, and plans are adjusted as needed.",
       ],
     },
   ],
   cta: {
-    heading: "Book an InMode FX Body Treatment Consultation",
+    heading: "Book an InMode Body FX Consultation",
     text: "Discuss body skin tightening and cellulite treatment with Dr Inga Taganova in Oxford.",
     buttonLabel: "Book a Consultation",
     buttonHref: "/book",
@@ -130,7 +130,7 @@ const data: BlogPostData = {
     { label: "Weight Gain in Perimenopause: Medical Solutions", href: "/blog/weight-gain-perimenopause" },
   ],
   relatedTreatments: [
-    { label: "InMode FX Oxford", href: "/treatments/inmode-fx-skin-tightening-oxford" },
+    { label: "InMode Body FX Oxford", href: "/treatments/inmode-fx-skin-tightening-oxford" },
     { label: "Forma Plus Body Contouring", href: "/treatments/forma-plus-body-contouring-oxford" },
   ],
 };

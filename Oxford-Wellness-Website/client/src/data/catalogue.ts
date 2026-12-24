@@ -15,7 +15,7 @@ export type CatalogueCategory =
   | "womens"
   | "other";
 
-export type ConsultationKey = "aesthetic-skin" | "menopause" | "follow-up" | "plan";
+export type ConsultationKey = "womens-health-assessment" | "aesthetic-skin" | "menopause" | "plan" | "intimate-health" | "longevity";
 
 export interface CatalogueItem {
   id: string;
@@ -63,7 +63,7 @@ function fee(entry: {
   name: string;
   category: CatalogueCategory;
   amount: string | null;
-  booking: ConsultationKey;
+  booking: ConsultationKey | "enquiry" | "treatment";
   detailUrl: string | null;
   description?: string;
   consultationRequired?: boolean;
@@ -79,7 +79,9 @@ function fee(entry: {
     qualifier: null,
     duration: null,
     areaOrVolume: null,
-    bookingUrl: book(entry.booking),
+    bookingUrl: entry.booking === "enquiry" ? "/contact#enquiry"
+      : entry.booking === "treatment" ? `/book?treatment=${entry.detailUrl?.split("/").pop()}`
+      : book(entry.booking),
     detailUrl: entry.detailUrl,
     active: true,
     consultationRequired: entry.consultationRequired ?? entry.category !== "consultations",
@@ -91,38 +93,45 @@ function fee(entry: {
 
 export const catalogue: CatalogueItem[] = [
   fee({
+    id: "consult-assessment",
+    name: "Women’s Health Assessment (20 min)",
+    category: "consultations",
+    description: "A focused first conversation, by video or in person.",
+    amount: "£99",
+    booking: "womens-health-assessment",
+    detailUrl: "/womens-health-assessment",
+  }),
+  fee({
     id: "consult-aesthetic",
     name: "Aesthetic & Skin Consultation (45 min)",
     category: "consultations",
     description: "Assessment before aesthetic or skin treatment.",
     amount: "£75",
     booking: "aesthetic-skin",
-    detailUrl: "/pricing",
+    detailUrl: "/skin-consultation",
     consultationRequired: false,
     featured: true,
   }),
   fee({
     id: "consult-menopause",
-    name: "Menopause & Women's Health Consultation, Initial (60 min)",
+    name: "Menopause & Perimenopause Consultation (60 min)",
     category: "consultations",
-    description: "Consultation for menopause, perimenopause and related women's health concerns.",
+    description: "The same appointment is suitable for both perimenopause and menopause.",
     amount: "£275",
     booking: "menopause",
     detailUrl: "/menopause-clinic-oxford",
     consultationRequired: false,
     featured: true,
-    pricePaths: ["/perimenopause-oxford"],
+    pricePaths: ["/perimenopause-oxford", "/womens-health-oxford"],
   }),
   fee({
-    id: "consult-menopause-follow-up",
-    name: "Menopause & Women's Health, Follow-up (30 min)",
+    id: "consult-general",
+    name: "General Health Consultation",
     category: "consultations",
-    description: "Review of an existing menopause or women's health plan.",
-    amount: "£150",
-    booking: "menopause",
-    detailUrl: "/menopause-clinic-oxford",
-    consultationRequired: false,
-    pricePaths: ["/perimenopause-oxford"],
+    description: "Contact the clinic to confirm the fee and arrange a time with Dr Inga.",
+    amount: null,
+    booking: "enquiry",
+    detailUrl: "/contact#enquiry",
   }),
   fee({
     id: "consult-intimate",
@@ -130,9 +139,10 @@ export const catalogue: CatalogueItem[] = [
     category: "consultations",
     description: "Assessment of intimate health concerns before any treatment is considered.",
     amount: "£150",
-    booking: "menopause",
+    booking: "intimate-health",
     detailUrl: "/sexual-wellness-oxford",
     consultationRequired: false,
+    pricePaths: ["/postpartum-recovery-oxford"],
   }),
   fee({
     id: "consult-longevity",
@@ -140,28 +150,8 @@ export const catalogue: CatalogueItem[] = [
     category: "consultations",
     description: "Consultation for longevity and midlife health planning.",
     amount: "£295",
-    booking: "menopause",
+    booking: "longevity",
     detailUrl: "/longevity-medicine-oxford",
-    consultationRequired: false,
-  }),
-  fee({
-    id: "consult-postpartum",
-    name: "Post-Birth Recovery Consultation",
-    category: "consultations",
-    description: "Consultation after childbirth for recovery and related concerns.",
-    amount: "£195",
-    booking: "menopause",
-    detailUrl: "/postpartum-recovery-oxford",
-    consultationRequired: false,
-  }),
-  fee({
-    id: "consult-follow-up",
-    name: "Medical Follow-up (general)",
-    category: "consultations",
-    description: "Review of an existing plan or treatment.",
-    amount: "£95",
-    booking: "follow-up",
-    detailUrl: "/pricing",
     consultationRequired: false,
   }),
   fee({
@@ -478,7 +468,7 @@ export const catalogue: CatalogueItem[] = [
   }),
   fee({
     id: "inmode-fx",
-    name: "InMode FX, single session",
+    name: "InMode Body FX, single session",
     category: "body",
     amount: "£195",
     booking: "aesthetic-skin",
@@ -486,7 +476,7 @@ export const catalogue: CatalogueItem[] = [
   }),
   fee({
     id: "inmode-fx-course",
-    name: "InMode FX, course of 6",
+    name: "InMode Body FX, course of 6",
     category: "body",
     amount: "£995",
     booking: "aesthetic-skin",
@@ -498,7 +488,7 @@ export const catalogue: CatalogueItem[] = [
     category: "womens",
     description: "Intimate treatment. Suitability is decided in consultation.",
     amount: "£450",
-    booking: "menopause",
+    booking: "intimate-health",
     detailUrl: "/treatments/votiva-forma-v-oxford",
   }),
   fee({
@@ -507,7 +497,7 @@ export const catalogue: CatalogueItem[] = [
     category: "womens",
     description: "Intimate treatment. Suitability is decided in consultation.",
     amount: "£1,200",
-    booking: "menopause",
+    booking: "intimate-health",
     detailUrl: "/treatments/votiva-forma-v-oxford",
   }),
   fee({
@@ -516,7 +506,7 @@ export const catalogue: CatalogueItem[] = [
     category: "womens",
     description: "Suitability is decided in consultation.",
     amount: null,
-    booking: "menopause",
+    booking: "intimate-health",
     detailUrl: "/treatments/neauvia-n-rose-intimate-rejuvenation-oxford",
   }),
   fee({
@@ -524,7 +514,7 @@ export const catalogue: CatalogueItem[] = [
     name: "Vitamin B12 injection",
     category: "other",
     amount: "£45",
-    booking: "follow-up",
+    booking: "treatment",
     detailUrl: "/treatments/vitamin-b12-injection-oxford",
     pricePaths: ["/longevity-medicine-oxford"],
   }),
@@ -534,13 +524,14 @@ export const catalogue: CatalogueItem[] = [
     category: "other",
     description: "Quoted separately if an examination is needed.",
     amount: "£75",
-    booking: "follow-up",
+    booking: "treatment",
     detailUrl: "/treatments/medical-form-completion-oxford",
     consultationRequired: false,
   }),
 ];
 
 export function publicPrice(item: CatalogueItem): string {
+  if (item.id === "consult-general") return "Enquire";
   if (!item.priceApproved || !item.provisionalAmount) return "Price on consultation";
   return item.qualifier ? `${item.provisionalAmount} ${item.qualifier}` : item.provisionalAmount;
 }

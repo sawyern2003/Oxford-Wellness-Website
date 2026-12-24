@@ -1,76 +1,148 @@
 import { useEffect, useState } from "react";
-import { useSearch } from "wouter";
+import { Link, useSearch } from "wouter";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import { useBreadcrumbSchema } from "@/hooks/useBreadcrumbSchema";
-import { resolveBookPage, type ResolvedBooking } from "@/lib/booking";
+import { getConsultationBookingUrl } from "@/data/bookingUrls";
 import { useClinikoIframeHeight } from "@/lib/clinikoEmbed";
+import { firstAppointments, resolvePricingBooking } from "@/lib/pricing";
+import "./clinic-folio.css";
 
-/**
- * Resolve Cliniko URLs without reading `window` during render.
- * SSR / first paint always use the generic diary (matches prerender of /book).
- * After mount, re-resolve from the live query string so ?treatment= / ?consultation=
- * deep links work on SPA navigation and cold loads without a #418 mismatch.
- */
-function useResolvedBooking(): ResolvedBooking {
-  const search = useSearch();
-  const [resolved, setResolved] = useState<ResolvedBooking>(() =>
-    resolveBookPage(""),
-  );
+const textLink =
+  "inline-flex min-h-11 items-center gap-1 font-medium underline decoration-primary/35 underline-offset-4 hover:decoration-primary focus-visible:outline-offset-4";
 
-  useEffect(() => {
-    setResolved(resolveBookPage(search ? `?${search}` : ""));
-  }, [search]);
-
-  return resolved;
+function bookingInstructions(booking: ReturnType<typeof resolvePricingBooking>) {
+  if (booking.kind === "generic") {
+    return "For a first visit, choose a consultation. For follow-ups and treatments, use the full calendar below.";
+  }
+  if (booking.bookingUrl === getConsultationBookingUrl("menopause")) {
+    return "Choose this appointment for either perimenopause or menopause.";
+  }
+  // Some treatment links deliberately open a consultation rather than the treatment.
+  if (booking.kind === "treatment") {
+    if (booking.bookingUrl === getConsultationBookingUrl("aesthetic-skin")) {
+      return "Start with an aesthetic and skin consultation. Choose a time below.";
+    }
+  }
+  return "Choose an available time, then enter your details and confirm your appointment.";
 }
 
 export default function Book() {
-  const resolved = useResolvedBooking();
+  const search = useSearch();
+  const [ready, setReady] = useState(false);
+  // /book is prerendered without a query. Wait for hydration before inserting
+  // the iframe, then resolve each SPA query change directly, without a stale URL.
+  useEffect(() => setReady(true), []);
+  const resolved = resolvePricingBooking(ready ? search : "");
   const iframeHeight = useClinikoIframeHeight(720);
 
   useBreadcrumbSchema([{ name: "Book", path: "/book" }]);
   useSEO({
     title: "Book a Consultation | The Oxford Wellness Doctor",
-    description:
-      "Book an online consultation with Dr Inga Taganova at The Oxford Wellness Doctor in Oxford.",
+    description: "Book an online consultation with Dr Inga Taganova at The Oxford Wellness Doctor in Oxford.",
     canonical: "https://www.theoxfordwellnessdoctor.com/book",
   });
 
-  const isSpecific = resolved.kind !== "generic";
+  const isGeneric = resolved.kind === "generic";
 
   return (
-    <div className="pt-28 min-h-screen bg-background">
-      <div className="container mx-auto px-6 py-10 md:py-12 max-w-5xl">
-        <h1 className="font-sans font-semibold text-3xl md:text-4xl text-foreground tracking-tight mb-3">
-          {resolved.heading}
-        </h1>
-        <p className="text-[15px] text-foreground/75 max-w-2xl mb-6">
-          {isSpecific
-            ? `The diary below is filtered to ${resolved.heading}. If you need a different appointment, choose another service in the calendar or open the full booking page.`
-            : "Choose the consultation or treatment that matches your enquiry. Aesthetic and menopause appointments are listed separately."}
-        </p>
+    <div className="home-paper clinic-folio folio-book">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
+        <header className="relative">
+          <img
+            src="/images/home/plate-olive-blossom-720.webp"
+            alt=""
+            width={720}
+            height={649}
+            className="folio-plate folio-sprig"
+          />
+          <div aria-live="polite">
+            <h1 className="w-3/4 [overflow-wrap:anywhere] md:w-4/5">{resolved.heading}</h1>
+            <p className="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-muted-foreground md:w-4/5 md:text-base">
+              {resolved.price && <strong className="mr-3 font-semibold text-primary">{resolved.price}</strong>}
+              {bookingInstructions(resolved)}
+            </p>
+          </div>
+        </header>
 
-        <p className="mb-4">
+        {isGeneric && (
+          <nav aria-label="First consultations" className="mt-7 divide-y divide-primary/15 border-y border-primary/30">
+            {firstAppointments.map((appointment) => (
+              <Link
+                key={appointment.id}
+                href={appointment.bookingUrl}
+                className="js-book-cta group flex items-center gap-3 py-4 focus-visible:outline-offset-4 sm:gap-6"
+              >
+                <span className="flex-1 font-serif text-[1.35rem] font-medium leading-tight decoration-primary/40 underline-offset-4 group-hover:underline sm:text-[1.7rem]">
+                  {appointment.name}
+                </span>
+                <span className="text-base font-medium tabular-nums">{appointment.price}</span>
+                <ArrowRight
+                  aria-hidden="true"
+                  size={19}
+                  className="mr-1 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"
+                />
+              </Link>
+            ))}
+          </nav>
+        )}
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-6 text-sm">
+          {isGeneric ? (
+            <a href="#calendar" className={textLink}>
+              Full calendar <ArrowDown aria-hidden size={16} />
+            </a>
+          ) : (
+            <Link href="/book" className={`js-book-cta ${textLink}`}>
+              See all appointments
+            </Link>
+          )}
+          <Link href="/pricing" className={textLink}>
+            Compare prices
+          </Link>
+          <a href="tel:+447739309380" className={`js-call-cta ${textLink}`}>
+            Call 07739 309380 for help
+          </a>
+        </div>
+
+        <div id="calendar" className="mb-4 mt-9 flex scroll-mt-28 flex-wrap items-baseline justify-between gap-x-4">
+          <h2>
+            {isGeneric ? (
+              <>
+                All <em>appointments</em>
+              </>
+            ) : (
+              <>
+                Choose <em>a time</em>
+              </>
+            )}
+          </h2>
           <a
             href={resolved.bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="js-book-cta text-sm font-medium text-primary underline underline-offset-4"
+            className={`js-book-cta text-sm ${textLink}`}
           >
             Open booking in a new tab
+            <ArrowUpRight aria-hidden="true" size={16} />
           </a>
-        </p>
-
-        <div className="overflow-hidden border border-border bg-muted/30">
-          <iframe
-            src={resolved.embedUrl}
-            title="Book with The Oxford Wellness Doctor"
-            className="w-full border-0"
-            style={{ height: `${iframeHeight}px`, minHeight: "720px" }}
-            allow="payment *; clipboard-write"
-            referrerPolicy="no-referrer-when-downgrade"
-            loading="lazy"
-          />
+        </div>
+        <div className="-mx-5 min-h-[720px] border-y border-primary/20 bg-card sm:mx-0">
+          {ready ? (
+            <iframe
+              src={resolved.embedUrl}
+              title="Book with The Oxford Wellness Doctor"
+              className="block w-full border-0"
+              style={{ height: `${iframeHeight}px`, minHeight: "720px" }}
+              allow="payment *; clipboard-write"
+              referrerPolicy="no-referrer-when-downgrade"
+              loading="lazy"
+            />
+          ) : (
+            <p role="status" className="p-6 text-sm text-muted-foreground">
+              Loading the calendar…
+            </p>
+          )}
         </div>
       </div>
     </div>

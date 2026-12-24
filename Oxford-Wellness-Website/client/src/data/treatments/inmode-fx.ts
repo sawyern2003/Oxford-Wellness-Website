@@ -2,15 +2,15 @@ import { TreatmentLandingPageData } from "@/components/treatments/TreatmentLandi
 
 export const inmodeFXData: TreatmentLandingPageData = {
   slug: "inmode-fx-skin-tightening-oxford",
-  h1: "InMode FX Skin Tightening in Oxford",
-  title: "InMode FX Skin Tightening Oxford | Cellulite Appearance | Dr Inga Taganova",
+  h1: "InMode Body FX Skin Tightening in Oxford",
+  title: "InMode Body FX Skin Tightening Oxford | Cellulite Appearance | Dr Inga Taganova",
   metaDescription:
-    "InMode FX radiofrequency treatment in Oxford for body skin firmness and the appearance of cellulite. Non-invasive, doctor-led care at Belsyre Court.",
+    "InMode Body FX radiofrequency treatment in Oxford for body skin firmness and the appearance of cellulite. Non-invasive, doctor-led care at Belsyre Court.",
   canonical: "https://www.theoxfordwellnessdoctor.com/treatments/inmode-fx-skin-tightening-oxford",
   priceLabel: "From",
   priceValue: "£195",
   whoIsFor: {
-    heading: "Who is InMode FX for?",
+    heading: "Who is InMode Body FX for?",
     items: [
       "Concern about the appearance of cellulite on thighs, buttocks or abdomen",
       "Loose or less firm skin on the body",
@@ -22,9 +22,9 @@ export const inmodeFXData: TreatmentLandingPageData = {
   howItWorks: {
     heading: "How it works",
     intro:
-      "InMode FX uses radiofrequency energy with gentle suction to warm deeper layers of tissue. The aim is to support collagen remodelling so skin can feel firmer and the look of cellulite may soften over a course of sessions.",
+      "InMode Body FX uses radiofrequency energy with gentle suction to warm deeper layers of tissue. The aim is to support collagen remodelling so skin can feel firmer and the look of cellulite may soften over a course of sessions.",
     steps: [
-      "Consultation to assess your concerns and whether FX is suitable for the areas you have in mind.",
+      "Consultation to assess your concerns and whether Body FX is suitable for the areas you have in mind.",
       "The handpiece delivers controlled RF energy with light suction. Most people describe a comfortable warmth. Sessions typically take 30 to 60 minutes per area.",
       "There are no needles and no anaesthetic. Skin may feel warm during and shortly after treatment.",
     ],
@@ -41,14 +41,14 @@ export const inmodeFXData: TreatmentLandingPageData = {
     items: [
       "Doctor-led clinic: Dr Inga Taganova, GMC-registered GP",
       "Located at Belsyre Court, 57 Woodstock Road, Oxford OX2 6HJ",
-      "More than two decades of medical experience",
-      "InMode FX delivered as part of a considered body-skin plan",
+      "Over 30 years of medical experience",
+      "InMode Body FX delivered as part of a considered body-skin plan",
       "Non-invasive treatment with little or no downtime",
     ],
   },
   faqs: [
     {
-      q: "Does InMode FX hurt?",
+      q: "Does InMode Body FX hurt?",
       a: "Most patients find it comfortable, a warm, massage-like sensation. There are no needles and no anaesthetic.",
     },
     {
@@ -65,11 +65,11 @@ export const inmodeFXData: TreatmentLandingPageData = {
     },
   ],
   pricing: [
-    { name: "InMode FX, single session", price: "£195" },
-    { name: "InMode FX, course of 6", price: "£995" },
+    { name: "InMode Body FX, single session", price: "£195" },
+    { name: "InMode Body FX, course of 6", price: "£995" },
   ],
   procedureSchema: {
-    name: "InMode FX Skin Tightening Oxford",
+    name: "InMode Body FX Skin Tightening Oxford",
     description:
       "Non-invasive radiofrequency treatment aimed at body skin firmness and improving the appearance of cellulite. Delivered by GMC-registered Dr Inga Taganova in Oxford.",
     bodyLocation: "Body",

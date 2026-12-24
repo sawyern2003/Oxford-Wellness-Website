@@ -14,7 +14,7 @@ const data: TreatmentPageData = {
     {
       heading: "Doctor-led skin treatments in Oxford",
       paragraphs: [
-        "Our skin clinic is led by Dr Inga Taganova, a GMC-registered doctor with over 20 years of medical experience and advanced qualifications in aesthetic medicine. This means every consultation is grounded in medical expertise, every treatment is performed by a doctor, and every outcome is planned with your safety and natural-looking results as the priority.",
+        "Our skin clinic is led by Dr Inga Taganova, a GMC-registered doctor with over 30 years of medical experience and advanced qualifications in aesthetic medicine. This means every consultation is grounded in medical expertise, every treatment is performed by a doctor, and every outcome is planned with your safety and natural-looking results as the priority.",
         "The clinic serves patients across Oxford, North Oxford, Summertown, Jericho and the surrounding areas. We are located at Belsyre Court on Woodstock Road, a short distance from the city centre with convenient parking and public transport links.",
       ],
     },
