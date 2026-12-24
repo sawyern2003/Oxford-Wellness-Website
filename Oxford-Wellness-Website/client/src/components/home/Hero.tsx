@@ -70,8 +70,8 @@ export default function Hero() {
       </div>
       <section className="visit-page visit-opening" aria-labelledby="hero-heading">
         <div className="visit-verse">
-          <h1 id="hero-heading" className="home-display">
-            A women’s clinic<br /><em>in North Oxford</em>
+          <h1 id="hero-heading" className="home-display text-balance">
+            A holistic women’s health clinic <br /><em>in North Oxford</em>
           </h1>
           <p>Private care for women’s health, skin and intimate health with Dr Inga Taganova, GP.</p>
           <Link href="/treatments" className="visit-link">
