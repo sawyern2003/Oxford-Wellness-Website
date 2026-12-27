@@ -1,10 +1,7 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { MoveRight } from "lucide-react";
-import { careGuide } from "@/data/careGuide";
-
-const groups = ["womens-health", "skin", "intimate-health", "body", "longevity"]
-  .map(slug => careGuide.find(group => group.slug === slug)!);
+import { careGuide as groups } from "@/data/careGuide";
 
 export default function FeelingPaths() {
   const [index, setIndex] = useState(0);

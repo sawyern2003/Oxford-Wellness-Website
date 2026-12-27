@@ -2,30 +2,25 @@ import { itemsForPath, publicPrice } from "./catalogue";
 import { concernsForPath } from "./treatmentConcerns";
 import { TREATMENT_CATEGORIES } from "./treatmentCategories";
 
-const topics: Record<string, { name: string; concerns: string; plate: string; height: number }> = {
+const topics: Record<string, { concerns: string; plate: string; height: number }> = {
   "womens-health": {
-    name: "Women’s health & menopause",
     concerns: "Hot flushes, changes to your cycle, sleep or energy",
     plate: "olive-blossom", height: 649,
   },
   skin: {
-    name: "Skin & medical aesthetics",
     concerns: "Lines, loss of volume, pigmentation or acne scars",
     plate: "peony", height: 548,
   },
   "intimate-health": {
-    name: "Intimate health",
     concerns: "Dryness, discomfort, bladder leaks or recovery after birth",
     plate: "rose", height: 512,
   },
   body: {
-    name: "Body treatments",
     concerns: "Changes in skin firmness or the appearance of cellulite",
     plate: "olive-blossom", height: 649,
   },
-  longevity: {
-    name: "Long-term health",
-    concerns: "Health priorities and prevention in midlife",
+  "general-health": {
+    concerns: "Discuss a general health concern with Dr Inga",
     plate: "hydrangea", height: 540,
   },
 };

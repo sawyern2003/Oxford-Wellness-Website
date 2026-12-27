@@ -10,15 +10,19 @@ import {
   SHOW_PAIN_DOCTOR,
 } from "@/lib/brand";
 import { BasketNavLink } from "@/components/shop/BasketNavLink";
-import { CareIndex } from "./ConditionsTreatmentsMenus";
+import { CareIndex, careDirectories } from "./ConditionsTreatmentsMenus";
 import "./practice-layout.css";
 
 const wellnessLinks = [
-  { name: "Treatments", href: "/treatments" },
   { name: "About Dr Inga", href: "/about" },
   { name: "Pricing", href: "/pricing" },
   { name: "Contact", href: "/contact" },
   { name: "Shop", href: "/gift-vouchers" },
+];
+
+const wellnessShortcuts = [
+  ...careDirectories.map(({ name, slug }) => ({ name, href: `/${slug}` })),
+  ...wellnessLinks,
 ];
 
 const painLinks = [
@@ -79,7 +83,7 @@ export default function Navbar() {
       </Link>
       {!inMenu && (
         <nav className="practice-shortcuts" aria-label="Main">
-          {links.map(({ href, name }) => (
+          {(pain ? painLinks : wellnessShortcuts).map(({ href, name }) => (
             <Link key={href} href={href} aria-current={location === href ? "page" : undefined}>
               {name}
             </Link>
@@ -124,7 +128,7 @@ export default function Navbar() {
               <div className="practice-spread">
                 <nav aria-label="Site directory" className="practice-directory">
                   {!pain && <CareIndex onNavigate={dismiss} />}
-                  {links.map(({ href, name }) => href !== "/treatments" && (
+                  {links.map(({ href, name }) => (
                     <Link key={href} href={href} onClick={dismiss} aria-current={location === href ? "page" : undefined}>
                       {name}
                     </Link>

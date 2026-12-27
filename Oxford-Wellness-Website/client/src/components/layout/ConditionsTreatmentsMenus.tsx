@@ -4,16 +4,16 @@ import { Minus, Plus } from "lucide-react";
 import { treatmentMegaMenu } from "@/data/treatmentCategories";
 import { conditionsMegaMenu } from "@/data/conditions";
 
-const directories = [
-  { name: "Treatments", slug: "treatments", groups: treatmentMegaMenu },
+export const careDirectories = [
   { name: "Conditions", slug: "conditions", groups: conditionsMegaMenu },
+  { name: "Treatments", slug: "treatments", groups: treatmentMegaMenu },
 ];
 
 export function CareIndex({ onNavigate }: { onNavigate: () => void }) {
   const [location] = useLocation();
   const [expanded, setExpanded] = useState<string | null>(null);
 
-  return directories.map(({ name, slug, groups }) => {
+  return careDirectories.map(({ name, slug, groups }) => {
     const open = expanded === slug;
     const Icon = open ? Minus : Plus;
     return (

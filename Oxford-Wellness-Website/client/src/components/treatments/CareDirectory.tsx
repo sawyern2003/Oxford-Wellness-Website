@@ -24,6 +24,7 @@ export default function CareDirectory({ slug }: { slug?: string }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("");
   const current = careGuide.find(group => group.slug === slug);
+  const generalHealth = (slug ?? filter) === "general-health";
   const matching = filterCare(query, slug);
   const groups = filter ? matching.filter(group => group.slug === filter) : matching;
   const count = groups.reduce((sum, group) => sum + group.entries.length, 0);
@@ -47,7 +48,13 @@ export default function CareDirectory({ slug }: { slug?: string }) {
           </Link>
         )}
         links={<>
-          <GuideBook>{current ? "Book a consultation" : "Book an appointment"}</GuideBook>
+          {generalHealth ? (
+            <Link href="/contact#enquiry" className="guide-book">
+              Enquire about a consultation <ArrowRight aria-hidden size={19} strokeWidth={1.5} />
+            </Link>
+          ) : (
+            <GuideBook>{current ? "Book a consultation" : "Book an appointment"}</GuideBook>
+          )}
           <Link href="/conditions" className="clinic-link">Browse by concern</Link>
           <Link href="/pricing" className="clinic-link">Full price list</Link>
         </>}

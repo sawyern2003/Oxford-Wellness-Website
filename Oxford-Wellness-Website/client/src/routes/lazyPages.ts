@@ -25,7 +25,6 @@ export const WomensHealthAssessment = createLazyRoute(
   () => import("@/pages/womens-health-assessment"),
 );
 export const SkinConsultation = createLazyRoute(() => import("@/pages/skin-consultation"));
-export const LongevityMedicineOxford = createLazyRoute(() => import("@/pages/longevity-medicine-oxford"));
 export const SexualWellnessOxford = createLazyRoute(() => import("@/pages/sexual-wellness-oxford"));
 export const PostpartumRecoveryOxford = createLazyRoute(() => import("@/pages/postpartum-recovery-oxford"));
 export const SkinClinicOxford = createLazyRoute(() => import("@/pages/skin-clinic-oxford"));
@@ -43,7 +42,6 @@ export const BlogPerimenopauseSymptoms = createLazyRoute(() => import("@/pages/b
 export const BlogHRTConsultation = createLazyRoute(() => import("@/pages/blog/hrt-consultation-what-to-expect"));
 export const BlogIntimateHealth = createLazyRoute(() => import("@/pages/blog/intimate-health-changes-menopause"));
 export const BlogWomensHealthCheck = createLazyRoute(() => import("@/pages/blog/womens-health-check-oxford"));
-export const BlogLongevityMedicine = createLazyRoute(() => import("@/pages/blog/longevity-medicine-for-women"));
 export const BlogJawSlimming = createLazyRoute(() => import("@/pages/blog/jaw-slimming-treatment-oxford"));
 export const BlogExcessiveSweating = createLazyRoute(() => import("@/pages/blog/excessive-sweating-treatment-oxford"));
 export const BlogChemicalPeels = createLazyRoute(() => import("@/pages/blog/chemical-peels-oxford"));
@@ -102,7 +100,7 @@ const EXACT_PAGES: Record<string, LazyPage> = {
   "/treatments/intimate-health": TreatmentCategory,
   "/treatments/skin": TreatmentCategory,
   "/treatments/body": TreatmentCategory,
-  "/treatments/longevity": TreatmentCategory,
+  "/treatments/general-health": TreatmentCategory,
   "/treatments/anti-wrinkle-injections-oxford": AntiWrinkle,
   "/treatments/dermal-fillers-oxford": DermalFillers,
   "/treatments/lip-fillers-oxford": LipFillers,
@@ -127,7 +125,6 @@ const EXACT_PAGES: Record<string, LazyPage> = {
   "/womens-health-oxford": WomensHealthOxford,
   "/womens-health-assessment": WomensHealthAssessment,
   "/skin-consultation": SkinConsultation,
-  "/longevity-medicine-oxford": LongevityMedicineOxford,
   "/sexual-wellness-oxford": SexualWellnessOxford,
   "/postpartum-recovery-oxford": PostpartumRecoveryOxford,
   "/skin-clinic-oxford": SkinClinicOxford,
@@ -147,7 +144,6 @@ const EXACT_PAGES: Record<string, LazyPage> = {
   "/blog/hrt-consultation-what-to-expect": BlogHRTConsultation,
   "/blog/intimate-health-changes-menopause": BlogIntimateHealth,
   "/blog/womens-health-check-oxford": BlogWomensHealthCheck,
-  "/blog/longevity-medicine-for-women": BlogLongevityMedicine,
   "/blog/jaw-slimming-treatment-oxford": BlogJawSlimming,
   "/blog/excessive-sweating-treatment-oxford": BlogExcessiveSweating,
   "/blog/chemical-peels-oxford": BlogChemicalPeels,

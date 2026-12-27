@@ -16,7 +16,6 @@ export const CONSULTATION_LABELS: Record<string, string> = {
   menopause: "Menopause & Perimenopause Consultation (60 min)",
   "menopause-follow-up": "Menopause review for existing patients (30 min)",
   "intimate-health": "Intimate Health Consultation (30 min)",
-  longevity: "Longevity Consultation (60 min)",
   plan: "Discuss a treatment plan",
 };
 

@@ -7,7 +7,7 @@ export default function Services() {
   useSEO({
     title: "Treatments & consultations in Oxford | The Oxford Wellness Doctor",
     description:
-      "Explore women's health, skin and aesthetics, intimate health and body treatments with Dr Inga Taganova at Belsyre Court. Compare fees and book online.",
+      "Explore skin and medical aesthetics, women’s health and menopause, intimate health, body treatments and general health with Dr Inga Taganova in Oxford.",
     canonical: "https://www.theoxfordwellnessdoctor.com/treatments",
   });
 
