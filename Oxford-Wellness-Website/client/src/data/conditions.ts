@@ -142,7 +142,7 @@ export const conditions: ConditionPageData[] = [
     relatedHeading: "Related consultations",
     related: [
       { label: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
-      { label: "Longevity consultation", href: "/longevity-medicine-oxford" },
+      { label: "General health consultation", href: "/treatments/general-health" },
     ],
     faqs: [
       {
@@ -284,7 +284,7 @@ export const conditions: ConditionPageData[] = [
     related: [
       { label: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
       { label: "Women's health consultation", href: "/womens-health-oxford" },
-      { label: "Longevity consultation", href: "/longevity-medicine-oxford" },
+      { label: "General health consultation", href: "/treatments/general-health" },
     ],
     faqs: [
       {
@@ -332,7 +332,7 @@ export const conditions: ConditionPageData[] = [
       { label: "Weight management consultation", href: "/treatments/weight-loss-consultation-oxford" },
       { label: "Women's health consultation", href: "/womens-health-oxford" },
       { label: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
-      { label: "Longevity consultation", href: "/longevity-medicine-oxford" },
+      { label: "General health consultation", href: "/treatments/general-health" },
     ],
     faqs: [
       {
@@ -1039,7 +1039,7 @@ export const conditions: ConditionPageData[] = [
     name: "Low energy",
     title: "Low Energy | The Oxford Wellness Doctor",
     metaDescription:
-      "Doctor-led help for low energy in midlife. Longevity, women's health, B12 and menopause consultations in Oxford.",
+      "Doctor-led help for low energy in midlife. General health, women’s health, B12 and menopause consultations in Oxford.",
     intro:
       "Low energy can sit behind sleep change, midlife transition, nutrition gaps or simply carrying too much. A consultation looks for patterns and practical next steps rather than a single assumed cause.",
     signsHeading: "Common signs",
@@ -1052,12 +1052,12 @@ export const conditions: ConditionPageData[] = [
     ],
     consultationHeading: "How a consultation helps",
     consultationBody: [
-      "Dr Inga Taganova, GP, reviews energy alongside sleep, cycle, diet and wider health. Related pathways may include women's health, menopause, longevity or vitamin B12 where appropriate.",
+      "Dr Inga Taganova, GP, reviews energy alongside sleep, cycle, diet and wider health. Related pathways may include women’s health, menopause, general health or vitamin B12 where appropriate.",
       "You leave with a clearer explanation and agreed next steps.",
     ],
     relatedHeading: "Related consultations",
     related: [
-      { label: "Longevity consultation", href: "/longevity-medicine-oxford" },
+      { label: "General health consultation", href: "/treatments/general-health" },
       { label: "Women's health consultation", href: "/womens-health-oxford" },
       { label: "Vitamin B12 injection", href: "/treatments/vitamin-b12-injection-oxford" },
       { label: "Menopause & perimenopause consultation", href: "/menopause-clinic-oxford" },
@@ -1273,18 +1273,6 @@ export const CONDITION_GROUPS: {
   intro: string;
 }[] = [
   {
-    id: "midlife",
-    title: "Midlife",
-    documentTitle: "Midlife",
-    intro: "Changes that often appear around perimenopause and menopause.",
-  },
-  {
-    id: "intimate-health",
-    title: "Intimate health",
-    documentTitle: "Intimate Health",
-    intro: "Intimate comfort, sensitivity and recovery after birth or midlife change.",
-  },
-  {
     id: "skin",
     title: "Skin",
     documentTitle: "Skin Concerns",
@@ -1296,9 +1284,46 @@ export const CONDITION_GROUPS: {
     documentTitle: "Body Concerns",
     intro: "Body contour, sweating and jaw tension.",
   },
+  {
+    id: "midlife",
+    title: "Midlife",
+    documentTitle: "Midlife",
+    intro: "Changes that often appear around perimenopause and menopause.",
+  },
+  {
+    id: "intimate-health",
+    title: "Intimate health",
+    documentTitle: "Intimate Health",
+    intro: "Intimate comfort, sensitivity and recovery after birth or midlife change.",
+  },
 ];
 
 export const conditionsMegaMenu: ConditionMegaGroup[] = [
+  {
+    title: "Skin",
+    href: "/conditions/skin",
+    items: pick(
+      "lines-and-wrinkles",
+      "thin-lips",
+      "volume-loss",
+      "pigmentation-and-sun-damage",
+      "rosacea-and-redness",
+      "acne-scarring",
+      "sagging-skin",
+      "aged-hands",
+    ),
+  },
+  {
+    title: "Body",
+    href: "/conditions/body",
+    items: pick(
+      "teeth-grinding-jaw-tension",
+      "excessive-sweating",
+      "cellulite",
+      "loose-skin-body",
+      "stretch-marks",
+    ),
+  },
   {
     title: "Midlife",
     href: "/conditions/midlife",
@@ -1323,31 +1348,6 @@ export const conditionsMegaMenu: ConditionMegaGroup[] = [
       "bladder-leaks",
       "postpartum-recovery",
       "low-libido",
-    ),
-  },
-  {
-    title: "Skin",
-    href: "/conditions/skin",
-    items: pick(
-      "lines-and-wrinkles",
-      "thin-lips",
-      "volume-loss",
-      "pigmentation-and-sun-damage",
-      "rosacea-and-redness",
-      "acne-scarring",
-      "sagging-skin",
-      "aged-hands",
-    ),
-  },
-  {
-    title: "Body",
-    href: "/conditions/body",
-    items: pick(
-      "teeth-grinding-jaw-tension",
-      "excessive-sweating",
-      "cellulite",
-      "loose-skin-body",
-      "stretch-marks",
     ),
   },
 ];

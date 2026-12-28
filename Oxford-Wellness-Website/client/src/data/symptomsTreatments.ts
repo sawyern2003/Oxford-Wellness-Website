@@ -133,11 +133,6 @@ export const symptoms: Symptom[] = [
         href: "/menopause-clinic-oxford",
         why: "Arranges the blood tests that identify treatable causes instead of leaving fatigue unexplained.",
       },
-      {
-        name: "Longevity medicine",
-        href: "/longevity-medicine-oxford",
-        why: "For energy, muscle and metabolic health considered over decades rather than weeks.",
-      },
     ],
   },
   {
@@ -151,11 +146,6 @@ export const symptoms: Symptom[] = [
         name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "Assesses whether hormonal change is driving midlife weight and body-composition shifts.",
-      },
-      {
-        name: "Longevity medicine",
-        href: "/longevity-medicine-oxford",
-        why: "Looks at metabolic health, energy and body composition as part of healthy ageing.",
       },
       {
         name: "Forma Plus Body",
@@ -175,11 +165,6 @@ export const symptoms: Symptom[] = [
         name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "Distinguishes menopausal arthralgia from inflammatory arthritis, which needs different treatment.",
-      },
-      {
-        name: "Longevity medicine",
-        href: "/longevity-medicine-oxford",
-        why: "Strength and movement guidance that protects bone and muscle for the long term.",
       },
     ],
     note: "Where the pattern suggests inflammatory arthritis, we refer to rheumatology rather than treating it here.",
@@ -347,11 +332,6 @@ export const symptoms: Symptom[] = [
         name: "Menopause & perimenopause consultation",
         href: "/menopause-clinic-oxford",
         why: "Excludes the causes that need excluding before anything is attributed to hormones.",
-      },
-      {
-        name: "Longevity medicine",
-        href: "/longevity-medicine-oxford",
-        why: "Practical work on meal composition, fibre, protein and metabolic health rather than an elimination diet.",
       },
     ],
   },

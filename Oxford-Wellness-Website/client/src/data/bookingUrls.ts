@@ -60,7 +60,6 @@ export const CLINIKO_APPOINTMENT_TYPES = {
   aestheticSkinConsult: "2090666392016661309",
   medicalForm: "2105848982793103464",
   vitaminB12: "2105848955840505959",
-  longevityConsult: "2090666786449009479",
   formaV: "2090666660032686917",
   formaVCourse: "2105848499668002916",
   neauvia1: "2108144839961881029",
@@ -183,8 +182,7 @@ export const CONSULTATION_BOOKING_TYPES: Record<string, string[]> = {
   menopause: [T.menopauseInitial],
   "menopause-follow-up": [T.menopauseFollowUp],
   "intimate-health": [T.intimateHealthConsult],
-  longevity: [T.longevityConsult],
-  plan: [T.aestheticSkinConsult, T.menopauseInitial, T.longevityConsult],
+  plan: [T.aestheticSkinConsult, T.menopauseInitial],
 };
 
 export function getBookingUrl(slug: string, embedded = false): string {

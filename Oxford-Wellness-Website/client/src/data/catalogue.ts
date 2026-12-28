@@ -15,7 +15,7 @@ export type CatalogueCategory =
   | "womens"
   | "other";
 
-export type ConsultationKey = "womens-health-assessment" | "aesthetic-skin" | "menopause" | "plan" | "intimate-health" | "longevity";
+export type ConsultationKey = "womens-health-assessment" | "aesthetic-skin" | "menopause" | "plan" | "intimate-health";
 
 export interface CatalogueItem {
   id: string;
@@ -143,16 +143,6 @@ export const catalogue: CatalogueItem[] = [
     detailUrl: "/sexual-wellness-oxford",
     consultationRequired: false,
     pricePaths: ["/postpartum-recovery-oxford"],
-  }),
-  fee({
-    id: "consult-longevity",
-    name: "Longevity Consultation (60 min)",
-    category: "consultations",
-    description: "Consultation for longevity and midlife health planning.",
-    amount: "£295",
-    booking: "longevity",
-    detailUrl: "/longevity-medicine-oxford",
-    consultationRequired: false,
   }),
   fee({
     id: "toxin-1",
@@ -516,7 +506,6 @@ export const catalogue: CatalogueItem[] = [
     amount: "£45",
     booking: "treatment",
     detailUrl: "/treatments/vitamin-b12-injection-oxford",
-    pricePaths: ["/longevity-medicine-oxford"],
   }),
   fee({
     id: "medical-form",

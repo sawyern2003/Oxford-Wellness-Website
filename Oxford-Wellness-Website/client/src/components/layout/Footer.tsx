@@ -50,8 +50,8 @@ export default function Footer() {
               </>
             ) : (
               <>
-                <Link href="/treatments">Treatments</Link>
                 <Link href="/conditions">Conditions</Link>
+                <Link href="/treatments">Treatments</Link>
                 <Link href="/pricing">Pricing</Link>
                 <Link href="/contact">Contact</Link>
                 <Link href="/gift-vouchers">Gift vouchers</Link>

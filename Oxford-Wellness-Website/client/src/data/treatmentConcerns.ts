@@ -29,12 +29,6 @@ export const TREATMENT_CONCERNS: Record<string, TreatmentConcernLink[]> = {
     { name: "Low energy", href: "/conditions/midlife/low-energy" },
     { name: "Weight changes in midlife", href: "/conditions/midlife/weight-changes-midlife" },
   ],
-  "/longevity-medicine-oxford": [
-    { name: "Low energy", href: "/conditions/midlife/low-energy" },
-    { name: "Fatigue", href: "/conditions/midlife/fatigue" },
-    { name: "Weight changes in midlife", href: "/conditions/midlife/weight-changes-midlife" },
-    { name: "Sleep changes in midlife", href: "/conditions/midlife/sleep" },
-  ],
   "/sexual-wellness-oxford": [
     { name: "Vaginal dryness", href: "/conditions/intimate-health/vaginal-dryness" },
     { name: "Vaginal laxity", href: "/conditions/intimate-health/vaginal-laxity" },

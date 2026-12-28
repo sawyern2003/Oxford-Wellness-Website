@@ -66,15 +66,6 @@ export const posts: BlogPost[] = [
     image: "/blog-womens-health-check-oxford.webp",
   },
   {
-    slug: "longevity-medicine-for-women",
-    title: "Longevity Medicine for Women: Healthy Ageing Beyond Fifty",
-    excerpt: "What to discuss with your GP about metabolic health and preventive care after 50.",
-    category: "Longevity",
-    readTime: "9 min",
-    href: "/blog/longevity-medicine-for-women",
-    image: "/blog-longevity-medicine-for-women.webp",
-  },
-  {
     slug: "anti-wrinkle-injections-oxford",
     title: "Anti-Wrinkle Injections Explained: What They Treat and What to Expect",
     excerpt: "Anti-wrinkle treatment explained by an Oxford GP. How they work, what they treat, results timeline, and natural-looking outcomes.",
@@ -186,11 +177,11 @@ export const posts: BlogPost[] = [
     slug: "aesthetic-treatments-over-50",
     title: "Best Aesthetic Treatments for Women Over 50: A Doctor's Guide",
     excerpt: "How skin changes after 50, what the menopause does to your face, and the treatments that work best for mature skin.",
-    category: "Longevity",
+    category: "Skin",
     readTime: "6 min",
     href: "/blog/aesthetic-treatments-over-50",
     image: "/blog-aesthetic-treatments-over-50.webp",
   },
 ];
 
-export const categories = ["All", "Menopause", "Women's Health", "Intimate Health", "Longevity", "Skin"];
+export const categories = ["All", "Menopause", "Women's Health", "Intimate Health", "Skin"];

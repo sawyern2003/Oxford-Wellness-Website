@@ -13,7 +13,6 @@ Hand-picked curated set selected for visual cohesion, appropriate subjects, and 
 - **blog-weight-gain-perimenopause.webp**: Portrait of a woman sitting in an armchair by [Teona Swift](https://www.pexels.com/photo/portrait-of-a-woman-sitting-in-an-armchair-6874433/)
 - **blog-intimate-health-changes-menopause.webp**: Close-up shot of white flowers by [Tima Miroshnichenko](https://www.pexels.com/photo/close-up-shot-of-white-flowers-7608283/)
 - **blog-womens-health-check-oxford.webp**: Woman sitting and thinking by [Timur Weber](https://www.pexels.com/photo/woman-sitting-and-thinking-8560800/)
-- **blog-longevity-medicine-for-women.webp**: An elderly woman sitting on a chair and reading a magazine by [cottonbro studio](https://www.pexels.com/photo/an-elderly-woman-sitting-on-a-chair-and-reading-a-magazine-7225780/)
 - **blog-postpartum-recovery-oxford.webp**: Mother sleeping with newborn baby in bedroom by [Sarah Chai](https://www.pexels.com/photo/mother-sleeping-with-newborn-baby-in-bedroom-7282484/)
 
 ### Aesthetic Treatments
@@ -38,7 +37,7 @@ Hand-picked curated set selected for visual cohesion, appropriate subjects, and 
 
 All images hand-selected for:
 - **Visual cohesion**: Consistent warm natural light, neutral/cream/white tones
-- **Appropriate subjects**: Mature women for menopause/longevity content, natural beauty for aesthetics, calm spaces and botanical details
+- **Appropriate subjects**: Mature women for menopause content, natural beauty for aesthetics, calm spaces and botanical details
 - **Editorial style**: Soft focus, natural moments, no clinical settings or procedures
 - **Consistent format**: 1600x1000px, WebP optimised, all under 200KB
 

@@ -37,7 +37,6 @@ import {
   WomensHealthOxford,
   WomensHealthAssessment,
   SkinConsultation,
-  LongevityMedicineOxford,
   SexualWellnessOxford,
   PostpartumRecoveryOxford,
   SkinClinicOxford,
@@ -55,7 +54,6 @@ import {
   BlogHRTConsultation,
   BlogIntimateHealth,
   BlogWomensHealthCheck,
-  BlogLongevityMedicine,
   BlogJawSlimming,
   BlogExcessiveSweating,
   BlogChemicalPeels,
@@ -151,13 +149,14 @@ function Router() {
         <Route path="/treatments/filler-dissolving-oxford" component={FillerDissolving} />
         <Route path="/treatments/jaw-slimming-teeth-grinding-oxford" component={JawSlimming} />
         <Route path="/treatments/weight-loss-consultation-oxford" component={WeightLossConsultation} />
+        <Route path="/treatments/longevity"><Redirect to="/treatments" replace /></Route>
         <Route path="/treatments/:slug" component={TreatmentCategory} />
         <Route path="/menopause-clinic-oxford" component={MenopauseClinic} />
         <Route path="/perimenopause-oxford" component={PerimenopauseOxford} />
         <Route path="/womens-health-oxford" component={WomensHealthOxford} />
         <Route path="/womens-health-assessment" component={WomensHealthAssessment} />
         <Route path="/skin-consultation" component={SkinConsultation} />
-        <Route path="/longevity-medicine-oxford" component={LongevityMedicineOxford} />
+        <Route path="/longevity-medicine-oxford"><Redirect to="/treatments" replace /></Route>
         <Route path="/sexual-wellness-oxford" component={SexualWellnessOxford} />
         <Route path="/postpartum-recovery-oxford" component={PostpartumRecoveryOxford} />
         <Route path="/skin-clinic-oxford" component={SkinClinicOxford} />
@@ -177,7 +176,7 @@ function Router() {
         <Route path="/blog/hrt-consultation-what-to-expect" component={BlogHRTConsultation} />
         <Route path="/blog/intimate-health-changes-menopause" component={BlogIntimateHealth} />
         <Route path="/blog/womens-health-check-oxford" component={BlogWomensHealthCheck} />
-        <Route path="/blog/longevity-medicine-for-women" component={BlogLongevityMedicine} />
+        <Route path="/blog/longevity-medicine-for-women"><Redirect to="/blog" replace /></Route>
         <Route path="/blog/jaw-slimming-treatment-oxford" component={BlogJawSlimming} />
         <Route path="/blog/excessive-sweating-treatment-oxford" component={BlogExcessiveSweating} />
         <Route path="/blog/chemical-peels-oxford" component={BlogChemicalPeels} />
@@ -235,7 +234,11 @@ function Router() {
   if (isPathPreloaded(location)) {
     return routes;
   }
-  return <Suspense fallback={null}>{routes}</Suspense>;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
+      {routes}
+    </Suspense>
+  );
 }
 
 function App() {
@@ -259,7 +262,7 @@ function App() {
             )}
           >
             {!hideSiteChrome ? <Navbar /> : null}
-            <main className="flex-grow">
+            <main className="flex-grow min-h-screen">
               <Router />
             </main>
             {SHOW_PAIN_DOCTOR && !hideSiteChrome && !pain && !isBookPage ? (
