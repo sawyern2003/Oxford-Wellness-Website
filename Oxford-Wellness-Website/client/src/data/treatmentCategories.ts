@@ -251,22 +251,6 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             "Watercolour of an olive branch and blossom",
             menopause.fee,
           ),
-          card(
-            "Vitamin B12",
-            "/treatments/vitamin-b12-injection-oxford",
-            "Intramuscular B12 in clinic after a short review.",
-            typeAntiWrinkle,
-            "Watercolour of a blue flax flower and fern",
-            "From £45",
-          ),
-          card(
-            "Medical form completion",
-            "/treatments/medical-form-completion-oxford",
-            "GP completion and signature of medical forms.",
-            typeSkinBoosters,
-            "Watercolour of a pale blue hydrangea",
-            "From £75",
-          ),
         ],
       },
     ],
@@ -357,9 +341,9 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
     name: "General health",
     title: "General Health | The Oxford Wellness Doctor",
     metaDescription:
-      "Enquire about a general health consultation with Dr Inga Taganova, GP, at Belsyre Court in North Oxford.",
+      "General health consultations, vitamin B12 injections and medical form completion with Dr Inga Taganova, GP, at Belsyre Court in North Oxford.",
     intro:
-      "Discuss a general health concern with Dr Inga. Contact the clinic to confirm the fee and arrange a time.",
+      "General health consultations, vitamin B12 injections and medical form completion with Dr Inga Taganova, GP, at Belsyre Court in North Oxford.",
     heroImage: typeWeightBody,
     heroAlt: "Watercolour of an olive branch",
     heroWidth: HERO_W,
@@ -367,7 +351,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
     rows: [
       {
         id: "general-health-care",
-        title: "Consultations",
+        title: "Consultations and care",
         cards: [
           card(
             generalHealth.name,
@@ -375,6 +359,22 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             "Discuss a health concern with Dr Inga and agree on the next steps.",
             typeFillers,
             "Watercolour of a dusty-rose peony",
+          ),
+          card(
+            "Vitamin B12",
+            "/treatments/vitamin-b12-injection-oxford",
+            "Intramuscular B12 in clinic after a short review.",
+            typeAntiWrinkle,
+            "Watercolour of a blue flax flower and fern",
+            "From £45",
+          ),
+          card(
+            "Medical form completion",
+            "/treatments/medical-form-completion-oxford",
+            "GP completion and signature of medical forms.",
+            typeSkinBoosters,
+            "Watercolour of a pale blue hydrangea",
+            "From £75",
           ),
         ],
       },

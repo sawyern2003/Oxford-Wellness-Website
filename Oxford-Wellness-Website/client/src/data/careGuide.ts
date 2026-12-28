@@ -20,7 +20,7 @@ const topics: Record<string, { concerns: string; plate: string; height: number }
     plate: "olive-blossom", height: 649,
   },
   "general-health": {
-    concerns: "Discuss a general health concern with Dr Inga",
+    concerns: "General health concerns, vitamin B12 injections or medical forms",
     plate: "hydrangea", height: 540,
   },
 };

@@ -7,7 +7,7 @@ import { detailFees } from "@/components/treatments/detailFees";
 import { CLINIKO_APPOINTMENT_TYPES as types, CLINIKO_GENERAL, CLINIKO_EMBED_GENERAL } from "./bookingUrls";
 
 describe("finding the right care", () => {
-  it("keeps the directory, filters and menu in the same order with a single general health visit", () => {
+  it("keeps the directory, filters and menu in the same order with general health services grouped together", () => {
     const areas = [
       "Skin & medical aesthetics", "Women’s health & menopause", "Intimate health",
       "Body treatments", "General health",
@@ -18,8 +18,12 @@ describe("finding the right care", () => {
     expect(general).toHaveLength(1);
     expect(general[0].entries).toMatchObject([
       { name: "General health consultation", href: "/contact#enquiry", fee: "Enquire" },
+      { name: "Vitamin B12", href: "/treatments/vitamin-b12-injection-oxford", fee: "£45" },
+      { name: "Medical form completion", href: "/treatments/medical-form-completion-oxford", fee: "£75" },
     ]);
     expect(filterCare("general health consultation").map(group => group.slug)).toEqual(["general-health"]);
+    expect(filterCare("vitamin b12").map(group => group.slug)).toEqual(["general-health"]);
+    expect(filterCare("medical form completion").map(group => group.slug)).toEqual(["general-health"]);
     expect(filterCare("longevity")).toEqual([]);
   });
 

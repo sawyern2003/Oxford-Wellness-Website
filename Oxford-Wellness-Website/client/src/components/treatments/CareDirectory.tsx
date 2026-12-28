@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { careGuide, filterCare } from "@/data/careGuide";
+import { consultationEntries } from "@/data/consultationFilter";
 import { CONSULTATION_WHATSAPP_MESSAGE, whatsappHref } from "@/lib/whatsapp";
 import { FieldGuide, GuideBook, GuideSearch } from "./FieldGuide";
 
@@ -26,7 +27,20 @@ export default function CareDirectory({ slug }: { slug?: string }) {
   const current = careGuide.find(group => group.slug === slug);
   const generalHealth = (slug ?? filter) === "general-health";
   const matching = filterCare(query, slug);
-  const groups = filter ? matching.filter(group => group.slug === filter) : matching;
+  const consultations = consultationEntries(matching);
+  const consultationsOnly = filter === "consultations";
+  const groups = consultationsOnly
+    ? [{ slug: filter, name: "Consultations", art: careGuide[0].art, entries: consultations }]
+    : matching.filter(group => !filter || group.slug === filter);
+  const filters = [
+    { value: "", label: "All areas of care", count: undefined },
+    { value: "consultations", label: "Consultations", count: consultations.length },
+    ...careGuide.map(group => ({
+      value: group.slug,
+      label: group.name,
+      count: matching.find(match => match.slug === group.slug)?.entries.length ?? 0,
+    })),
+  ];
   const count = groups.reduce((sum, group) => sum + group.entries.length, 0);
   const reset = () => {
     setQuery("");
@@ -68,16 +82,14 @@ export default function CareDirectory({ slug }: { slug?: string }) {
             placeholder={current ? "Search this area of care" : "Try “dryness” or “Morpheus8”"} />
         )}
         {!current && (
-          <nav className="guide-filters guide-areas" aria-label="Areas of care">
-            <select aria-label="Filter by area of care" value={filter} onChange={event => setFilter(event.currentTarget.value)}>
-              <option value="">All areas of care</option>
-              {careGuide.map(group => <option value={group.slug} key={group.slug}>{group.name}</option>)}
+          <nav className="guide-filters guide-areas" aria-label="Consultations and areas of care">
+            <select aria-label="Filter consultations and treatments" value={filter} onChange={event => setFilter(event.currentTarget.value)}>
+              {filters.map(({ value, label }) => <option value={value} key={value}>{label}</option>)}
             </select>
-            <button type="button" aria-pressed={!filter} onClick={() => setFilter("")}>All areas of care</button>
-            {careGuide.map(group => (
-              <button key={group.slug} type="button" aria-pressed={filter === group.slug}
-                onClick={() => setFilter(group.slug)}>
-                {group.name} <sup>{matching.find(match => match.slug === group.slug)?.entries.length ?? 0}</sup>
+            {filters.map(({ value, label, count }) => (
+              <button key={value} type="button" aria-pressed={filter === value}
+                onClick={() => setFilter(value)}>
+                {label}{count !== undefined && <sup> {count}</sup>}
               </button>
             ))}
           </nav>
@@ -93,14 +105,16 @@ export default function CareDirectory({ slug }: { slug?: string }) {
                 <button className="clinic-link mt-4 py-2 text-sm" type="button" onClick={reset}>Clear search</button>
               </div>
             )}
-            {groups.map(group => (
+            {count > 0 && groups.map(group => (
               <section key={group.slug} id={group.slug} data-plate={group.art} className="guide-group">
                 {group.slug === "body" && <span id="weight" className="absolute top-0 scroll-mt-28" />}
                 {!current && (
                   <h2 className="guide-heading">
-                    <Link href={`/treatments/${group.slug}`} className="hover:underline decoration-1 underline-offset-4">
-                      {group.name} <ArrowUpRight className="inline" aria-hidden size={23} strokeWidth={1.4} />
-                    </Link>
+                    {consultationsOnly ? group.name : (
+                      <Link href={`/treatments/${group.slug}`} className="hover:underline decoration-1 underline-offset-4">
+                        {group.name} <ArrowUpRight className="inline" aria-hidden size={23} strokeWidth={1.4} />
+                      </Link>
+                    )}
                   </h2>
                 )}
                 <ul className="guide-entries">
