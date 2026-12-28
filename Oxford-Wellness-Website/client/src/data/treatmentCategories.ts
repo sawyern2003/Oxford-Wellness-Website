@@ -11,8 +11,6 @@ import menuMorpheus8 from "@/assets/treatments/menu-morpheus8.jpg";
 import menuSkinAesthetics from "@/assets/treatments/menu-skin-aesthetics.jpg";
 import menuWeightScale from "@/assets/treatments/menu-weight-scale.jpg";
 import menuWeightBody from "@/assets/treatments/menu-weight-body.jpg";
-import journeyBotanical from "@/assets/journey-botanical.png";
-import journeyDoorway from "@/assets/journey-doorway.png";
 import journeyNotebook from "@/assets/journey-notebook.png";
 import { firstVisits } from "./firstVisits";
 
@@ -215,20 +213,6 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
             menuWeightBody,
             "Watercolour body care study",
             "From £125",
-          ),
-          card(
-            "Menopause and skin",
-            "/menopause-skin",
-            "How midlife change shows in the skin, and what may help.",
-            journeyBotanical,
-            "Watercolour botanical study",
-          ),
-          card(
-            "Skin clinic",
-            "/skin-clinic-oxford",
-            "A broader doctor-led skin consultation in Oxford.",
-            journeyDoorway,
-            "Watercolour doorway study",
           ),
         ],
       },
