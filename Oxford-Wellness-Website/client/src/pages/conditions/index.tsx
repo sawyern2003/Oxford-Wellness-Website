@@ -28,7 +28,7 @@ export default function ConditionsDirectory() {
   useSEO({
     title: "Conditions | The Oxford Wellness Doctor",
     description:
-      "Browse common midlife, intimate, skin and body conditions. Doctor-led consultations with Dr Inga Taganova, GP, in Oxford.",
+      "Browse common skin, body, midlife and intimate conditions. Doctor-led consultations with Dr Inga Taganova, GP, in Oxford.",
     canonical: "https://www.theoxfordwellnessdoctor.com/conditions",
   });
   useBreadcrumbSchema(crumbs);
@@ -53,7 +53,11 @@ export default function ConditionsDirectory() {
     <div className="field-guide home-paper">
       <ConditionGuide
         crumbs={crumbs}
-        group={selected?.id ?? visible[0]?.condition.group ?? "midlife"}
+        group={
+          selected?.id ??
+          (query ? visible[0]?.condition.group : groups.find((group) => group.items.length)?.id) ??
+          CONDITION_GROUPS[0].id
+        }
         title={<>Conditions <em>&amp; symptoms</em></>}
         intro="Start with a change you’ve noticed. Each guide explains common signs and what you can discuss with Dr Inga Taganova, GP."
         links={<>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { careGuide, filterCare } from "./careGuide";
+import { CONDITION_GROUPS, conditionsMegaMenu } from "./conditions";
 import { firstVisits } from "./firstVisits";
 import { treatmentMegaMenu } from "./treatmentCategories";
 import { consultations, firstAppointments, resolvePricingBooking } from "@/lib/pricing";
@@ -7,6 +8,12 @@ import { detailFees } from "@/components/treatments/detailFees";
 import { CLINIKO_APPOINTMENT_TYPES as types, CLINIKO_GENERAL, CLINIKO_EMBED_GENERAL } from "./bookingUrls";
 
 describe("finding the right care", () => {
+  it("lists skin and body conditions before midlife and intimate health in the directory and menu", () => {
+    const conditionAreas = ["Skin", "Body", "Midlife", "Intimate health"];
+    expect(CONDITION_GROUPS.map(group => group.title)).toEqual(conditionAreas);
+    expect(conditionsMegaMenu.map(group => group.title)).toEqual(conditionAreas);
+  });
+
   it("keeps the directory, filters and menu in the same order with general health services grouped together", () => {
     const areas = [
       "Skin & medical aesthetics", "Women’s health & menopause", "Intimate health",

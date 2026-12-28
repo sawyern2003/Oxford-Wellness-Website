@@ -234,7 +234,11 @@ function Router() {
   if (isPathPreloaded(location)) {
     return routes;
   }
-  return <Suspense fallback={null}>{routes}</Suspense>;
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-background" aria-busy="true" />}>
+      {routes}
+    </Suspense>
+  );
 }
 
 function App() {
@@ -258,7 +262,7 @@ function App() {
             )}
           >
             {!hideSiteChrome ? <Navbar /> : null}
-            <main className="flex-grow">
+            <main className="flex-grow min-h-screen">
               <Router />
             </main>
             {SHOW_PAIN_DOCTOR && !hideSiteChrome && !pain && !isBookPage ? (

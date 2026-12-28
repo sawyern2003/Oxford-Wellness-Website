@@ -1273,18 +1273,6 @@ export const CONDITION_GROUPS: {
   intro: string;
 }[] = [
   {
-    id: "midlife",
-    title: "Midlife",
-    documentTitle: "Midlife",
-    intro: "Changes that often appear around perimenopause and menopause.",
-  },
-  {
-    id: "intimate-health",
-    title: "Intimate health",
-    documentTitle: "Intimate Health",
-    intro: "Intimate comfort, sensitivity and recovery after birth or midlife change.",
-  },
-  {
     id: "skin",
     title: "Skin",
     documentTitle: "Skin Concerns",
@@ -1296,9 +1284,46 @@ export const CONDITION_GROUPS: {
     documentTitle: "Body Concerns",
     intro: "Body contour, sweating and jaw tension.",
   },
+  {
+    id: "midlife",
+    title: "Midlife",
+    documentTitle: "Midlife",
+    intro: "Changes that often appear around perimenopause and menopause.",
+  },
+  {
+    id: "intimate-health",
+    title: "Intimate health",
+    documentTitle: "Intimate Health",
+    intro: "Intimate comfort, sensitivity and recovery after birth or midlife change.",
+  },
 ];
 
 export const conditionsMegaMenu: ConditionMegaGroup[] = [
+  {
+    title: "Skin",
+    href: "/conditions/skin",
+    items: pick(
+      "lines-and-wrinkles",
+      "thin-lips",
+      "volume-loss",
+      "pigmentation-and-sun-damage",
+      "rosacea-and-redness",
+      "acne-scarring",
+      "sagging-skin",
+      "aged-hands",
+    ),
+  },
+  {
+    title: "Body",
+    href: "/conditions/body",
+    items: pick(
+      "teeth-grinding-jaw-tension",
+      "excessive-sweating",
+      "cellulite",
+      "loose-skin-body",
+      "stretch-marks",
+    ),
+  },
   {
     title: "Midlife",
     href: "/conditions/midlife",
@@ -1323,31 +1348,6 @@ export const conditionsMegaMenu: ConditionMegaGroup[] = [
       "bladder-leaks",
       "postpartum-recovery",
       "low-libido",
-    ),
-  },
-  {
-    title: "Skin",
-    href: "/conditions/skin",
-    items: pick(
-      "lines-and-wrinkles",
-      "thin-lips",
-      "volume-loss",
-      "pigmentation-and-sun-damage",
-      "rosacea-and-redness",
-      "acne-scarring",
-      "sagging-skin",
-      "aged-hands",
-    ),
-  },
-  {
-    title: "Body",
-    href: "/conditions/body",
-    items: pick(
-      "teeth-grinding-jaw-tension",
-      "excessive-sweating",
-      "cellulite",
-      "loose-skin-body",
-      "stretch-marks",
     ),
   },
 ];

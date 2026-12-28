@@ -1,13 +1,15 @@
-import { ReactNode, useEffect } from "react";
+import { ReactNode, useEffect, useLayoutEffect } from "react";
 import { useLocation } from "wouter";
 import { ReactLenis, useLenis } from "lenis/react";
 import { useReducedMotion } from "framer-motion";
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 function RouteScroll() {
   const [location] = useLocation();
   const lenis = useLenis();
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const id = window.location.hash.replace("#", "");
     if (id) {
       const timer = window.setTimeout(() => {
@@ -19,8 +21,8 @@ function RouteScroll() {
       return () => window.clearTimeout(timer);
     }
 
-    if (lenis) lenis.scrollTo(0, { immediate: true });
-    else window.scrollTo(0, 0);
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
   }, [location, lenis]);
 
   return null;
