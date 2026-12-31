@@ -27,14 +27,14 @@ export const skinBoostersData: TreatmentLandingPageData = {
     steps: [
       "Consultation to assess your skin and treatment plan.",
       "Small injections placed across the treatment area. Takes 20 to 30 minutes.",
-      "Minimal downtime. Results improve over 2 to 4 weeks as hydration builds."
+      "Small bumps at injection points can last a few hours. Results and the interval between sessions are confirmed as part of the plan."
     ],
-    sessionsInfo: "Most patients benefit from 2 to 3 sessions spaced 2 to 4 weeks apart. Results last 4 to 6 months."
+    sessionsInfo: "Most patients benefit from 2 to 3 sessions. The interval between sessions is confirmed as part of the plan."
   },
   
   downtime: {
     heading: "Downtime",
-    description: "Small bumps at injection points for a few hours. Mild bruising possible. Most patients return to work the same day. Avoid make-up for 12 hours and strenuous exercise for 24 hours."
+    description: "Small bumps at injection points for a few hours. Mild bruising possible. Avoid make-up for 12 hours and strenuous exercise for 24 hours."
   },
   
   trust: {
@@ -51,7 +51,7 @@ export const skinBoostersData: TreatmentLandingPageData = {
   faqs: [
     { q: "What's the difference between skin boosters and fillers?", a: "Fillers add volume and structure. Skin boosters hydrate and improve skin quality from within. They work differently and address different concerns." },
     { q: "Do skin boosters hurt?", a: "Mild discomfort during injection. Most patients tolerate it well. Numbing cream can be applied if needed." },
-    { q: "How many treatments do I need?", a: "2 to 3 sessions spaced 2 to 4 weeks apart is typical. Maintenance treatments every 4 to 6 months help sustain results." },
+    { q: "How many treatments do I need?", a: "Most patients benefit from 2 to 3 sessions. The interval between sessions is confirmed as part of the plan. Maintenance treatments can be discussed later." },
     { q: "What are polynucleotides?", a: "Polynucleotides are a newer generation of skin booster that stimulate collagen and elastin production. They're particularly effective for skin regeneration and quality improvement." }
   ],
   

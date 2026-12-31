@@ -1,0 +1,59 @@
+.owd-detail {
+  display: block;
+  width: 87px;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  background: url("concerns.webp") no-repeat;
+  background-size: 200% 200%;
+  mix-blend-mode: multiply;
+}
+
+.owd-detail[data-topic="breakouts"] { background-position: 0 0; }
+.owd-detail[data-topic="tone"] { background-position: 100% 0; }
+.owd-detail[data-topic="texture"] { background-position: 0 100%; }
+.owd-detail[data-topic="lines"] { background-position: 100% 100%; }
+
+.owd-detail[data-topic="firmness"] {
+  background-image: url("contour.webp");
+  background-position: 0 0;
+}
+.owd-detail[data-topic="jaw"] {
+  background-image: url("contour.webp");
+  background-position: 100% 0;
+}
+.owd-detail[data-topic="neck"] {
+  background-image: url("contour.webp");
+  background-position: 0 100%;
+}
+.owd-detail[data-topic="scars"] {
+  background-image: url("contour.webp");
+  background-position: 100% 100%;
+}
+
+.owd-detail[data-topic="redness"] {
+  background-image: url("complexion.webp");
+  background-position: 0 0;
+}
+.owd-detail[data-topic="vessels"] {
+  background-image: url("complexion.webp");
+  background-position: 100% 0;
+}
+.owd-detail[data-topic="sun"] {
+  background-image: url("complexion.webp");
+  background-position: 0 100%;
+}
+.owd-detail[data-topic="dry-lips"] {
+  background-image: url("complexion.webp");
+  background-position: 100% 100%;
+}
+
+.owd-detail-single {
+  background: none;
+  mix-blend-mode: normal;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (max-width: 760px) {
+  .owd-detail { width: 70px; }
+}

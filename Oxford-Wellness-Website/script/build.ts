@@ -1,7 +1,9 @@
 import { build as esbuild } from "esbuild";
 import { build as viteBuild } from "vite";
-import { rm, readFile } from "fs/promises";
+import { readdir, rm, readFile, unlink } from "fs/promises";
+import path from "path";
 import { prerender } from "./prerender";
+import { isPrivateComparisonAsset } from "./privateComparisonAssets";
 
 // server deps to bundle to reduce openat(2) syscalls
 // which helps cold start times
@@ -42,6 +44,16 @@ async function buildAll() {
 
   console.log("building client...");
   await viteBuild();
+
+  {
+    const assetsDir = path.resolve("dist/public/assets");
+    const files = await readdir(assetsDir);
+    const privateLayers = files.filter((file) => isPrivateComparisonAsset(file));
+    await Promise.all(privateLayers.map((file) => unlink(path.join(assetsDir, file))));
+    if (privateLayers.length) {
+      console.log(`kept private comparison layers out of production (${privateLayers.join(", ")})`);
+    }
+  }
 
   console.log("prerendering pages...");
   await prerender();

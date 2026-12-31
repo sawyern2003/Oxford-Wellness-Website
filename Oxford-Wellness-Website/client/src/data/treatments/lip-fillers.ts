@@ -7,7 +7,7 @@ export const lipFillersData: TreatmentLandingPageData = {
   metaDescription: "Expert lip fillers in Oxford. Natural lip enhancement with hyaluronic acid. GMC doctor-led clinic. Subtle, beautiful results.",
   canonical: "https://www.theoxfordwellnessdoctor.com/treatments/lip-fillers-oxford",
   
-  priceLabel: "Lip filler 0.7ml",
+  priceLabel: "Lip filler",
   priceValue: "£320",
   
   whoIsFor: {
@@ -26,15 +26,15 @@ export const lipFillersData: TreatmentLandingPageData = {
     intro: "Lip filler uses hyaluronic acid to add volume, shape, and hydration to the lips. Dr Inga Taganova uses a conservative approach focused on natural-looking results.",
     steps: [
       "Consultation to discuss your goals and assess lip anatomy.",
-      "Topical anaesthetic cream applied. Treatment takes 20 to 30 minutes using a fine needle or cannula.",
-      "Results immediate, though some swelling for 2 to 3 days is normal. Final result visible within 2 weeks."
+      "Topical anaesthetic cream applied. Treatment uses a fine needle or cannula. The time needed is confirmed at the appointment.",
+      "Swelling and bruising are common afterwards. The result is reviewed as swelling settles."
     ],
     sessionsInfo: "Results typically last 6 to 12 months. Some patients return for top-ups; others prefer to let the filler gradually dissolve and reassess."
   },
   
   downtime: {
     heading: "Downtime",
-    description: "Mild swelling and bruising are common for 2 to 5 days. Most patients return to work immediately. Avoid strenuous exercise, alcohol, and excessive heat for 24 hours. Swelling peaks at 24 to 48 hours, then subsides gradually."
+    description: "Swelling and bruising are common afterwards. Avoid strenuous exercise, alcohol, and excessive heat for 24 hours. The result is reviewed as swelling settles."
   },
   
   trust: {
@@ -63,7 +63,7 @@ export const lipFillersData: TreatmentLandingPageData = {
     },
     {
       q: "Can lip filler be dissolved?",
-      a: "Yes. Hyaluronic acid lip filler can be dissolved quickly and safely using a dissolving treatment. This is one of the key reasons hyaluronic acid fillers are the gold standard."
+      a: "Hyaluronic acid lip filler can be dissolved with a dissolving treatment if needed. Dissolving is assessed separately and does not restore a previous appearance."
     },
     {
       q: "What if I don't like the result?",

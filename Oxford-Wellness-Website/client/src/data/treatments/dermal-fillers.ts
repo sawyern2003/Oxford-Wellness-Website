@@ -63,7 +63,7 @@ export const dermalFillersData: TreatmentLandingPageData = {
     },
     {
       q: "Can dermal fillers be dissolved?",
-      a: "Yes. Hyaluronic acid fillers can be dissolved quickly and safely using a dissolving treatment. This is one of the key reasons hyaluronic acid fillers are the gold standard, they are fully reversible."
+      a: "Hyaluronic acid fillers can be dissolved with a dissolving treatment if needed. Dissolving is assessed separately. Other filler types cannot be dissolved this way."
     },
     {
       q: "Will I look unnatural?",

@@ -12,9 +12,11 @@ export type Contact = {
 export function DetailActions({
   contact,
   position,
+  stickyBookLabel,
 }: {
   contact: Contact;
   position: "hero" | "footer" | "sticky";
+  stickyBookLabel?: string;
 }) {
   const { slug, bookingUrl, whatsappUrl } = contact;
   const sticky = position === "sticky";
@@ -33,6 +35,7 @@ export function DetailActions({
           sticky ? "min-w-0 flex-1" : "w-full sm:w-auto",
         )}
         data-treatment={slug}
+        aria-label={sticky ? stickyBookLabel : undefined}
       >
         {sticky ? "Book" : "Book an appointment"}
         <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -64,7 +67,13 @@ export function DetailActions({
 }
 
 /** Only on the landing routes excluded from the app's mobile FloatingButtons. */
-export function LandingStickyBar({ contact }: { contact: Contact }) {
+export function LandingStickyBar({
+  contact,
+  stickyBookLabel,
+}: {
+  contact: Contact;
+  stickyBookLabel?: string;
+}) {
   const cookieBannerOpen = useCookieBannerOpen();
   const [pastHero, setPastHero] = useState(false);
 
@@ -81,7 +90,7 @@ export function LandingStickyBar({ contact }: { contact: Contact }) {
   if (cookieBannerOpen || !pastHero) return null;
   return (
     <div className="safe-area-pb fixed inset-x-0 bottom-0 z-[45] border-t border-primary/15 bg-background md:hidden">
-      <DetailActions contact={contact} position="sticky" />
+      <DetailActions contact={contact} position="sticky" stickyBookLabel={stickyBookLabel} />
     </div>
   );
 }

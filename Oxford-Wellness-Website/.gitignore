@@ -4,6 +4,9 @@ dist
 .env
 .env*.local
 .DS_Store
+
+# Local-only illustrative comparison layers. Keep out of the repository.
+client/src/assets/private/
 server/public
 vite.config.ts.*
 *.tar.gz
