@@ -1,6 +1,6 @@
 import TreatmentEditorialPage from "@/components/treatments/editorial/TreatmentEditorialPage";
 import { lumeccaIPLData } from "@/data/treatments/lumecca-ipl";
-import { lumeccaConcern, STATIC_PORTRAIT_CAPTION } from "@/data/treatments/editorialCopy";
+import { lumeccaConcern, STATIC_PORTRAIT_DISCLOSURE } from "@/data/treatments/editorialCopy";
 import device from "@/assets/treatments/lumecca-handpiece.webp";
 import portrait from "@/assets/treatments/lumecca-portrait.webp";
 import room from "@/assets/treatments/consultation-room.webp";
@@ -21,7 +21,7 @@ export default function LumeccaIPLPage() {
       portrait={{
         src: portrait,
         alt: "Watercolour of a woman with auburn hair and natural freckles",
-        caption: STATIC_PORTRAIT_CAPTION,
+        caption: STATIC_PORTRAIT_DISCLOSURE,
       }}
       comparison="lumecca"
       facts={[

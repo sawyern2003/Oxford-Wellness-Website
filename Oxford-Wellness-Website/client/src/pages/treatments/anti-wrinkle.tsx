@@ -1,6 +1,6 @@
 import TreatmentEditorialPage from "@/components/treatments/editorial/TreatmentEditorialPage";
 import { antiWrinkleData } from "@/data/treatments/anti-wrinkle";
-import { antiWrinkleConcern, STATIC_PORTRAIT_CAPTION } from "@/data/treatments/editorialCopy";
+import { antiWrinkleConcern, STATIC_PORTRAIT_DISCLOSURE } from "@/data/treatments/editorialCopy";
 import portrait from "@/assets/treatments/anti-wrinkle-portrait.webp";
 import room from "@/assets/treatments/consultation-room.webp";
 
@@ -15,7 +15,7 @@ export default function AntiWrinklePage() {
       portrait={{
         src: portrait,
         alt: "Watercolour of a woman with light brown hair, pearl earrings and a pale blue shirt",
-        caption: STATIC_PORTRAIT_CAPTION,
+        caption: STATIC_PORTRAIT_DISCLOSURE,
       }}
       comparison="anti-wrinkle"
       facts={[

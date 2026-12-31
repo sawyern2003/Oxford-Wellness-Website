@@ -8,7 +8,10 @@ import { LandingStickyBar } from "../DetailActions";
 import { detailFees } from "../detailFees";
 import { useTreatmentMetadata } from "../useTreatmentMetadata";
 import type { TreatmentLandingPageData } from "../TreatmentLandingPage";
-import { showIllustrativeComparisons } from "@/lib/illustrativeComparisons";
+import {
+  isTreatmentComparisonEnabled,
+  showIllustrativeComparisons,
+} from "@/lib/illustrativeComparisons";
 import { ConcernMiniature, type MiniatureTopic } from "./ConcernMiniature";
 import { factsBandCount } from "./treatmentFacts";
 import { WatercolourPortrait } from "./WatercolourComparison";
@@ -254,7 +257,10 @@ export default function TreatmentEditorialPage({
   const treatmentName = title ?? data.procedureSchema.name.replace(/\s+Oxford$/i, "").trim() ?? data.h1;
   const consultationHref = "/book?consultation=aesthetic-skin";
   const treatmentHref = data.bookingUrl ?? `/book?treatment=${slug}`;
-  const Comparison = comparison && comparisonModules ? comparisonModules[comparison] : null;
+  const Comparison =
+    comparison && comparisonModules && isTreatmentComparisonEnabled(comparison)
+      ? comparisonModules[comparison]
+      : null;
   const portraitLed = layout === "portrait";
   const PortraitArt = Comparison ? (
     <Suspense fallback={portrait ? <WatercolourPortrait {...portrait} /> : null}>

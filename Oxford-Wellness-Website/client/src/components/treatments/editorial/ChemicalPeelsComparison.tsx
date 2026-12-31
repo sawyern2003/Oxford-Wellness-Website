@@ -1,9 +1,7 @@
 import portrait from "@/assets/treatments/chemical-peels-portrait.webp";
 import { privateComparisonUrl } from "@/lib/privateComparisonUrls";
 import { WatercolourComparison, WatercolourPortrait } from "./WatercolourComparison";
-
-const FALLBACK_CAPTION =
-  "Illustration only. This does not show a patient result or predict how your skin will respond.";
+import { STATIC_PORTRAIT_DISCLOSURE } from "@/data/treatments/editorialCopy";
 
 /** Private local-preview comparison. Do not import this module from production pages. */
 export default function ChemicalPeelsComparison() {
@@ -15,7 +13,7 @@ export default function ChemicalPeelsComparison() {
       <WatercolourPortrait
         src={portrait}
         alt="Watercolour portrait of a woman with dark hair and a sage blouse"
-        caption={FALLBACK_CAPTION}
+        caption={STATIC_PORTRAIT_DISCLOSURE}
       />
     );
   }

@@ -1,9 +1,7 @@
 import portrait from "@/assets/treatments/profhilo-portrait.webp";
 import { privateComparisonUrl } from "@/lib/privateComparisonUrls";
 import { WatercolourComparison, WatercolourPortrait } from "./WatercolourComparison";
-
-const FALLBACK_CAPTION =
-  "Illustration only. This does not show a patient result or predict how your skin will respond.";
+import { STATIC_PORTRAIT_CAPTION } from "@/data/treatments/editorialCopy";
 
 /** Private local-preview comparison. Do not import this module from production pages. */
 export default function ProfhiloComparison() {
@@ -14,7 +12,7 @@ export default function ProfhiloComparison() {
       <WatercolourPortrait
         src={portrait}
         alt="Watercolour of a woman with shoulder-length wavy brown hair, a gold hoop and a cream blouse"
-        caption={FALLBACK_CAPTION}
+        caption={STATIC_PORTRAIT_CAPTION}
       />
     );
   }

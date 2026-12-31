@@ -1,6 +1,6 @@
 import TreatmentEditorialPage from "@/components/treatments/editorial/TreatmentEditorialPage";
 import { formaFaceliftData } from "@/data/treatments/forma-facelift";
-import { formaConcern, STATIC_PORTRAIT_CAPTION } from "@/data/treatments/editorialCopy";
+import { formaConcern, STATIC_PORTRAIT_DISCLOSURE } from "@/data/treatments/editorialCopy";
 import device from "@/assets/treatments/forma-handpiece.webp";
 import portrait from "@/assets/treatments/forma-portrait.webp";
 import room from "@/assets/treatments/consultation-room.webp";
@@ -21,7 +21,7 @@ export default function FormaFaceliftPage() {
       portrait={{
         src: portrait,
         alt: "Watercolour of a woman with silver hair, pearl earrings and navy clothing",
-        caption: STATIC_PORTRAIT_CAPTION,
+        caption: STATIC_PORTRAIT_DISCLOSURE,
       }}
       comparison="forma"
       facts={[
@@ -73,7 +73,7 @@ export default function FormaFaceliftPage() {
         paragraphs: [
           "Forma uses radiofrequency energy to heat the deeper layers of skin. The aim is to stimulate collagen and elastin, with a tightening effect that develops gradually.",
           "The handpiece glides over the skin. There are no needles and no anaesthetic. Most people describe controlled warmth. The time needed is confirmed at the appointment.",
-          "Some patients notice a subtle change after one or two sessions. Further change usually develops over the following weeks as collagen remodels. Outcomes vary.",
+          "Some patients notice a subtle change after treatment. Further change usually develops gradually as collagen remodels. Outcomes vary.",
         ],
       }}
       pricing={{

@@ -1,9 +1,7 @@
 import portrait from "@/assets/treatments/dermal-fillers-portrait.webp";
 import { privateComparisonUrl } from "@/lib/privateComparisonUrls";
 import { WatercolourComparison, WatercolourPortrait } from "./WatercolourComparison";
-
-const FALLBACK_CAPTION =
-  "Illustration only. This does not show a patient result or predict how your skin will respond.";
+import { STATIC_PORTRAIT_CAPTION } from "@/data/treatments/editorialCopy";
 
 /** Private local-preview comparison. Do not import this module from production pages. */
 export default function DermalFillersComparison() {
@@ -14,7 +12,7 @@ export default function DermalFillersComparison() {
       <WatercolourPortrait
         src={portrait}
         alt="Watercolour of a woman with dark hair in a low bun, a gold stud and a cream collared shirt"
-        caption={FALLBACK_CAPTION}
+        caption={STATIC_PORTRAIT_CAPTION}
       />
     );
   }

@@ -7,7 +7,7 @@ import { lipFillersData } from "@/data/treatments/lip-fillers";
 import { dermalFillersData } from "@/data/treatments/dermal-fillers";
 import { skinBoostersData } from "@/data/treatments/skin-boosters";
 import { antiWrinkleData } from "@/data/treatments/anti-wrinkle";
-import { STATIC_PORTRAIT_CAPTION } from "@/data/treatments/editorialCopy";
+import { STATIC_PORTRAIT_CAPTION, STATIC_PORTRAIT_DISCLOSURE } from "@/data/treatments/editorialCopy";
 
 const root = path.resolve(import.meta.dirname, "../../../../..");
 const read = (relative: string) => readFileSync(path.join(root, relative), "utf8");
@@ -38,11 +38,15 @@ describe("injectable review refinements", () => {
   });
 
   it("uses a static production portrait caption on the seven injectable pages", () => {
-    expect(STATIC_PORTRAIT_CAPTION).toBe(
-      "Watercolour illustration. This is not a patient result.",
+    expect(STATIC_PORTRAIT_CAPTION).toBe("Illustrative portrait.");
+    expect(STATIC_PORTRAIT_DISCLOSURE).toBe(
+      "Illustrative portrait. This is not a patient result.",
     );
+    expect(read(pages["anti-wrinkle"])).toContain("STATIC_PORTRAIT_DISCLOSURE");
+    for (const name of ["skin-boosters", "profhilo", "dermal-fillers", "lip-fillers", "filler-dissolving", "jaw-slimming"] as const) {
+      expect(read(pages[name]), name).toContain("STATIC_PORTRAIT_CAPTION");
+    }
     for (const file of Object.values(pages)) {
-      expect(read(file)).toContain("STATIC_PORTRAIT_CAPTION");
       expect(read(file)).not.toContain("These fictional lip contours");
     }
     expect(read("client/src/components/treatments/editorial/FillerDissolvingComparison.tsx")).toContain(
@@ -89,8 +93,12 @@ describe("injectable review refinements", () => {
     expect(skinBoostersData.faqs.some((faq) => /2 to 4 weeks/i.test(faq.a))).toBe(false);
     expect(antiWrinkleData.faqs.some((faq) => /3 to 5 days/i.test(faq.a))).toBe(false);
     expect(jawSlimmingData.faqs.some((faq) => /4 to 8 weeks|3 to 4 months/i.test(faq.a))).toBe(false);
+    expect(read("client/src/pages/treatments/chemical-peels.tsx")).toContain("STATIC_PORTRAIT_DISCLOSURE");
+    expect(read("client/src/pages/treatments/morpheus8.tsx")).toContain("STATIC_PORTRAIT_DISCLOSURE");
+    expect(read("client/src/pages/treatments/forma-facelift.tsx")).toContain("STATIC_PORTRAIT_DISCLOSURE");
+    expect(read("client/src/pages/treatments/lumecca-ipl.tsx")).toContain("STATIC_PORTRAIT_DISCLOSURE");
     expect(read("client/src/data/treatments/chemical-peels.ts")).not.toMatch(/20 to 30 minutes|3 to 6 peels|3 to 5 days/);
-    expect(read("client/src/data/treatments/forma-facelift.ts")).not.toMatch(/30 to 45 minutes|4 to 6 sessions/);
+    expect(read("client/src/data/treatments/forma-facelift.ts")).not.toMatch(/30 to 45 minutes|4 to 6 sessions|1 to 2 sessions|2 to 3 months/);
     expect(read("client/src/data/treatments/lumecca-ipl.ts")).not.toMatch(/1 to 2 sessions/);
     expect(read("client/src/data/treatments/morpheus8.ts")).not.toMatch(/30 to 60 minutes|12\+ months/);
     expect(read("client/src/data/treatments/skin-boosters.ts")).not.toMatch(/2 to 4 weeks|24 to 48 hours/);

@@ -15,7 +15,7 @@ export const formaFaceliftData: TreatmentLandingPageData = {
   faqs: [
     { q: "Does Forma hurt?", a: "No. The treatment is comfortable and relaxing. You'll feel controlled warmth as the handpiece glides over your skin. No pain, no needles, no anaesthetic." },
     { q: "How many sessions do I need?", a: "A course is usually recommended. The number of sessions and the interval between them are confirmed at consultation." },
-    { q: "When will I see results?", a: "Some patients notice subtle improvement after 1 to 2 sessions. Best results develop gradually over 2 to 3 months as collagen remodels." },
+    { q: "When will I see results?", a: "Some patients notice a subtle change after treatment. Further change usually develops gradually as collagen remodels. Outcomes vary." },
     { q: "Can Forma be combined with other treatments?", a: "Yes. Forma pairs well with Profhilo, skin boosters, dermal fillers and anti-wrinkle injections for comprehensive facial rejuvenation." }
   ],
   pricing: [{ name: "Forma, face, single session", price: "£195" }, { name: "Forma, face, course of 6", price: "£995" }],

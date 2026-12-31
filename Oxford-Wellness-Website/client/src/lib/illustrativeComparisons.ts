@@ -1,9 +1,12 @@
 /**
  * Simulated before/after watercolour comparisons stay off production
- * until clinical and advertising review.
+ * and hosted previews until a treatment is reviewed.
  *
- * Local `vite` / `npm run dev` enables them. A production build stays dark
- * unless VITE_ILLUSTRATIVE_COMPARISONS=true is set for a private preview.
+ * Local `vite` / `npm run dev` enables the preserved comparison system.
+ * Production builds never turn comparisons on from an environment flag.
  */
-export const showIllustrativeComparisons =
-  import.meta.env.DEV || import.meta.env.VITE_ILLUSTRATIVE_COMPARISONS === "true";
+export {
+  isTreatmentComparisonEnabled,
+  showIllustrativeComparisons,
+} from "./treatmentComparisons";
+export type { TreatmentComparisonId } from "./treatmentComparisons";

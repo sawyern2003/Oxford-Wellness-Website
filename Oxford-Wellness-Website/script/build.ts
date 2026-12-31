@@ -45,7 +45,7 @@ async function buildAll() {
   console.log("building client...");
   await viteBuild();
 
-  if (process.env.VITE_ILLUSTRATIVE_COMPARISONS !== "true") {
+  {
     const assetsDir = path.resolve("dist/public/assets");
     const files = await readdir(assetsDir);
     const privateLayers = files.filter((file) => isPrivateComparisonAsset(file));

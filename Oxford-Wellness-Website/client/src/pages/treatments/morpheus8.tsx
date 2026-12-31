@@ -1,6 +1,6 @@
 import TreatmentEditorialPage from "@/components/treatments/editorial/TreatmentEditorialPage";
 import { morpheus8Data } from "@/data/treatments/morpheus8";
-import { morpheus8Concern, STATIC_PORTRAIT_CAPTION } from "@/data/treatments/editorialCopy";
+import { morpheus8Concern, STATIC_PORTRAIT_DISCLOSURE } from "@/data/treatments/editorialCopy";
 import device from "@/assets/treatments/morpheus8-handpiece.webp";
 import portrait from "@/assets/treatments/morpheus8-portrait.webp";
 import room from "@/assets/treatments/consultation-room.webp";
@@ -21,7 +21,7 @@ export default function Morpheus8Page() {
       portrait={{
         src: portrait,
         alt: "Watercolour profile of a woman with silver-streaked hair",
-        caption: STATIC_PORTRAIT_CAPTION,
+        caption: STATIC_PORTRAIT_DISCLOSURE,
       }}
       comparison="morpheus8"
       facts={[

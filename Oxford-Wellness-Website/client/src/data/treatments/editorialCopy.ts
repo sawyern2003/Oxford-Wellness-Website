@@ -32,8 +32,10 @@ export const lumeccaConcern: EditorialConcernCopy = {
     "Lumecca IPL may be discussed for facial redness, sun-related pigmentation and superficial vessels. A skin assessment is required before treatment.",
 };
 
-export const STATIC_PORTRAIT_CAPTION =
-  "Watercolour illustration. This is not a patient result.";
+export const STATIC_PORTRAIT_CAPTION = "Illustrative portrait.";
+
+export const STATIC_PORTRAIT_DISCLOSURE =
+  "Illustrative portrait. This is not a patient result.";
 
 export const skinBoostersConcern: EditorialConcernCopy = {
   headingLead: "Hydration and",

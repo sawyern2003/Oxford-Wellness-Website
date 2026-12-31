@@ -1,6 +1,6 @@
 import TreatmentEditorialPage from "@/components/treatments/editorial/TreatmentEditorialPage";
 import { chemicalPeelsData } from "@/data/treatments/chemical-peels";
-import { chemicalPeelsConcern, STATIC_PORTRAIT_CAPTION } from "@/data/treatments/editorialCopy";
+import { chemicalPeelsConcern, STATIC_PORTRAIT_DISCLOSURE } from "@/data/treatments/editorialCopy";
 import stillLife from "@/assets/treatments/peels-still-life.webp";
 import portrait from "@/assets/treatments/chemical-peels-portrait.webp";
 import room from "@/assets/treatments/consultation-room.webp";
@@ -20,7 +20,7 @@ export default function ChemicalPeelsPage() {
       portrait={{
         src: portrait,
         alt: "Watercolour portrait of a woman with dark hair and a sage blouse",
-        caption: STATIC_PORTRAIT_CAPTION,
+        caption: STATIC_PORTRAIT_DISCLOSURE,
       }}
       comparison="chemical-peels"
       facts={[]}

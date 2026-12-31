@@ -249,6 +249,15 @@
   text-wrap: balance;
 }
 
+.wc-static figcaption {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: #293C56;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wc-stage img { transition: none; }
   .wc-ends button,

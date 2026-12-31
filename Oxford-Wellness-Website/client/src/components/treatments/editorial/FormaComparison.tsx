@@ -1,9 +1,7 @@
 import portrait from "@/assets/treatments/forma-portrait.webp";
 import { privateComparisonUrl } from "@/lib/privateComparisonUrls";
 import { WatercolourComparison, WatercolourPortrait } from "./WatercolourComparison";
-
-const FALLBACK_CAPTION =
-  "Illustration only. This does not show a patient result or predict how your skin will respond.";
+import { STATIC_PORTRAIT_DISCLOSURE } from "@/data/treatments/editorialCopy";
 
 /** Private local-preview comparison. Do not import this module from production pages. */
 export default function FormaComparison() {
@@ -14,7 +12,7 @@ export default function FormaComparison() {
       <WatercolourPortrait
         src={portrait}
         alt="Watercolour of a woman with silver hair, pearl earrings and navy clothing"
-        caption={FALLBACK_CAPTION}
+        caption={STATIC_PORTRAIT_DISCLOSURE}
       />
     );
   }

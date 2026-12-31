@@ -12,6 +12,7 @@ describe("injectable production gating", () => {
       "utf8",
     );
     expect(source).toContain("const comparisonsEnabled = showIllustrativeComparisons");
+    expect(source).toContain("isTreatmentComparisonEnabled(comparison)");
     expect(source).toMatch(
       /comparisonModules: Record<ComparisonId, ComponentType> \| null = comparisonsEnabled/,
     );
@@ -21,13 +22,14 @@ describe("injectable production gating", () => {
     expect(source).toContain("concernLayout = \"illustrated\"");
   });
 
-  it("keeps the published gate off unless a private preview flag is set", () => {
-    const source = readFileSync(
-      path.join(root, "client/src/lib/illustrativeComparisons.ts"),
+  it("keeps public and hosted preview comparisons disabled", () => {
+    const flags = readFileSync(
+      path.join(root, "client/src/lib/treatmentComparisons.ts"),
       "utf8",
     );
-    expect(source).toContain("import.meta.env.DEV");
-    expect(source).toContain('import.meta.env.VITE_ILLUSTRATIVE_COMPARISONS === "true"');
+    expect(flags).toContain("import.meta.env.DEV");
+    expect(flags).toContain("PUBLIC_TREATMENT_COMPARISONS");
+    expect(flags).not.toContain("VITE_ILLUSTRATIVE_COMPARISONS");
   });
 
   it("strips hashed injectable comparison layers from a normal production build", () => {
@@ -35,7 +37,7 @@ describe("injectable production gating", () => {
     expect(isPrivateComparisonAsset("filler-dissolving-fullness-Aa.webp")).toBe(true);
     expect(isPrivateComparisonAsset("lip-fillers-portrait-Aa.webp")).toBe(false);
     const build = readFileSync(path.join(root, "script/build.ts"), "utf8");
-    expect(build).toContain('process.env.VITE_ILLUSTRATIVE_COMPARISONS !== "true"');
     expect(build).toContain("isPrivateComparisonAsset");
+    expect(build).not.toContain("VITE_ILLUSTRATIVE_COMPARISONS");
   });
 });
