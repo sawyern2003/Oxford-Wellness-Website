@@ -11,7 +11,7 @@ describe("injectable production gating", () => {
       path.join(root, "client/src/components/treatments/editorial/TreatmentEditorialPage.tsx"),
       "utf8",
     );
-    expect(source).toContain("const comparisonsEnabled = showIllustrativeComparisons");
+    expect(source).toContain("const comparisonsEnabled = import.meta.env.DEV && showIllustrativeComparisons");
     expect(source).toContain("isTreatmentComparisonEnabled(comparison)");
     expect(source).toMatch(
       /comparisonModules: Record<ComparisonId, ComponentType> \| null = comparisonsEnabled/,

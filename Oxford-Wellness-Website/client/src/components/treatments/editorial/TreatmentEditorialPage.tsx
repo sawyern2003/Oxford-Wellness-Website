@@ -17,7 +17,7 @@ import { factsBandCount } from "./treatmentFacts";
 import { WatercolourPortrait } from "./WatercolourComparison";
 import "./treatment-editorial.css";
 
-const comparisonsEnabled = showIllustrativeComparisons;
+const comparisonsEnabled = import.meta.env.DEV && showIllustrativeComparisons;
 
 export type ComparisonId =
   | "chemical-peels"

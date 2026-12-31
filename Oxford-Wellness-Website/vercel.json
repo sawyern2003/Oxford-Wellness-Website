@@ -18,7 +18,6 @@
     { "src": "^/belsyre/?$", "dest": "/api/belsyre" },
     { "src": "/robots.txt", "dest": "/api/robots" },
     { "src": "/sitemap.xml", "dest": "/api/sitemap" },
-    { "src": "^/treatments/jaw-slimming-oxford/?$", "status": 301, "headers": { "Location": "/treatments/jaw-slimming-teeth-grinding-oxford" } },
     { "src": "^/(?:treatments/longevity|longevity-medicine-oxford)/?$", "status": 301, "headers": { "Location": "/treatments" } },
     { "src": "^/blog/longevity-medicine-for-women/?$", "status": 301, "headers": { "Location": "/blog" } },
     { "src": "/symptoms-and-treatments", "status": 301, "headers": { "Location": "/conditions" } },
