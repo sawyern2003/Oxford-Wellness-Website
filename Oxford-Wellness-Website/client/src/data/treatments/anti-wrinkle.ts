@@ -27,8 +27,8 @@ export const antiWrinkleData: TreatmentLandingPageData = {
     intro: "Anti-wrinkle injections use a purified protein to relax the muscles that cause expression lines.",
     steps: [
       "Consultation to assess your concerns and treatment areas.",
-      "Small injections placed precisely into the target muscles. Takes 10 to 15 minutes.",
-      "Results visible in 3 to 5 days, reaching full effect at 2 weeks."
+      "Small injections placed precisely into the target muscles. The time needed is confirmed after assessment.",
+      "The timing of results is discussed at consultation."
     ],
     sessionsInfo: "Results typically last 3 to 4 months. Many patients schedule maintenance treatments 3 to 4 times per year."
   },
@@ -53,7 +53,7 @@ export const antiWrinkleData: TreatmentLandingPageData = {
     { q: "Will I look frozen?", a: "No. Dr Inga Taganova uses a conservative approach to preserve natural facial movement while smoothing lines. The goal is to look refreshed, not frozen." },
     { q: "Does it hurt?", a: "Most patients report only mild discomfort. The needles are very fine, and the procedure is quick." },
     { q: "How long do results last?", a: "Results typically last 3 to 4 months. With regular treatments, some patients find results last slightly longer." },
-    { q: "When will I see results?", a: "You'll notice improvement within 3 to 5 days, with full results visible at 2 weeks." },
+    { q: "When will I see results?", a: "The timing of results is discussed at consultation. Full effect is reviewed at follow-up." },
     { q: "How much do anti-wrinkle injections cost?", a: "One area is £230, two areas £295, and three areas £350. Common combinations are forehead + frown lines, or forehead + frown + crow's feet." }
   ],
   
