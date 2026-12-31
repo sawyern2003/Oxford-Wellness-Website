@@ -13,7 +13,7 @@
     "start": "NODE_ENV=production node dist/index.cjs",
     "check": "tsc",
     "check:hero-assets": "tsx script/check-hero-assets.ts",
-    "test": "vitest run",
+    "test": "vitest run && vitest run script/privateComparisonAssets.test.ts --root .",
     "db:push": "drizzle-kit push"
   },
   "dependencies": {

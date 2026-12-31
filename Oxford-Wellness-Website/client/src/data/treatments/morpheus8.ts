@@ -26,7 +26,7 @@ export const morpheus8Data: TreatmentLandingPageData = {
     intro: "Morpheus8 combines microneedling with radiofrequency energy to remodel collagen deep in the tissue.",
     steps: [
       "Numbing cream applied 45 to 60 minutes before treatment.",
-      "RF microneedling across the treatment area over 30 to 60 minutes.",
+      "RF microneedling across the treatment area. The time needed depends on the area and is confirmed at the appointment.",
       "Redness for 2 to 5 days; most patients return to work in 3 to 5 days."
     ],
     sessionsInfo: "Most patients benefit from a course of three sessions, spaced 4 to 6 weeks apart. Results develop over 3 to 6 months as collagen regenerates."
@@ -62,7 +62,7 @@ export const morpheus8Data: TreatmentLandingPageData = {
     },
     {
       q: "How long do Morpheus8 results last?",
-      a: "Results continue to improve over 3 to 6 months as collagen regenerates. The effects typically last 12+ months, with annual maintenance sessions recommended."
+      a: "Results continue to develop as collagen regenerates. How long they last, and whether maintenance is useful, is discussed at review."
     },
     {
       q: "Can Morpheus8 be combined with other treatments?",

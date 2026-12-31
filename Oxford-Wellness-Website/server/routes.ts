@@ -9,6 +9,10 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express,
 ): Promise<Server> {
+  app.get(["/treatments/jaw-slimming-oxford", "/treatments/jaw-slimming-oxford/"], (_req, res) => {
+    res.redirect(301, "/treatments/jaw-slimming-teeth-grinding-oxford");
+  });
+
   app.get(["/belsyre", "/belsyre/"], (req, res) => {
     if (!isLikelyBot(req.get("user-agent"))) {
       console.log(

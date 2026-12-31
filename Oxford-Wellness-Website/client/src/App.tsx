@@ -148,6 +148,9 @@ function Router() {
         <Route path="/treatments/lumecca-ipl-oxford" component={LumeccaIPL} />
         <Route path="/treatments/filler-dissolving-oxford" component={FillerDissolving} />
         <Route path="/treatments/jaw-slimming-teeth-grinding-oxford" component={JawSlimming} />
+        <Route path="/treatments/jaw-slimming-oxford">
+          <Redirect to="/treatments/jaw-slimming-teeth-grinding-oxford" replace />
+        </Route>
         <Route path="/treatments/weight-loss-consultation-oxford" component={WeightLossConsultation} />
         <Route path="/treatments/longevity"><Redirect to="/treatments" replace /></Route>
         <Route path="/treatments/:slug" component={TreatmentCategory} />
